@@ -1,5 +1,7 @@
 package ph.pdseasy.model
 
+import androidx.room.Embedded
+
 // Approved data model, revision 4.
 // Text fields: null = unanswered, "N/A" = chosen by the user as not applicable.
 
@@ -63,7 +65,7 @@ data class Address(
 )
 
 data class PersonalInformation(
-    val name: PersonName = PersonName(),
+    @Embedded(prefix = "name_") val name: PersonName = PersonName(),
     val dateOfBirth: String? = null,
     val placeOfBirth: String? = null,
     val sexAtBirth: SexAtBirth? = null,
@@ -78,16 +80,16 @@ data class PersonalInformation(
     val philSysCardNumber: String? = null,
     val tinNo: String? = null,
     val agencyEmployeeNo: String? = null,
-    val citizenship: Citizenship = Citizenship(),
-    val residentialAddress: Address = Address(),
-    val permanentAddress: Address = Address(),
+    @Embedded(prefix = "citizenship_") val citizenship: Citizenship = Citizenship(),
+    @Embedded(prefix = "residentialAddress_") val residentialAddress: Address = Address(),
+    @Embedded(prefix = "permanentAddress_") val permanentAddress: Address = Address(),
     val telephoneNo: String? = null,
     val mobileNo: String? = null,
     val emailAddress: String? = null,
 )
 
 data class Spouse(
-    val name: PersonName = PersonName(),
+    @Embedded(prefix = "name_") val name: PersonName = PersonName(),
     val occupation: String? = null,
     val employerBusinessName: String? = null,
     val businessAddress: String? = null,
@@ -159,20 +161,20 @@ data class LearningAndDevelopment(
 data class Answer(val yes: Boolean? = null, val details: String? = null)
 
 data class Questions(
-    val q34a: Answer = Answer(),
-    val q34b: Answer = Answer(),
-    val q35a: Answer = Answer(),
-    val q35b: Answer = Answer(),
+    @Embedded(prefix = "q34a_") val q34a: Answer = Answer(),
+    @Embedded(prefix = "q34b_") val q34b: Answer = Answer(),
+    @Embedded(prefix = "q35a_") val q35a: Answer = Answer(),
+    @Embedded(prefix = "q35b_") val q35b: Answer = Answer(),
     val q35bDateFiled: String? = null,
     val q35bStatusOfCases: String? = null,
-    val q36: Answer = Answer(),
-    val q37: Answer = Answer(),
-    val q38a: Answer = Answer(),
-    val q38b: Answer = Answer(),
-    val q39: Answer = Answer(),
-    val q40a: Answer = Answer(),
-    val q40b: Answer = Answer(),
-    val q40c: Answer = Answer(),
+    @Embedded(prefix = "q36_") val q36: Answer = Answer(),
+    @Embedded(prefix = "q37_") val q37: Answer = Answer(),
+    @Embedded(prefix = "q38a_") val q38a: Answer = Answer(),
+    @Embedded(prefix = "q38b_") val q38b: Answer = Answer(),
+    @Embedded(prefix = "q39_") val q39: Answer = Answer(),
+    @Embedded(prefix = "q40a_") val q40a: Answer = Answer(),
+    @Embedded(prefix = "q40b_") val q40b: Answer = Answer(),
+    @Embedded(prefix = "q40c_") val q40c: Answer = Answer(),
 )
 
 data class Reference(
