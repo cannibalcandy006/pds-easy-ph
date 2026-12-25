@@ -65,7 +65,7 @@ fun <T> LazyListScope.entries(
             ) { Text(addLabel) }
             if (!canAdd) {
                 Text(
-                    "The official form has no more rows ($limit).",
+                    "The official form has no more rows.",
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                 )

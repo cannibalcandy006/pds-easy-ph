@@ -12,7 +12,7 @@ Not affiliated with the Civil Service Commission.
 Multiple profiles, autosave, backup import/export, official Excel and faithful PDF output.
 
 ## Status
-Phase 2 (workbook specification and planning) awaiting review. See `docs/`. No APK release yet.
+Phase 3 (data entry) awaiting owner review. Excel and PDF export are not built. No APK release yet.
 
 ## Build
 GitHub Actions builds and lints every push. No APK is published.
