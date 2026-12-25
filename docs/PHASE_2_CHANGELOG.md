@@ -22,3 +22,8 @@ Stop here until the owner approves the specification and data model.
 - Data model: Room storage, one spouse, encrypted backup design, `String?` instead of `Entry`.
 - Specification: added signature/date cells and other page 4 boxes; expanded unresolved questions.
 - Still awaiting explicit approval. Phase 3 not started.
+
+## Revision 3
+- Detail, name extension and Other/s cells confirmed from workbook structure.
+- Question 34 checkboxes remain unverified (no Microsoft Excel).
+- Data model: nullable citizenship flags, separate mother maiden name type.

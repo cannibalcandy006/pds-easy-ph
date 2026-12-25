@@ -36,12 +36,12 @@ Types: T text, D date (dd/mm/yyyy), N number, S selection. "Cell" is the blank i
 |---|---|---|
 | 1. SURNAME | D10:N10 | T |
 | 2. FIRST NAME | D11:K11 | T |
-| NAME EXTENSION (JR., SR) | label L11:M11; value position unresolved | T |
+| NAME EXTENSION (JR., SR) | N11 | T |
 | MIDDLE NAME | D12:N12 | T |
 | 3. DATE OF BIRTH | D13:F14 | D |
 | 4. PLACE OF BIRTH | D15:F15 | T |
 | 5. SEX AT BIRTH | checkboxes Male (link D16), Female (E16) | S |
-| 6 CIVIL STATUS | Single (D17), Married (E17), Widowed (D18), Separated (E19), Other/s: (D20) | S |
+| 6 CIVIL STATUS | Single (D17), Married (E17), Widowed (D18), Separated (E19), Other/s: (D20), text E20:F21 | S |
 | 7. HEIGHT (m) | D22 | N |
 | 8. WEIGHT (kg) | D24 | N |
 | 9. BLOOD TYPE | D25 | T |
@@ -65,11 +65,11 @@ Captions sit **below** each address input line.
 | Official label | Cell | Type |
 |---|---|---|
 | 22. SPOUSE'S SURNAME / FIRST NAME / MIDDLE NAME | D36 / D37 / D38 | T |
-| NAME EXTENSION (spouse) | label G37; value position unresolved | T |
+| NAME EXTENSION (spouse) | H37 | T |
 | OCCUPATION, EMPLOYER/BUSINESS NAME, BUSINESS ADDRESS, TELEPHONE NO. | D39, D40, D41, D42 | T |
 | 23. NAME of CHILDREN / DATE OF BIRTH | rows 37-49 (13): I:L / M:N | T / D, repeated |
 | 24. FATHER'S SURNAME / FIRST NAME / MIDDLE NAME | D44 / D45 / D46 | T |
-| NAME EXTENSION (father) | label G45; value position unresolved | T |
+| NAME EXTENSION (father) | H45 | T |
 | 25. MOTHER'S MAIDEN NAME: SURNAME / FIRST NAME / MIDDLE NAME | D48 / D49 / D50 | T |
 
 ### C1: 26. III. Educational background
@@ -119,7 +119,7 @@ Checkbox linked cells:
 | 40 b. person with disability (ID No) | H45 | J45 |
 | 40 c. solo parent (ID No) | H47 | J47 |
 
-Each has a "give details / specify" line below it (T). Exact detail cells are unresolved.
+Each has a "give details / specify" line below it (T). Detail cells are listed in `FIELD_MAPPING_REVIEW.md`. The checkbox assignment for question 34 is not verified.
 
 | Official label | Cell | Type |
 |---|---|---|
@@ -163,24 +163,8 @@ Other `C4` items: PHOTO box (above the PHOTO caption at L56), Right Thumbmark (b
 - `C2` N49 holds a stray backtick. `C4` H19 cell text includes "Don't Know".
 - Children row 42 is not merged like the rows around it.
 
-## 5. Unresolved questions
-| # | Question | Proposed default until you decide |
-|---|---|---|
-| 1 | Where are name extensions typed (`C1` L11, G37, G45; labels share the space)? | None; needs a filled sample |
-| 2 | Which cells take the details for Q34-40, Date Filed and Status of Case/s? | None; needs a filled sample |
-| 3 | Do checkbox links H3/J3 belong to 34 a and H8/J8 to 34 b? The render is misaligned. | Yes; confirm in Excel |
-| 4 | Where is the "Other/s:" civil status text typed? | None; needs a filled sample |
-| 5 | With one spouse only, are the `C7` spouse columns left unused? | Leave unused |
-| 6 | `C1` says parents continue on `C7`, but `C7` has no parent columns. | Parents stay on `C1` |
-| 7 | What goes in "To" for a current job? | User types it, for example "Present" |
-| 8 | N/A in every unused row, or once per empty section? | Once, in the first row |
-| 9 | Should the app fill the date on each page? | One date, copied to all used pages |
-| 10 | Sworn date and Person Administering Oath | Leave blank |
-| 11 | More entries than the main plus continuation rows | Block and warn |
-| 12 | Include the Work Experience Sheet (not in the workbook)? | Out of scope until supplied |
-| 13 | Also encrypt the Room database, not only backups? | No; app-private storage, cloud backup off |
-
-A sample filled in Microsoft Excel with fake data would settle 1-4.
+## 5. Open items
+See `FIELD_MAPPING_REVIEW.md` for confirmed cells, the question 34 checkbox status and pending decisions.
 
 ## Appendix: formatting per sheet
 Widths in Excel character units, heights in points; unlisted ones use the default. Exact per-cell borders and alignment stay in the official file, which export must reuse.

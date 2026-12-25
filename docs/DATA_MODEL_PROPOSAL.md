@@ -1,4 +1,4 @@
-# Data Model Proposal, revision 2 (for review, not implemented)
+# Data Model Proposal, revision 3 (for review, not implemented)
 
 Based only on `CSC_WORKBOOK_SPECIFICATION.md`. Property names follow the official labels.
 
@@ -32,7 +32,7 @@ data class PersonName(val surname: String?, val firstName: String?, val nameExte
 enum class SexAtBirth { MALE, FEMALE }
 enum class CivilStatus { SINGLE, MARRIED, WIDOWED, SEPARATED, OTHERS }
 enum class CitizenshipMode { BY_BIRTH, BY_NATURALIZATION }
-data class Citizenship(val filipino: Boolean, val dualCitizenship: Boolean, val mode: CitizenshipMode?, val country: String?)
+data class Citizenship(val filipino: Boolean?, val dualCitizenship: Boolean?, val mode: CitizenshipMode?, val country: String?)
 
 data class Address(val houseBlockLotNo: String?, val street: String?, val subdivisionVillage: String?,
     val barangay: String?, val cityMunicipality: String?, val province: String?, val zipCode: String?)
@@ -51,7 +51,8 @@ data class Spouse(val name: PersonName, val occupation: String?, val employerBus
     val businessAddress: String?, val telephoneNo: String?)
 data class Child(val fullName: String?, val dateOfBirth: String?)
 data class FamilyBackground(val spouse: Spouse, val children: List<Child>,
-    val father: PersonName, val mothersMaidenName: PersonName) // extension unused for mother
+    val father: PersonName, val mothersMaidenName: MaidenName)
+data class MaidenName(val surname: String?, val firstName: String?, val middleName: String?)
 
 enum class Level { ELEMENTARY, SECONDARY, VOCATIONAL_TRADE_COURSE, COLLEGE, GRADUATE_STUDIES }
 data class Education(val level: Level, val nameOfSchool: String?, val basicEducationDegreeCourse: String?,
