@@ -1,5 +1,7 @@
 package ph.pdseasy
 
+import android.os.Looper
+import org.robolectric.Shadows.shadowOf
 import ph.pdseasy.model.Reference
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -90,6 +92,10 @@ class ScreensTest {
         compose.waitUntil(5_000) { editor.profile != null }
         runBlocking { app.repository.rename(id, "New name") }
         compose.runOnIdle { editor.refreshName() }
-        compose.waitUntil(5_000) { editor.profile?.profileName == "New name" }
+        // The test runs on the main thread, so the loader's reply needs the looper to be run.
+        compose.waitUntil(5_000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            editor.profile?.profileName == "New name"
+        }
     }
 }
