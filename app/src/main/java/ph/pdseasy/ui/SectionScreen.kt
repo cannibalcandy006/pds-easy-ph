@@ -10,8 +10,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.unit.dp
-import ph.pdseasy.ui.sections.familySection
-import ph.pdseasy.ui.sections.personalSection
+import ph.pdseasy.ui.sections.*
 
 @Composable
 fun SectionScreen(editor: EditorViewModel, section: Section, onBack: () -> Unit, onOpen: (Section) -> Unit) {
@@ -31,6 +30,35 @@ fun SectionScreen(editor: EditorViewModel, section: Section, onBack: () -> Unit,
                     }
                     Section.FAMILY -> familySection(profile.familyBackground, open) { v ->
                         editor.edit { it.copy(familyBackground = v) }
+                    }
+                    Section.EDUCATION -> educationSection(profile.educationalBackground, open) { v ->
+                        editor.edit { it.copy(educationalBackground = v) }
+                    }
+                    Section.ELIGIBILITY -> eligibilitySection(profile.civilServiceEligibility, open) { v ->
+                        editor.edit { it.copy(civilServiceEligibility = v) }
+                    }
+                    Section.WORK -> workSection(profile.workExperience, open) { v ->
+                        editor.edit { it.copy(workExperience = v) }
+                    }
+                    Section.LEARNING -> learningSection(profile.learningAndDevelopment, open) { v ->
+                        editor.edit { it.copy(learningAndDevelopment = v) }
+                    }
+                    Section.VOLUNTARY -> voluntarySection(profile.voluntaryWork, open) { v ->
+                        editor.edit { it.copy(voluntaryWork = v) }
+                    }
+                    Section.OTHER -> otherSection(
+                        profile.specialSkillsAndHobbies,
+                        profile.nonAcademicDistinctionsRecognition,
+                        profile.membershipInAssociationOrganization,
+                        open,
+                    ) { a, b, c ->
+                        editor.edit {
+                            it.copy(
+                                specialSkillsAndHobbies = a,
+                                nonAcademicDistinctionsRecognition = b,
+                                membershipInAssociationOrganization = c,
+                            )
+                        }
                     }
                     else -> item { Text("Not built yet.") }
                 }
