@@ -1,9 +1,9 @@
-# Field Mapping Review, revision 2 (awaiting owner approval)
+# Field Mapping Review, revision 4 (awaiting owner approval)
 
 ## Status
-**Not ready for final approval:** the question 34 checkboxes need a check in Microsoft Excel, which was not available. Everything else below is confirmed from the workbook's structure, not by viewing it in Excel.
+**Export-blocking: the question 34 checkboxes are not verified.** Excel export must not be released until all four are visually verified. The other mappings are confirmed from the workbook's structure, not by viewing it in Excel.
 
-The owner's mention of uploaded sample and screenshot files was noted, but no new files arrived. This review uses the original workbook and the assistant's own fake-data copy (not committed).
+This review uses the original workbook and the assistant's own fake-data copy (not committed). No owner-supplied sample or screenshots were received.
 
 ## 1. Confirmed mappings (workbook structure)
 Checked in the original: each target is blank, the sheet is unprotected, and it has a ruled bottom line.
@@ -48,22 +48,29 @@ Proposed, **not verified**: 34 a = H3 (YES) / J3 (NO); 34 b = H8 (YES) / J8 (NO)
 
 **Excel check:** tick each of the four boxes and confirm that H3, J3, H8 and J8 change to TRUE in turn, that every tick is visible, and where each pair sits.
 
-## 3. Decisions still needing approval
-| Decision | Proposed |
-|---|---|
-| `C7` spouse columns, given one spouse | Leave empty |
-| Parents (`C7` has no parent columns) | Keep on `C1` |
-| N/A in unused rows | Once per empty section |
-| Current job "To" | User types it, for example "Present" |
-| Date on each page | One date copied to all used pages |
-| Sworn date and oath officer | Leave blank |
-| Entries beyond capacity | Block and warn |
-| Encrypt the Room database too | No |
-| Backup encryption detail | AES-256-GCM, PBKDF2-HMAC-SHA256 |
-| Data model corrections below | Accept |
+## 3. Approved decisions
+- Room database; fully offline.
+- One spouse; `C7` spouse columns stay empty; parents stay on `C1`.
+- Repeated entries as the workbook allows; warn and prevent entries beyond capacity.
+- Unanswered is null; "N/A" only when the field is genuinely not applicable. Never written automatically.
+- "Present" for ongoing employment.
+- Unanswered citizenship stays blank; no name extension for the mother's maiden name.
+- AES-256 encrypted, password-protected backups.
+- Oath section left blank for the user to complete.
+- Work Experience Sheet out of scope until its official form is supplied.
+- Official layout and formatting preserved.
 
-Already approved: Room, one spouse, repeated entries, encrypted backups, null vs "N/A", no WES for now, fully offline.
+## 4. What the official Guide says
+- "Do not leave blank entries. Put N/A if not applicable." So the app must warn about unanswered fields before export, and must not fill them itself.
+- Each page must bear the e-signature/digital certificate and the date of accomplishment at the bottom. This confirms a date on every page. It does not say whether software may fill it in.
+- The Guide does not say how to treat unused rows in a table.
 
-## 4. Data model corrections
-- `filipino` and `dualCitizenship` are now `Boolean?`, so unanswered is null.
-- The mother's maiden name has its own type without a name extension, because the form has none.
+## 5. Final outstanding approval checklist
+- [ ] Field mapping (section 1)
+- [ ] Data model, revision 4
+- [ ] Signing date: enter once and copy to every used page? (proposed: yes, since the Guide requires it on each page)
+- [ ] Unused table rows: N/A entered by the user in the first row of an empty section? (proposed)
+- [ ] Unanswered fields at export: warn but allow a draft? (proposed)
+- [ ] Database itself not encrypted, only backups? (proposed)
+- [ ] Excel verification of question 34 (blocks Excel export release)
+- [ ] Explicit authorization to start Phase 3

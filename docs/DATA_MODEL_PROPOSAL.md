@@ -1,4 +1,4 @@
-# Data Model Proposal, revision 3 (for review, not implemented)
+# Data Model Proposal, revision 4 (for review, not implemented)
 
 Based only on `CSC_WORKBOOK_SPECIFICATION.md`. Property names follow the official labels.
 
@@ -97,12 +97,32 @@ Child tables have `id`, `profileId` (foreign key, cascade delete, indexed) and `
 
 ## Encrypted backup (future phase)
 - JSON of all profile data plus photos, with `schemaVersion`, then encrypted.
-- AES-256-GCM; key from the password with PBKDF2-HMAC-SHA256 (at least 600,000 iterations), random salt and nonce per backup. Built into Android, no dependency.
+- AES-256-GCM (approved: AES-256); key from the password with PBKDF2-HMAC-SHA256 (at least 600,000 iterations), random salt and nonce per backup. Built into Android, no dependency.
 - The password is never stored or logged. A forgotten password cannot be recovered.
 
-## Decisions
-- **Owner decisions:** Room; one spouse; many children and other repeated entries; encrypted, password-protected backups.
-- **Changed from revision 1:** the `Entry` type became `String?`, which maps directly to database columns and Excel cells.
-- **Dates and numbers are text.** The UI validates dd/mm/yyyy.
-- **Capacity:** children 13 (`C1`) + 20 (`C7`); other tables are listed in the specification.
-- **Signature and thumbmark are not stored.**
+## Rules
+- null = unanswered; "N/A" = chosen by the user as not applicable. The app never inserts "N/A".
+- Before export, list unanswered fields.
+- `WorkExperience.to` may be "Present".
+- Citizenship flags are null until answered.
+- Mother's maiden name has no extension.
+- One spouse; `C7` spouse columns are never written.
+- Oath fields are not modelled; they stay blank.
+- Dates and numbers are text; the UI validates dd/mm/yyyy.
+- Signature and thumbmark are not stored.
+- Signing date on every page: pending approval.
+
+## Capacity (entry is blocked at the limit)
+| List | Main + continuation | Limit |
+|---|---|---|
+| Children | 13 + 20 | 33 |
+| Education | 5 (one per level) + 37 | 42 |
+| Eligibility | 7 + 24 | 31 |
+| Work experience | 24 + 33 | 57 |
+| Voluntary work | 9 + 29 | 38 |
+| Learning and development | 17 + 44 | 61 |
+| Skills, distinctions, memberships (each) | 7 + 31 | 38 |
+| References | 3 | 3 |
+
+## Export blocker
+The question 34 checkbox links are unverified. Excel export is not released until they are visually verified.

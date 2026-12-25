@@ -27,3 +27,7 @@ Stop here until the owner approves the specification and data model.
 - Detail, name extension and Other/s cells confirmed from workbook structure.
 - Question 34 checkboxes remain unverified (no Microsoft Excel).
 - Data model: nullable citizenship flags, separate mother maiden name type.
+
+## Revision 4
+- Recorded owner decisions, table capacities and the question 34 export blocker.
+- Phase 3 not started.
