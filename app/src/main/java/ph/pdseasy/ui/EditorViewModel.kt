@@ -29,6 +29,14 @@ class EditorViewModel(app: PdsApp, private val id: String) : ViewModel() {
         viewModelScope.launch { profile = repository.load(id) }
     }
 
+    /** The profile may have been renamed from the list since this editor was created. */
+    fun refreshName() {
+        viewModelScope.launch {
+            val name = repository.load(id)?.profileName ?: return@launch
+            profile = profile?.copy(profileName = name)
+        }
+    }
+
     fun edit(change: (Profile) -> Profile) {
         val old = profile ?: return
         val new = change(old)

@@ -25,6 +25,7 @@ fun ProfilesScreen(app: PdsApp, onOpen: (String) -> Unit) {
     var adding by rememberSaveable { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<ProfileSummary?>(null) }
     var deleting by remember { mutableStateOf<ProfileSummary?>(null) }
+    val version = remember { app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty() }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
@@ -36,6 +37,7 @@ fun ProfilesScreen(app: PdsApp, onOpen: (String) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item { Text(stringResource(R.string.home_note), style = MaterialTheme.typography.bodyMedium) }
+            item { Text("Test version $version. Use fictional information only.", style = MaterialTheme.typography.bodySmall) }
             if (profiles.isEmpty()) item { Text(stringResource(R.string.home_empty)) }
             items(profiles, key = { it.id }) { p ->
                 Card(onClick = { onOpen(p.id) }, modifier = Modifier.fillMaxWidth()) {

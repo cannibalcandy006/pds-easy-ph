@@ -1,5 +1,8 @@
 package ph.pdseasy
 
+import ph.pdseasy.model.Reference
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -57,5 +60,36 @@ class ScreensTest {
             runBlocking { app.repository.load(id)!!.familyBackground.children.size == 3 }
         }
         assertEquals("FAKE CHILD", runBlocking { app.repository.load(id)!!.familyBackground.children.last().fullName })
+    }
+
+    @Test fun referencesStopAtThreeAndRemovingAsksFirst() {
+        val id = runBlocking {
+            val id = app.repository.create("Limit")
+            app.repository.save(app.repository.load(id)!!.copy(references = List(3) { Reference("FAKE $it") }))
+            id
+        }
+        val editor = EditorViewModel(app, id)
+        compose.setContent { SectionScreen(editor, Section.REFERENCES, onBack = {}, onOpen = {}) }
+        compose.waitUntil(5_000) { editor.profile != null }
+
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Add reference"))
+        compose.onNodeWithText("Add reference").assertIsNotEnabled()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("1. FAKE 0"))
+        compose.onAllNodesWithText("Edit")[0].performClick()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Remove"))
+        compose.onNodeWithText("Remove").performClick()
+        compose.runOnIdle { assertEquals(3, editor.profile!!.references.size) }
+        compose.onNodeWithText("Remove entry").performClick()
+        compose.runOnIdle { assertEquals(2, editor.profile!!.references.size) }
+    }
+
+    @Test fun editorShowsTheNewNameAfterRename() {
+        val id = runBlocking { app.repository.create("Old name") }
+        val editor = EditorViewModel(app, id)
+        compose.setContent {}
+        compose.waitUntil(5_000) { editor.profile != null }
+        runBlocking { app.repository.rename(id, "New name") }
+        compose.runOnIdle { editor.refreshName() }
+        compose.waitUntil(5_000) { editor.profile?.profileName == "New name" }
     }
 }

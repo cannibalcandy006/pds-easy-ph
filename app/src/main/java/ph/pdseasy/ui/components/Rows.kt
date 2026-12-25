@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.*
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -45,10 +49,14 @@ fun <T> LazyListScope.entries(
                         TextButton(onClick = { move(i - 1) }, enabled = i > 0) { Text("Move up") }
                         TextButton(onClick = { move(i + 1) }, enabled = i < list.lastIndex) { Text("Move down") }
                         Spacer(Modifier.weight(1f))
-                        TextButton(onClick = {
-                            open.value = null
-                            onChange(list.filterIndexed { n, _ -> n != i })
-                        }) { Text("Remove") }
+                        var confirming by remember { mutableStateOf(false) }
+                        TextButton(onClick = { confirming = true }) { Text("Remove") }
+                        if (confirming) {
+                            Confirm("Remove this entry?", summary(item), "Remove entry", { confirming = false }) {
+                                open.value = null
+                                onChange(list.filterIndexed { n, _ -> n != i })
+                            }
+                        }
                     }
                 }
             }

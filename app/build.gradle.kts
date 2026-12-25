@@ -13,8 +13,15 @@ android {
         applicationId = "ph.pdseasy"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // Each CI build gets a higher number, so a new test APK installs over the old one.
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toInt()
+        versionCode = build ?: 1
+        versionName = "0.1.0" + (build?.let { "-test.$it" } ?: "")
+    }
+
+    // CI supplies one fixed debug key; a different key would force an uninstall, which erases data.
+    System.getenv("PDS_DEBUG_KEYSTORE")?.let { path ->
+        signingConfigs.getByName("debug") { storeFile = file(path) }
     }
 
     buildFeatures { compose = true }
@@ -26,6 +33,9 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 }
+
+// Room writes one schema file per database version. Commit them: migrations are checked against them.
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
     implementation(platform(libs.compose.bom))

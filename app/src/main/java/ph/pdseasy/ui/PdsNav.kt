@@ -3,6 +3,7 @@ package ph.pdseasy.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,6 +26,7 @@ fun PdsNav(app: PdsApp) {
     }
 
     val editor = viewModel(key = id) { EditorViewModel(app, id) }
+    LaunchedEffect(editor) { editor.refreshName() }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { editor.flush() }
     DisposableEffect(editor) { onDispose { editor.flush() } }
 

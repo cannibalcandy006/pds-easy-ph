@@ -2,6 +2,7 @@ name: Check build
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,4 +22,52 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      # One debug key for all test builds. It is not a release key and is never committed.
+      - name: Restore test signing key
+        id: key
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/pds-debug
+          key: pds-debug-keystore-v1
+      - name: Create test signing key (first build only)
+        if: github.event_name != 'pull_request' && steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/pds-debug
+          keytool -genkeypair -keystore ~/pds-debug/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+      - name: Save test signing key
+        if: github.event_name != 'pull_request' && steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/pds-debug
+          key: pds-debug-keystore-v1
+      - name: Use test signing key
+        if: github.event_name != 'pull_request'
+        run: echo "PDS_DEBUG_KEYSTORE=$HOME/pds-debug/debug.keystore" >> "$GITHUB_ENV"
+
       - run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
+
+      - name: Check that the app has no internet permission
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$tools/aapt2" dump permissions "$apk"
+          ! "$tools/aapt2" dump permissions "$apk" | grep -q 'android.permission.INTERNET'
+          "$tools/apksigner" verify --print-certs "$apk" | grep SHA-256
+
+      - name: Upload test APK
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pds-easy-ph-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload database schema
+        uses: actions/upload-artifact@v4
+        with:
+          name: room-schema
+          path: app/schemas
+          retention-days: 7

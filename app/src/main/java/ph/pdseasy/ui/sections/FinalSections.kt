@@ -95,6 +95,7 @@ private fun PhotoPicker(editor: EditorViewModel, profile: Profile) {
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     var failed by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
             val name = withContext(Dispatchers.IO) { runCatching { Photos.import(context, profile.id, uri) }.getOrNull() }
@@ -114,7 +115,12 @@ private fun PhotoPicker(editor: EditorViewModel, profile: Profile) {
             OutlinedButton(onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                 Text(if (profile.photoPath == null) "Choose photo" else "Change photo")
             }
-            if (profile.photoPath != null) TextButton(onClick = { editor.replacePhoto(context, null) }) { Text("Remove") }
+            if (profile.photoPath != null) TextButton(onClick = { removing = true }) { Text("Remove") }
+        }
+        if (removing) {
+            Confirm("Remove photo?", "The copy kept by the app will be deleted.", "Remove photo", { removing = false }) {
+                editor.replacePhoto(context, null)
+            }
         }
         if (failed) Text("The photo could not be read.", color = MaterialTheme.colorScheme.error)
     }

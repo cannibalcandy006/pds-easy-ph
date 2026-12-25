@@ -44,7 +44,14 @@ fun LazyListScope.personalSection(p: PersonalInformation, set: (PersonalInformat
     address("res", p.residentialAddress) { set(p.copy(residentialAddress = it)) }
     item { Heading("18. PERMANENT ADDRESS") }
     item {
-        TextButton(onClick = { set(p.copy(permanentAddress = p.residentialAddress)) }) { Text("Copy residential address") }
+        var confirming by remember { mutableStateOf(false) }
+        val copy = { set(p.copy(permanentAddress = p.residentialAddress)) }
+        TextButton(onClick = { if (p.permanentAddress == Address()) copy() else confirming = true }) {
+            Text("Copy residential address")
+        }
+        if (confirming) {
+            Confirm("Replace permanent address?", "What you typed there will be replaced.", "Replace", { confirming = false }, copy)
+        }
     }
     address("perm", p.permanentAddress) { set(p.copy(permanentAddress = it)) }
     item { Field("19. TELEPHONE NO.", p.telephoneNo, { set(p.copy(telephoneNo = it)) }) }
