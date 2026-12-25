@@ -127,6 +127,24 @@ Each has a "give details / specify" line below it (T). Exact detail cells are un
 | Government Issued ID: / ID/License/Passport No.: / Date/Place of Issuance: | D61 / D62 / D64 | T |
 | Signature, Date Accomplished, Right Thumbmark, PHOTO, Person Administering Oath | boxes on the sheet; signature, thumbmark and oath are completed by people | image / D |
 
+### Signature, date and other boxes
+| Sheet | Signature area | Date cell |
+|---|---|---|
+| `C1` | D61:I61 | L61 |
+| `C2` | D43:H43 | J43 |
+| `C3` | C47:F47 | I47 |
+| `C4` | G60:J62 (Signature, Sign inside the box) | G64 (Date Accomplished) |
+| `C5` | C50:E50 | H50 |
+| `C6` | D40:F40 | I40 |
+| `C7` | C24:F24 | I24 |
+| `C8` | D43:I43 | L43 |
+| `C9` | D29:F29 | I29 |
+| `C10` | C35:F35 | I35 |
+| `C11` | C35:E35 | H35 |
+
+Other `C4` items: PHOTO box (above the PHOTO caption at L56), Right Thumbmark (box above L65), "SUBSCRIBED AND SWORN to before me this ___" (A67, blank inside the sentence), Person Administering Oath (box above F69).
+`C1` G15 reads "If holder of dual citizenship, please indicate the details." and L15 "Pls. indicate country:".
+
 ## 3. Guide rules
 - Fill out by computer in the official Excel format. No blank entries; write N/A.
 - Names: surname, first name, name extension, middle name. References: FIRST NAME, MI, SURNAME.
@@ -146,13 +164,23 @@ Each has a "give details / specify" line below it (T). Exact detail cells are un
 - Children row 42 is not merged like the rows around it.
 
 ## 5. Unresolved questions
-1. Where are name extensions typed (C1 L11, G37, G45): after the label in the same cell, or in the next cell?
-2. Which cells take the Q34-40 details, Date Filed and Status of Case/s?
-3. What goes in "To" for a current job (for example "Present")? Neither file says.
-4. Is the civil status "Others" text typed beside Other/s:? The guide requires specifics.
-5. Should N/A be written into every unused row and field, or one per empty section?
+| # | Question | Proposed default until you decide |
+|---|---|---|
+| 1 | Where are name extensions typed (`C1` L11, G37, G45; labels share the space)? | None; needs a filled sample |
+| 2 | Which cells take the details for Q34-40, Date Filed and Status of Case/s? | None; needs a filled sample |
+| 3 | Do checkbox links H3/J3 belong to 34 a and H8/J8 to 34 b? The render is misaligned. | Yes; confirm in Excel |
+| 4 | Where is the "Other/s:" civil status text typed? | None; needs a filled sample |
+| 5 | With one spouse only, are the `C7` spouse columns left unused? | Leave unused |
+| 6 | `C1` says parents continue on `C7`, but `C7` has no parent columns. | Parents stay on `C1` |
+| 7 | What goes in "To" for a current job? | User types it, for example "Present" |
+| 8 | N/A in every unused row, or once per empty section? | Once, in the first row |
+| 9 | Should the app fill the date on each page? | One date, copied to all used pages |
+| 10 | Sworn date and Person Administering Oath | Leave blank |
+| 11 | More entries than the main plus continuation rows | Block and warn |
+| 12 | Include the Work Experience Sheet (not in the workbook)? | Out of scope until supplied |
+| 13 | Also encrypt the Room database, not only backups? | No; app-private storage, cloud backup off |
 
-A filled sample made in Excel, with fake data, would settle 1, 2 and 4.
+A sample filled in Microsoft Excel with fake data would settle 1-4.
 
 ## Appendix: formatting per sheet
 Widths in Excel character units, heights in points; unlisted ones use the default. Exact per-cell borders and alignment stay in the official file, which export must reuse.

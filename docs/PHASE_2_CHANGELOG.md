@@ -17,3 +17,8 @@
 - The repository has no tests yet. The build workflow runs `assembleDebug` and `lintDebug`.
 
 Stop here until the owner approves the specification and data model.
+
+## Revision 2 (owner review)
+- Data model: Room storage, one spouse, encrypted backup design, `String?` instead of `Entry`.
+- Specification: added signature/date cells and other page 4 boxes; expanded unresolved questions.
+- Still awaiting explicit approval. Phase 3 not started.
