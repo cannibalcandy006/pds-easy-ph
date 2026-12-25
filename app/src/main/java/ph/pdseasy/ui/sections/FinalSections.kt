@@ -102,8 +102,9 @@ private fun PhotoPicker(editor: EditorViewModel, profile: Profile) {
             if (name != null) editor.replacePhoto(context, name)
         }
     }
-    val preview by produceState<android.graphics.Bitmap?>(null, profile.photoPath) {
-        value = profile.photoPath?.let { withContext(Dispatchers.IO) { Photos.preview(context, it) } }
+    var preview by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    LaunchedEffect(profile.photoPath) {
+        preview = profile.photoPath?.let { withContext(Dispatchers.IO) { Photos.preview(context, it) } }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Heading("PHOTO")
