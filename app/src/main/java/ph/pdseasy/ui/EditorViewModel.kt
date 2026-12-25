@@ -1,5 +1,6 @@
 package ph.pdseasy.ui
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import ph.pdseasy.PdsApp
 import ph.pdseasy.data.AutoSaver
+import ph.pdseasy.data.Photos
 import ph.pdseasy.data.SaveState
 import ph.pdseasy.model.Profile
 
@@ -35,9 +37,20 @@ class EditorViewModel(app: PdsApp, private val id: String) : ViewModel() {
         saver.schedule(new)
     }
 
-    fun flush() {
-        saver.flush()
+    fun flush() = saver.flush()
+
+    /** The old photo file is deleted only after the profile that points to the new one is saved. */
+    fun replacePhoto(context: Context, name: String?) {
+        val old = profile?.photoPath
+        edit { it.copy(photoPath = name) }
+        val saving = flush()
+        if (old != null) viewModelScope.launch {
+            saving.join()
+            if (saveState != SaveState.FAILED) Photos.file(context, old).delete()
+        }
     }
 
-    override fun onCleared() = flush()
+    override fun onCleared() {
+        flush()
+    }
 }

@@ -8,10 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ph.pdseasy.data.SaveState
+import ph.pdseasy.model.Review
 
 @Composable
 fun SectionMenuScreen(editor: EditorViewModel, onOpen: (Section) -> Unit, onBack: () -> Unit) {
     PdsScaffold(editor.profile?.profileName ?: "", editor.saveState, onBack) { modifier ->
+        val notes = editor.profile?.let { Review.notes(it) }.orEmpty().groupBy { it.part.name }
         LazyColumn(
             modifier,
             contentPadding = PaddingValues(16.dp),
@@ -19,7 +21,13 @@ fun SectionMenuScreen(editor: EditorViewModel, onOpen: (Section) -> Unit, onBack
         ) {
             items(Section.entries) { section ->
                 Card(onClick = { onOpen(section) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(section.title, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+                    Column(Modifier.padding(16.dp)) {
+                        Text(section.title, style = MaterialTheme.typography.titleMedium)
+                        if (section != Section.REVIEW) {
+                            val count = notes[section.name]?.size ?: 0
+                            Text(if (count == 0) "Complete" else "$count to check", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                 }
             }
         }

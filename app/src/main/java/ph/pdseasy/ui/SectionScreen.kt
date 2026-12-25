@@ -60,7 +60,14 @@ fun SectionScreen(editor: EditorViewModel, section: Section, onBack: () -> Unit,
                             )
                         }
                     }
-                    else -> item { Text("Not built yet.") }
+                    Section.QUESTIONS -> questionsSection(profile.questions) { v ->
+                        editor.edit { it.copy(questions = v) }
+                    }
+                    Section.REFERENCES -> referencesSection(profile.references, open) { v ->
+                        editor.edit { it.copy(references = v) }
+                    }
+                    Section.DECLARATION -> declarationSection(editor, profile)
+                    Section.REVIEW -> reviewSection(editor, profile, onOpen)
                 }
                 Section.entries.getOrNull(section.ordinal + 1)?.let { next ->
                     item(key = "next") { Button(onClick = { onOpen(next) }) { Text("Next: ${next.title}") } }
