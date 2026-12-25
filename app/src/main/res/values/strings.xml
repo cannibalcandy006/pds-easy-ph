@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PDS Easy PH</string>
+    <string name="home_empty">No profiles yet.</string>
+    <string name="home_note">Your data stays on this phone.</string>
+</resources>
