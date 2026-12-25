@@ -14,6 +14,16 @@ Single Gradle module, Kotlin and Jetpack Compose, fully offline (no internet per
 - Text is `String?`: null is unanswered, "N/A" is entered by the user.
 - The database is not encrypted (owner decision). Android cloud backup is off.
 
-## Before release
-- Enable Room `exportSchema` and add migrations for every schema change.
-- Verify the question 34 checkboxes before releasing Excel export.
+## Database and migrations
+- Room database `pds.db`, version 1. Schema: `app/schemas/`. CI fails if entities change without a committed schema.
+- To change it: raise the version, add a `Migration` to `PdsDatabase.MIGRATIONS`, commit the new schema,
+  and add a test that migrates from the previous one. Never use destructive migration.
+- A missing migration, or installing an older version over a newer database, fails on opening; data is not erased.
+- Version 1 is the first, so there is no migration to test yet. Updates keep data only if the
+  signing key and application id stay the same.
+- A future release key differs from the debug key: test installs cannot be upgraded to a release.
+
+## Data safety
+- Every child table is keyed by profile and deleted with it (foreign key cascade).
+- Profile, entry and photo removal ask for confirmation. There is no undo and no backup yet.
+- Question 34 checkboxes must be verified before Excel export is released.

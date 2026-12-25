@@ -1,0 +1,1127 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "506ffb96c6d18f68a22faa8ed4782350",
+    "entities": [
+      {
+        "tableName": "profile",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileName` TEXT NOT NULL, `schemaVersion` INTEGER NOT NULL, `formRevision` TEXT NOT NULL, `dateAccomplished` TEXT, `photoPath` TEXT, `updatedAt` INTEGER NOT NULL, `pi_dateOfBirth` TEXT, `pi_placeOfBirth` TEXT, `pi_sexAtBirth` TEXT, `pi_civilStatus` TEXT, `pi_civilStatusOthers` TEXT, `pi_heightM` TEXT, `pi_weightKg` TEXT, `pi_bloodType` TEXT, `pi_umidIdNo` TEXT, `pi_pagIbigIdNo` TEXT, `pi_philHealthNo` TEXT, `pi_philSysCardNumber` TEXT, `pi_tinNo` TEXT, `pi_agencyEmployeeNo` TEXT, `pi_telephoneNo` TEXT, `pi_mobileNo` TEXT, `pi_emailAddress` TEXT, `pi_name_surname` TEXT, `pi_name_firstName` TEXT, `pi_name_nameExtension` TEXT, `pi_name_middleName` TEXT, `pi_citizenship_filipino` INTEGER, `pi_citizenship_dualCitizenship` INTEGER, `pi_citizenship_mode` TEXT, `pi_citizenship_country` TEXT, `pi_residentialAddress_houseBlockLotNo` TEXT, `pi_residentialAddress_street` TEXT, `pi_residentialAddress_subdivisionVillage` TEXT, `pi_residentialAddress_barangay` TEXT, `pi_residentialAddress_cityMunicipality` TEXT, `pi_residentialAddress_province` TEXT, `pi_residentialAddress_zipCode` TEXT, `pi_permanentAddress_houseBlockLotNo` TEXT, `pi_permanentAddress_street` TEXT, `pi_permanentAddress_subdivisionVillage` TEXT, `pi_permanentAddress_barangay` TEXT, `pi_permanentAddress_cityMunicipality` TEXT, `pi_permanentAddress_province` TEXT, `pi_permanentAddress_zipCode` TEXT, `spouse_occupation` TEXT, `spouse_employerBusinessName` TEXT, `spouse_businessAddress` TEXT, `spouse_telephoneNo` TEXT, `spouse_name_surname` TEXT, `spouse_name_firstName` TEXT, `spouse_name_nameExtension` TEXT, `spouse_name_middleName` TEXT, `father_surname` TEXT, `father_firstName` TEXT, `father_nameExtension` TEXT, `father_middleName` TEXT, `mother_surname` TEXT, `mother_firstName` TEXT, `mother_middleName` TEXT, `qs_q35bDateFiled` TEXT, `qs_q35bStatusOfCases` TEXT, `qs_q34a_yes` INTEGER, `qs_q34a_details` TEXT, `qs_q34b_yes` INTEGER, `qs_q34b_details` TEXT, `qs_q35a_yes` INTEGER, `qs_q35a_details` TEXT, `qs_q35b_yes` INTEGER, `qs_q35b_details` TEXT, `qs_q36_yes` INTEGER, `qs_q36_details` TEXT, `qs_q37_yes` INTEGER, `qs_q37_details` TEXT, `qs_q38a_yes` INTEGER, `qs_q38a_details` TEXT, `qs_q38b_yes` INTEGER, `qs_q38b_details` TEXT, `qs_q39_yes` INTEGER, `qs_q39_details` TEXT, `qs_q40a_yes` INTEGER, `qs_q40a_details` TEXT, `qs_q40b_yes` INTEGER, `qs_q40b_details` TEXT, `qs_q40c_yes` INTEGER, `qs_q40c_details` TEXT, `id_type` TEXT, `id_idLicensePassportNo` TEXT, `id_dateOfIssuance` TEXT, `id_placeOfIssuance` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "profileName",
+            "columnName": "profileName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "formRevision",
+            "columnName": "formRevision",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dateAccomplished",
+            "columnName": "dateAccomplished",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "photoPath",
+            "columnName": "photoPath",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personalInformation.dateOfBirth",
+            "columnName": "pi_dateOfBirth",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.placeOfBirth",
+            "columnName": "pi_placeOfBirth",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.sexAtBirth",
+            "columnName": "pi_sexAtBirth",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.civilStatus",
+            "columnName": "pi_civilStatus",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.civilStatusOthers",
+            "columnName": "pi_civilStatusOthers",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.heightM",
+            "columnName": "pi_heightM",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.weightKg",
+            "columnName": "pi_weightKg",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.bloodType",
+            "columnName": "pi_bloodType",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.umidIdNo",
+            "columnName": "pi_umidIdNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.pagIbigIdNo",
+            "columnName": "pi_pagIbigIdNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.philHealthNo",
+            "columnName": "pi_philHealthNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.philSysCardNumber",
+            "columnName": "pi_philSysCardNumber",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.tinNo",
+            "columnName": "pi_tinNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.agencyEmployeeNo",
+            "columnName": "pi_agencyEmployeeNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.telephoneNo",
+            "columnName": "pi_telephoneNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.mobileNo",
+            "columnName": "pi_mobileNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.emailAddress",
+            "columnName": "pi_emailAddress",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.name.surname",
+            "columnName": "pi_name_surname",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.name.firstName",
+            "columnName": "pi_name_firstName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.name.nameExtension",
+            "columnName": "pi_name_nameExtension",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.name.middleName",
+            "columnName": "pi_name_middleName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.citizenship.filipino",
+            "columnName": "pi_citizenship_filipino",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.citizenship.dualCitizenship",
+            "columnName": "pi_citizenship_dualCitizenship",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.citizenship.mode",
+            "columnName": "pi_citizenship_mode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.citizenship.country",
+            "columnName": "pi_citizenship_country",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.houseBlockLotNo",
+            "columnName": "pi_residentialAddress_houseBlockLotNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.street",
+            "columnName": "pi_residentialAddress_street",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.subdivisionVillage",
+            "columnName": "pi_residentialAddress_subdivisionVillage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.barangay",
+            "columnName": "pi_residentialAddress_barangay",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.cityMunicipality",
+            "columnName": "pi_residentialAddress_cityMunicipality",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.province",
+            "columnName": "pi_residentialAddress_province",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.residentialAddress.zipCode",
+            "columnName": "pi_residentialAddress_zipCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.houseBlockLotNo",
+            "columnName": "pi_permanentAddress_houseBlockLotNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.street",
+            "columnName": "pi_permanentAddress_street",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.subdivisionVillage",
+            "columnName": "pi_permanentAddress_subdivisionVillage",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.barangay",
+            "columnName": "pi_permanentAddress_barangay",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.cityMunicipality",
+            "columnName": "pi_permanentAddress_cityMunicipality",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.province",
+            "columnName": "pi_permanentAddress_province",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "personalInformation.permanentAddress.zipCode",
+            "columnName": "pi_permanentAddress_zipCode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.occupation",
+            "columnName": "spouse_occupation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.employerBusinessName",
+            "columnName": "spouse_employerBusinessName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.businessAddress",
+            "columnName": "spouse_businessAddress",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.telephoneNo",
+            "columnName": "spouse_telephoneNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.name.surname",
+            "columnName": "spouse_name_surname",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.name.firstName",
+            "columnName": "spouse_name_firstName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.name.nameExtension",
+            "columnName": "spouse_name_nameExtension",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse.name.middleName",
+            "columnName": "spouse_name_middleName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "father.surname",
+            "columnName": "father_surname",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "father.firstName",
+            "columnName": "father_firstName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "father.nameExtension",
+            "columnName": "father_nameExtension",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "father.middleName",
+            "columnName": "father_middleName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mother.surname",
+            "columnName": "mother_surname",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mother.firstName",
+            "columnName": "mother_firstName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "mother.middleName",
+            "columnName": "mother_middleName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35bDateFiled",
+            "columnName": "qs_q35bDateFiled",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35bStatusOfCases",
+            "columnName": "qs_q35bStatusOfCases",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q34a.yes",
+            "columnName": "qs_q34a_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q34a.details",
+            "columnName": "qs_q34a_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q34b.yes",
+            "columnName": "qs_q34b_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q34b.details",
+            "columnName": "qs_q34b_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35a.yes",
+            "columnName": "qs_q35a_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35a.details",
+            "columnName": "qs_q35a_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35b.yes",
+            "columnName": "qs_q35b_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q35b.details",
+            "columnName": "qs_q35b_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q36.yes",
+            "columnName": "qs_q36_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q36.details",
+            "columnName": "qs_q36_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q37.yes",
+            "columnName": "qs_q37_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q37.details",
+            "columnName": "qs_q37_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q38a.yes",
+            "columnName": "qs_q38a_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q38a.details",
+            "columnName": "qs_q38a_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q38b.yes",
+            "columnName": "qs_q38b_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q38b.details",
+            "columnName": "qs_q38b_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q39.yes",
+            "columnName": "qs_q39_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q39.details",
+            "columnName": "qs_q39_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40a.yes",
+            "columnName": "qs_q40a_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40a.details",
+            "columnName": "qs_q40a_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40b.yes",
+            "columnName": "qs_q40b_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40b.details",
+            "columnName": "qs_q40b_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40c.yes",
+            "columnName": "qs_q40c_yes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "questions.q40c.details",
+            "columnName": "qs_q40c_details",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "governmentIssuedId.type",
+            "columnName": "id_type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "governmentIssuedId.idLicensePassportNo",
+            "columnName": "id_idLicensePassportNo",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "governmentIssuedId.dateOfIssuance",
+            "columnName": "id_dateOfIssuance",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "governmentIssuedId.placeOfIssuance",
+            "columnName": "id_placeOfIssuance",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "child",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `fullName` TEXT, `dateOfBirth` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.fullName",
+            "columnName": "fullName",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.dateOfBirth",
+            "columnName": "dateOfBirth",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "education",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `level` TEXT NOT NULL, `nameOfSchool` TEXT, `basicEducationDegreeCourse` TEXT, `from` TEXT, `to` TEXT, `highestLevelUnitsEarned` TEXT, `yearGraduated` TEXT, `scholarshipAcademicHonorsReceived` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.level",
+            "columnName": "level",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.nameOfSchool",
+            "columnName": "nameOfSchool",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.basicEducationDegreeCourse",
+            "columnName": "basicEducationDegreeCourse",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.from",
+            "columnName": "from",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.to",
+            "columnName": "to",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.highestLevelUnitsEarned",
+            "columnName": "highestLevelUnitsEarned",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.yearGraduated",
+            "columnName": "yearGraduated",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.scholarshipAcademicHonorsReceived",
+            "columnName": "scholarshipAcademicHonorsReceived",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "eligibility",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `eligibility` TEXT, `rating` TEXT, `dateOfExaminationConferment` TEXT, `placeOfExaminationConferment` TEXT, `licenseNumber` TEXT, `licenseDateOfValidity` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.eligibility",
+            "columnName": "eligibility",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.rating",
+            "columnName": "rating",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.dateOfExaminationConferment",
+            "columnName": "dateOfExaminationConferment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.placeOfExaminationConferment",
+            "columnName": "placeOfExaminationConferment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.licenseNumber",
+            "columnName": "licenseNumber",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.licenseDateOfValidity",
+            "columnName": "licenseDateOfValidity",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "work_experience",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `from` TEXT, `to` TEXT, `positionTitle` TEXT, `departmentAgencyOfficeCompany` TEXT, `monthlySalary` TEXT, `salaryGradeStep` TEXT, `statusOfAppointment` TEXT, `govtService` INTEGER, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.from",
+            "columnName": "from",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.to",
+            "columnName": "to",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.positionTitle",
+            "columnName": "positionTitle",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.departmentAgencyOfficeCompany",
+            "columnName": "departmentAgencyOfficeCompany",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.monthlySalary",
+            "columnName": "monthlySalary",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.salaryGradeStep",
+            "columnName": "salaryGradeStep",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.statusOfAppointment",
+            "columnName": "statusOfAppointment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.govtService",
+            "columnName": "govtService",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "voluntary_work",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `nameAndAddressOfOrganization` TEXT, `from` TEXT, `to` TEXT, `numberOfHours` TEXT, `positionNatureOfWork` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.nameAndAddressOfOrganization",
+            "columnName": "nameAndAddressOfOrganization",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.from",
+            "columnName": "from",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.to",
+            "columnName": "to",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.numberOfHours",
+            "columnName": "numberOfHours",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.positionNatureOfWork",
+            "columnName": "positionNatureOfWork",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "learning_development",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `title` TEXT, `from` TEXT, `to` TEXT, `numberOfHours` TEXT, `typeOfLd` TEXT, `conductedSponsoredBy` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.from",
+            "columnName": "from",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.to",
+            "columnName": "to",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.numberOfHours",
+            "columnName": "numberOfHours",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.typeOfLd",
+            "columnName": "typeOfLd",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.conductedSponsoredBy",
+            "columnName": "conductedSponsoredBy",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "other_information",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `kind` TEXT NOT NULL, `position` INTEGER NOT NULL, `text` TEXT NOT NULL, PRIMARY KEY(`profileId`, `kind`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "kind",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "reference_person",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `position` INTEGER NOT NULL, `name` TEXT, `officeResidentialAddress` TEXT, `contactNoAndOrEmail` TEXT, PRIMARY KEY(`profileId`, `position`), FOREIGN KEY(`profileId`) REFERENCES `profile`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value.name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.officeResidentialAddress",
+            "columnName": "officeResidentialAddress",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "value.contactNoAndOrEmail",
+            "columnName": "contactNoAndOrEmail",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "position"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": [
+          {
+            "table": "profile",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '506ffb96c6d18f68a22faa8ed4782350')"
+    ]
+  }
+}

@@ -12,7 +12,16 @@ Not affiliated with the Civil Service Commission.
 Multiple profiles, autosave, backup import/export, official Excel and faithful PDF output.
 
 ## Status
-Phase 3 (data entry) awaiting owner review. Excel and PDF export are not built. No APK release yet.
+Phase 4: ready for testing on a physical Android device (debug build only).
+
+### Known limitations
+- Not yet tested on a physical Android device.
+- Excel and PDF generation are not implemented.
+- Question 34 checkbox verification still blocks Excel export.
+- Encrypted backups are not implemented; uninstalling erases all data.
+
+## Testing
+See [the device testing guide](docs/DEVICE_TESTING_GUIDE.md) and [test plan](docs/PHASE_4_TEST_PLAN.md).
 
 ## Build
-GitHub Actions builds and lints every push. No APK is published.
+GitHub Actions builds, tests and lints every push, and keeps a debug APK as a 30-day artifact. No release is published.
