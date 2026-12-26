@@ -4,6 +4,15 @@
 All profiles (every field, including details kept under a NO answer), their last-updated times and their photos.
 It is one `.pdsbak` file protected by the password. A forgotten password cannot be recovered.
 
+## Creating a backup
+1. Tap "Create backup".
+2. Choose the destination in Android's file picker.
+3. Enter and confirm the password.
+4. The app encrypts directly into that file.
+5. The app reads the file back and verifies it.
+
+Cancelling at step 3 removes the empty file. If Android closes the app there, the empty file can remain; delete it.
+
 ## File format, version 1
 All numbers are big-endian.
 

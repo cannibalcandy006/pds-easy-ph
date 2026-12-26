@@ -20,8 +20,8 @@ import ph.pdseasy.backup.PhotoIssue
 sealed interface BackupState {
     data object Start : BackupState
     data class Working(val message: String) : BackupState
-    /** [destination] is set only if the app was closed while the file picker was open. */
-    data class NewPassword(val profiles: Int, val issues: List<PhotoIssue>, val destination: Uri?) : BackupState
+    /** The file is already chosen, and still empty. */
+    data class NewPassword(val profiles: Int, val issues: List<PhotoIssue>, val destination: Uri) : BackupState
     data class OldPassword(val source: Uri, val error: String?) : BackupState
     data class Summary(val backup: OpenBackup) : BackupState
     data class Finished(val title: String, val message: String) : BackupState
@@ -31,9 +31,6 @@ sealed interface BackupState {
 class BackupViewModel(private val app: PdsApp) : ViewModel() {
     var state by mutableStateOf<BackupState>(BackupState.Start)
         private set
-
-    private var password: String? = null
-    private var leaveOut = emptySet<String>()
 
     private fun work(message: String, block: suspend () -> BackupState) {
         if (state is BackupState.Working) return
@@ -53,43 +50,42 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
         }
     }
 
-    fun startBackup(destination: Uri? = null) = work("Reading your profiles…") {
-        app.awaitPendingWrites()
-        withContext(Dispatchers.IO) {
-            BackupState.NewPassword(app.repository.ids().size, app.backups.photoIssues(), destination)
+    /** Called with the file the picker created, or null if the user cancelled. The password is asked for next. */
+    fun destinationChosen(destination: Uri?) {
+        if (destination == null) return
+        work("Reading your profiles…") {
+            app.awaitPendingWrites()
+            withContext(Dispatchers.IO) {
+                try {
+                    if (!isEmpty(destination)) {
+                        hasContent()
+                    } else {
+                        BackupState.NewPassword(app.repository.ids().size, app.backups.photoIssues(), destination)
+                    }
+                } catch (e: Exception) {
+                    discardIfEmpty(destination)
+                    throw e
+                }
+            }
         }
     }
 
-    /** Keeps the password while the file picker is open. */
-    fun choosePassword(value: String, withoutPhotos: Set<String>) {
-        password = value
-        leaveOut = withoutPhotos
-    }
-
-    /** Called with the file the picker created, or null if the user cancelled. */
-    fun saveTo(destination: Uri?) {
-        if (destination == null) {
-            password = null
-            return
-        }
-        val secret = password
-        if (secret == null) {
-            startBackup(destination)
-            return
-        }
-        password = null
+    /** Encrypts into the chosen file, then checks it. The password is not kept. */
+    fun save(password: String, leaveOut: Set<String>) {
+        val step = state as? BackupState.NewPassword ?: return
         work("Encrypting and checking the backup…") {
             app.awaitPendingWrites()
-            withContext(Dispatchers.IO) { write(destination, secret) }
+            withContext(Dispatchers.IO) { write(step.destination, password, leaveOut) }
         }
     }
 
-    private suspend fun write(destination: Uri, secret: String): BackupState {
+    private fun hasContent() =
+        BackupState.Finished("Not saved", "That file already has content. Choose a new file name.")
+
+    private suspend fun write(destination: Uri, secret: String, leaveOut: Set<String>): BackupState {
         val resolver = app.contentResolver
         // Never write over an existing file: a failure would destroy an earlier backup.
-        if (!isEmpty(destination)) {
-            return BackupState.Finished("Not saved", "That file already has content. Choose a new file name.")
-        }
+        if (!isEmpty(destination)) return hasContent()
         var complete = false
         try {
             @Suppress("DEPRECATION")
@@ -123,6 +119,11 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
 
     private fun isEmpty(file: Uri) =
         checkNotNull(app.contentResolver.openInputStream(file)).use { it.read() == -1 }
+
+    /** Removes the file the picker created, but only while it is still empty. */
+    private fun discardIfEmpty(file: Uri) {
+        runCatching { if (isEmpty(file)) DocumentsContract.deleteDocument(app.contentResolver, file) }
+    }
 
     fun chooseSource(source: Uri?) {
         if (source != null) state = BackupState.OldPassword(source, null)
@@ -166,13 +167,7 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
         val current = state
         if (current is BackupState.Working) return
         if (current is BackupState.Summary) current.backup.close()
-        if (current is BackupState.NewPassword) current.destination?.let {
-            // Remove the file the picker created, but only while it is still empty.
-            runCatching {
-                if (isEmpty(it)) DocumentsContract.deleteDocument(app.contentResolver, it)
-            }
-        }
-        password = null
+        if (current is BackupState.NewPassword) discardIfEmpty(current.destination)
         state = BackupState.Start
     }
 }

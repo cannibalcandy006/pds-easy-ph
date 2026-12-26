@@ -25,10 +25,10 @@ class BackupScreenTest {
         var result: Pair<String, Set<String>>? = null
         compose.setContent {
             Column {
-                NewPasswordStep(1, listOf(PhotoIssue("x", "Sample", false)), "Save") { p, w -> result = p to w }
+                NewPasswordStep(1, listOf(PhotoIssue("x", "Sample", false))) { p, w -> result = p to w }
             }
         }
-        val button = compose.onNodeWithText("Save")
+        val button = compose.onNodeWithText("Save backup")
         button.assertIsNotEnabled()
         compose.onNodeWithText("Backup password").performTextInput("abcdefghij")
         compose.onNodeWithText("Type it again").performTextInput("abcdefghi")

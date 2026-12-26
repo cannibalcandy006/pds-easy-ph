@@ -19,6 +19,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ph.pdseasy.PdsApp
 import ph.pdseasy.backup.BackupContainer
@@ -34,6 +35,7 @@ import java.util.Date
 fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
     val model = viewModel(key = "backup") { BackupViewModel(app) }
     val state = model.state
+    val profiles by remember { app.repository.summaries() }.collectAsStateWithLifecycle(emptyList())
 
     // No screenshots or recent-apps preview of passwords and names.
     val window = (LocalContext.current as? Activity)?.window
@@ -44,7 +46,7 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
 
     val createFile = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream"),
-    ) { model.saveTo(it) }
+    ) { model.destinationChosen(it) }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { model.chooseSource(it) }
 
     fun back() {
@@ -70,7 +72,15 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
             when (state) {
                 BackupState.Start -> {
                     Text("A backup is one password-protected file with all your profiles and photos.")
-                    Button(onClick = { model.startBackup() }, Modifier.fillMaxWidth()) { Text("Create backup") }
+                    Text(
+                        if (profiles.isEmpty()) "There are no profiles to back up yet."
+                        else "${profiles.size} profile(s) will be backed up. First choose where to save the file.",
+                    )
+                    Button(
+                        onClick = { createFile.launch("PDS-Backup-${LocalDate.now()}.pdsbak") },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = profiles.isNotEmpty(),
+                    ) { Text("Create backup") }
                     OutlinedButton(onClick = { openFile.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth()) {
                         Text("Restore backup")
                     }
@@ -81,14 +91,8 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
                     Text(state.message)
                     Text("Keep the app open.")
                 }
-                is BackupState.NewPassword -> NewPasswordStep(
-                    state.profiles, state.issues,
-                    action = if (state.destination == null) "Choose where to save" else "Save backup",
-                ) { password, withoutPhotos ->
-                    model.choosePassword(password, withoutPhotos)
-                    val destination = state.destination
-                    if (destination == null) createFile.launch("PDS-Backup-${LocalDate.now()}.pdsbak")
-                    else model.saveTo(destination)
+                is BackupState.NewPassword -> key(state.destination) {
+                    NewPasswordStep(state.profiles, state.issues, model::save)
                 }
                 is BackupState.OldPassword -> key(state) {
                     OldPasswordStep(state.error) { model.openBackup(state.source, it) }
@@ -132,7 +136,6 @@ private fun PasswordField(value: String, label: String, visible: Boolean, onChan
 fun NewPasswordStep(
     profiles: Int,
     issues: List<PhotoIssue>,
-    action: String,
     onDone: (password: String, withoutPhotos: Set<String>) -> Unit,
 ) {
     var first by remember { mutableStateOf("") }
@@ -163,7 +166,7 @@ fun NewPasswordStep(
     Button(
         onClick = { onDone(first, issues.map { it.profileId }.toSet()) },
         enabled = BackupContainer.isLongEnough(first) && first == second && (issues.isEmpty() || accepted),
-    ) { Text(action) }
+    ) { Text("Save backup") }
 }
 
 @Composable

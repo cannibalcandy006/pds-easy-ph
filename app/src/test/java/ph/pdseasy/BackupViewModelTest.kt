@@ -36,8 +36,10 @@ class BackupViewModelTest {
         runBlocking { app.repository.create("Sample") }
         val file = folder.newFile()
         val model = BackupViewModel(app)
-        model.choosePassword("fictional test password", emptySet())
-        model.saveTo(Uri.fromFile(file))
+        model.destinationChosen(Uri.fromFile(file))
+        assertTrue(model.await() is BackupState.NewPassword)
+        assertEquals(0, file.length()) // nothing is written before the password
+        model.save("fictional test password", emptySet())
         assertEquals("Backup complete", (model.await() as BackupState.Finished).title)
         assertTrue(file.length() > 55)
     }
@@ -46,9 +48,20 @@ class BackupViewModelTest {
         runBlocking { app.repository.create("Sample") }
         val file = folder.newFile().apply { writeText("an earlier backup") }
         val model = BackupViewModel(app)
-        model.choosePassword("fictional test password", emptySet())
-        model.saveTo(Uri.fromFile(file))
+        model.destinationChosen(Uri.fromFile(file))
         assertEquals("Not saved", (model.await() as BackupState.Finished).title)
         assertEquals("an earlier backup", file.readText())
+    }
+
+    @Test fun aFileThatGainedContentAfterItWasChosenIsKept() {
+        runBlocking { app.repository.create("Sample") }
+        val file = folder.newFile()
+        val model = BackupViewModel(app)
+        model.destinationChosen(Uri.fromFile(file))
+        model.await()
+        file.writeText("written by something else")
+        model.save("fictional test password", emptySet())
+        assertEquals("Not saved", (model.await() as BackupState.Finished).title)
+        assertEquals("written by something else", file.readText())
     }
 }

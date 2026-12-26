@@ -48,7 +48,8 @@ what happened, and a screenshot (fictional data only).
 ## Checks for Milestone 2B (when a test APK is approved)
 Use fictional data.
 1. Install over the current build. Profiles are unchanged.
-2. Create a backup in phone storage. It ends with "Backup complete". Note how long it takes.
+2. Tap "Create backup": the file picker opens first, then the password screen. Save to phone storage.
+   It ends with "Backup complete". Note how long it takes. Also try "Back" on the password screen: no empty file stays.
 3. Repeat to a USB drive, if available.
 4. Restore with a wrong password: an error, nothing changes.
 5. Restore with the right one: unchanged profiles show "identical" and are not selected.
