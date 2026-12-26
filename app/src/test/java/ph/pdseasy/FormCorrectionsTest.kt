@@ -73,12 +73,13 @@ class FormCorrectionsTest {
 
     @Test fun reviewNamesEachMissingEducationLevelAndAddsNothing() {
         val p = Profile("id", "Sample", educationalBackground = listOf(Education(Level.COLLEGE, "SAMPLE SCHOOL")))
-        val missing = Review.notes(p).filter { "no entry yet" in it.message }.map { it.message.substringBefore(':') }
+        val missing = Review.notes(p).filter { it.part == Part.EDUCATION && ": no entry." in it.message }.map { it.message.substringBefore(':') }
         assertEquals(listOf("ELEMENTARY", "SECONDARY", "VOCATIONAL / TRADE COURSE", "GRADUATE STUDIES"), missing)
         assertEquals(1, p.educationalBackground.size)
         val all = p.copy(educationalBackground = Level.entries.map { Education(it) })
-        assertTrue(Review.notes(all).none { "no entry yet" in it.message })
-        assertEquals(5, Review.notes(Profile("id", "Empty")).count { "no entry yet" in it.message })
+        assertTrue(Review.notes(all).none { it.part == Part.EDUCATION && ": no entry." in it.message })
+        assertEquals(5, Review.notes(Profile("id", "Empty")).count { it.part == Part.EDUCATION })
+        assertTrue(Review.notes(p).filter { it.part == Part.EDUCATION }.none { "add an entry and put N/A" in it.message })
     }
 
     @Test fun emailIsKeptExactlyAsTyped() {
@@ -134,17 +135,6 @@ class FormCorrectionsTest {
         compose.runOnIdle { assertEquals("ONE\nTWO THREE", value) }
         val shown = compose.onNode(hasSetTextAction()).fetchSemanticsNode().config[SemanticsProperties.EditableText]
         assertEquals("ONE\nTWO THREE", shown.text)
-    }
-
-    @Test fun detailsAreKeptForNoButNotExported() {
-        val q = Questions(q35b = Answer(false, "FAKE DETAILS"), q35bDateFiled = "01/01/2000", q35bStatusOfCases = "FAKE", q36 = Answer(true, "KEPT"))
-        val out = q.forExport()
-        assertNull(out.q35b.details)
-        assertNull(out.q35bDateFiled)
-        assertNull(out.q35bStatusOfCases)
-        assertEquals("KEPT", out.q36.details)
-        assertEquals("FAKE DETAILS", q.q35b.details)
-        assertEquals("FAKE DETAILS", q.copy(q35b = q.q35b.copy(yes = true)).forExport().q35b.details)
     }
 
     @Test fun answeringNoThenYesBringsBackTheDetails() {

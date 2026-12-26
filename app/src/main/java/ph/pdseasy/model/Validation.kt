@@ -34,9 +34,14 @@ object Validation {
 
     /**
      * Adds the slashes while digits are typed at the end, so a number keyboard is enough, also when
-     * finishing a partly typed date. Anything else (deleting, editing inside, words) is left as typed.
+     * finishing a partly typed date. Moving the cursor, deleting and editing inside are left as typed.
      */
     fun typeDate(before: String, typed: String): String {
+        if (typed == before) return typed
+        // A deletion: what is left is the start and the end of the old text. Never reformat it.
+        if (typed.length < before.length &&
+            typed.commonPrefixWith(before).length + typed.commonSuffixWith(before).length >= typed.length
+        ) return typed
         if (!typed.startsWith(before) || !DATE_SO_FAR.matches(before)) return formatDate(typed)
         val added = typed.substring(before.length)
         if (added.isEmpty() || !added.all { it.isDigit() }) return typed
