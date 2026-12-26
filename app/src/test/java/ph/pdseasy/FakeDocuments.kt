@@ -15,6 +15,9 @@ class FakeDocuments : Documents {
     var reportsTime = true
     var unavailable = false
     var accessLost = false
+    var reportsName = true
+    var reportsSize = true
+    var readFails = false
     val deleted = mutableListOf<String>()
 
     private fun file(uri: String) = File(Uri.parse(uri).path!!)
@@ -28,11 +31,17 @@ class FakeDocuments : Documents {
         check()
         val file = file(uri)
         if (!file.exists()) return null
-        return DocumentInfo(file.name, file.length(), file.lastModified().takeIf { reportsTime }, canDelete)
+        return DocumentInfo(
+            if (reportsName) file.name else "",
+            file.length().takeIf { reportsSize },
+            file.lastModified().takeIf { reportsTime },
+            canDelete,
+        )
     }
 
     override fun isEmpty(uri: String): Boolean {
         check()
+        if (readFails) throw IOException("cannot read")
         if (!file(uri).exists()) throw FileNotFoundException(uri)
         return file(uri).length() == 0L
     }

@@ -205,6 +205,9 @@ class BackupStore(
         throw BackupException(Problem.DAMAGED, e)
     } catch (e: IllegalArgumentException) {
         throw BackupException(Problem.DAMAGED, e)
+    } catch (e: StackOverflowError) {
+        // The JSON reader recurses, so absurdly deep nesting in a crafted file would otherwise crash the app.
+        throw BackupException(Problem.DAMAGED, e)
     }
 
     private suspend fun match(entry: Entry, manifest: Manifest): Match {

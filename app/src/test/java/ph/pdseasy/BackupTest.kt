@@ -28,6 +28,7 @@ import java.io.OutputStream
 import java.lang.reflect.Modifier
 import java.nio.ByteBuffer
 import java.util.UUID
+import javax.crypto.spec.SecretKeySpec
 
 private const val PASSWORD = "fictional test password"
 
@@ -139,6 +140,89 @@ class BackupTest {
         // The photo name is left out on purpose: restore makes a new one.
         assertEquals(profile.copy(photoPath = null), profileFromJson(JSONObject(profile.toJson().toString())))
         assertEquals(Profile("a", "b"), profileFromJson(JSONObject(Profile("a", "b").toJson().toString())))
+    }
+
+    private fun fields(value: Any) =
+        value.javaClass.declaredFields.filterNot { Modifier.isStatic(it.modifiers) }.onEach { it.isAccessible = true }
+
+    private fun assertSameKeys(model: Any, json: Any, path: String) {
+        when (model) {
+            is List<*> -> model.forEachIndexed { i, item -> assertSameKeys(item!!, (json as JSONArray).get(i), "$path[$i]") }
+            is String, is Number, is Boolean, is Enum<*> -> Unit
+            else -> {
+                json as JSONObject
+                val expected = fields(model).map { it.name }.toSet() - "photoPath"
+                assertEquals("Keys of $path", expected, json.keys().asSequence().toSet())
+                expected.forEach { key ->
+                    assertSameKeys(fields(model).single { it.name == key }.get(model)!!, json.get(key), "$path.$key")
+                }
+            }
+        }
+    }
+
+    /** Every place a key can be taken out of the JSON, as a list of steps from the top. */
+    private fun keyPaths(json: Any, above: List<Any> = emptyList()): List<List<Any>> = when (json) {
+        is JSONObject -> json.keys().asSequence().toList().flatMap {
+            listOf(above + it) + keyPaths(json.get(it), above + it)
+        }
+        is JSONArray -> (0 until json.length()).flatMap { keyPaths(json.get(it), above + it) }
+        else -> emptyList()
+    }
+
+    private fun without(json: JSONObject, path: List<Any>): JSONObject {
+        val copy = JSONObject(json.toString())
+        var at: Any = copy
+        path.dropLast(1).forEach { step ->
+            at = if (step is Int) (at as JSONArray).get(step) else (at as JSONObject).get(step as String)
+        }
+        (at as JSONObject).remove(path.last() as String)
+        return copy
+    }
+
+    // Catches a new field even if it has a default value, which "is it filled" alone would not.
+    @Test fun theBackupKeysAreExactlyTheModelFields() {
+        val profile = full()
+        assertSameKeys(profile, profile.toJson(), "profile")
+    }
+
+    @Test fun everyBackupKeyIsReadBack() {
+        // Values that differ from the defaults, so that a key that is not read shows.
+        val profile = full().copy(schemaVersion = 2, formRevision = "Test revision", photoPath = null)
+        val json = profile.toJson()
+        keyPaths(json).forEach { path ->
+            val read = runCatching { profileFromJson(without(json, path)) }.getOrNull()
+            assertNotEquals("$path is written but not read, or full() leaves it at its default", profile, read)
+        }
+    }
+
+    private fun rows(phone: Phone, table: String): List<Map<String, String?>> =
+        phone.db.openHelper.readableDatabase.query("SELECT * FROM $table").use { c ->
+            buildList {
+                while (c.moveToNext()) {
+                    add(c.columnNames.associateWith { c.getString(c.getColumnIndexOrThrow(it)) })
+                }
+            }
+        }
+
+    @Test fun everyDatabaseColumnSurvivesARoundTrip() {
+        val source = Phone()
+        source.add(full(), photo, updatedAt = 123)
+        val target = Phone()
+        target.open(source.backup()).use { target.restore(it) }
+        // A new entity or column changes this value. Then check the backup format before updating it.
+        val hash = source.db.openHelper.readableDatabase.query("SELECT identity_hash FROM room_master_table")
+            .use { it.moveToFirst(); it.getString(0) }
+        assertEquals("506ffb96c6d18f68a22faa8ed4782350", hash)
+        val tables = listOf(
+            "profile", "child", "education", "eligibility", "work_experience", "voluntary_work",
+            "learning_development", "other_information", "reference_person",
+        )
+        tables.forEach { table ->
+            val before = rows(source, table)
+            assertTrue(table, before.isNotEmpty())
+            before.forEach { row -> row.forEach { (column, value) -> assertNotNull("$table.$column", value) } }
+            assertEquals(table, before.map { it - "photoPath" }, rows(target, table).map { it - "photoPath" })
+        }
     }
 
     @Test fun databaseVersionMatches() {
@@ -454,5 +538,74 @@ class BackupTest {
         }
         assertThrows(IOException::class.java) { runBlocking { phone.store.open(failing, PASSWORD) } }
         assertTrue(phone.cache.listFiles()!!.isEmpty())
+    }
+
+    // Cryptography
+
+    @Test fun passwordsAreUtf8LikeOtherImplementations() {
+        // Expected value computed separately with Python's hashlib.
+        val key = BackupContainer.deriveKey("contrase\u00f1a ng pagsubok \u65e5\u672c", ByteArray(32) { it.toByte() }, 600_000)
+        assertEquals(
+            "c7d1fd4d5a7ff1c620fa579bbf2bb5b9d302b29b0ea13aec50ea106a2392b839",
+            key.encoded.joinToString("") { "%02x".format(it) },
+        )
+    }
+
+    @Test fun iterationLimitsAreExact() {
+        val good = crafted { }
+        fun asked(iterations: Int): Int? {
+            var seen: Int? = null
+            runCatching {
+                BackupContainer.Reader(ByteArrayInputStream(good.withInt(11, iterations))) { _, n ->
+                    seen = n
+                    SecretKeySpec(ByteArray(32), "AES")
+                }
+            }
+            return seen
+        }
+        assertNull(asked(599_999))
+        assertEquals(600_000, asked(600_000))
+        assertEquals(5_000_000, asked(5_000_000))
+        assertNull(asked(5_000_001))
+        assertNull(asked(-1))
+    }
+
+    @Test fun equalRecordsEncryptDifferentlyAndCannotBeBorrowed() {
+        fun file() = ByteArrayOutputStream().also {
+            BackupContainer.Writer(it, PASSWORD).apply {
+                repeat(2) { write(ByteArray(64)) }
+                finish()
+            }
+        }.toByteArray()
+        val a = file()
+        val b = file()
+        val (first, second) = recordStarts(a)
+        assertFalse(a.copyOfRange(first, second).contentEquals(a.copyOfRange(second, a.size)))
+        // A record from another backup with the same password does not fit.
+        val mixed = a.copyOf(second) + b.copyOfRange(second, b.size)
+        val reader = BackupContainer.Reader(ByteArrayInputStream(mixed)) { salt, n ->
+            BackupContainer.deriveKey(PASSWORD, salt, n)
+        }
+        reader.next(64)
+        assertProblem(Problem.DAMAGED) { reader.next(64) }
+    }
+
+    private fun encrypted(manifest: String) = ByteArrayOutputStream().also {
+        BackupContainer.Writer(it, PASSWORD).apply { write(manifest.toByteArray()); finish() }
+    }.toByteArray()
+
+    @Test fun malformedManifestsAreRejectedWithoutCrashing() {
+        val target = Phone()
+        listOf("", "null", "[]", "not json", "{}", "{\"a\":" + "[".repeat(200_000)).forEach {
+            val bytes = encrypted(it)
+            assertProblem(Problem.DAMAGED) { target.open(bytes) }
+        }
+        val negative = crafted { profile ->
+            profile.put("photo", 0)
+            put("photos", JSONArray().put(JSONObject().put("size", -1).put("sha256", "")))
+        }
+        // The photo record it promises is not there.
+        assertProblem(Problem.DAMAGED) { target.open(negative) }
+        assertTrue(target.all().isEmpty())
     }
 }

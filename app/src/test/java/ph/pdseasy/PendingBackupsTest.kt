@@ -209,4 +209,75 @@ class PendingBackupsTest {
         start().sweep()
         assertTrue(file.exists())
     }
+
+    @Test fun anEmptyFileDatedInTheFutureIsNotTreatedAsNew() {
+        val file = document("future.pdsbak", modified = OPENED + 3_600_000)
+        start().apply {
+            pick(file)
+            abandon(uri(file))
+        }
+        assertTrue(file.exists())
+    }
+
+    @Test fun killedJustAsWritingStartedKeepsTheFileAndSaysSo() {
+        val file = document("a.pdsbak")
+        start().apply {
+            pick(file)
+            writing(uri(file))
+        }
+        file.setLastModified(OPENED + 2500) // opening it for writing moved its time
+        val next = start()
+        next.sweep()
+        assertTrue(file.exists())
+        assertEquals(1, next.notices().size)
+    }
+
+    @Test fun missingNameAndSizeStillRemoveOnlyAProvenNewFile() {
+        provider.reportsName = false
+        provider.reportsSize = false
+        val new = document("new.pdsbak")
+        val old = document("old.pdsbak", modified = OPENED - 60_000)
+        start().apply {
+            pick(new)
+            pick(old)
+        }
+        start().sweep()
+        assertFalse(new.exists())
+        assertTrue(old.exists())
+    }
+
+    @Test fun aTimeThatDisappearsKeepsTheFileAndSaysSo() {
+        val file = document("a.pdsbak")
+        start().pick(file)
+        provider.reportsTime = false
+        val next = start()
+        next.sweep()
+        assertTrue(file.exists())
+        assertEquals(1, next.notices().size)
+    }
+
+    @Test fun aFileThatCannotBeReadIsNotDeleted() {
+        val file = document("a.pdsbak")
+        start().pick(file)
+        provider.readFails = true
+        start().sweep()
+        assertTrue(file.exists())
+        provider.readFails = false
+        start().sweep()
+        assertFalse(file.exists())
+    }
+
+    @Test fun aRecordThatCannotBeSavedNeitherCrashesNorDeletes() {
+        // Directories where the files should go make every save fail, as full storage would.
+        File(home, "picker-opened").mkdirs()
+        File(home, "${PendingBackups.RECORD}.tmp").mkdirs()
+        val file = document("a.pdsbak")
+        start().apply {
+            pick(file)
+            writing(uri(file))
+            abandon(uri(file))
+        }
+        start().sweep()
+        assertTrue(file.exists())
+    }
 }

@@ -117,7 +117,13 @@ class BackupViewModel(
         val resolver = app.contentResolver
         val file = destination.toString()
         // Never write over an existing file: a failure would destroy an earlier backup.
-        if (!isEmpty(destination)) {
+        val empty = try {
+            isEmpty(destination)
+        } catch (e: Exception) {
+            pending.abandon(file)
+            throw e
+        }
+        if (!empty) {
             pending.forget(file)
             return hasContent()
         }

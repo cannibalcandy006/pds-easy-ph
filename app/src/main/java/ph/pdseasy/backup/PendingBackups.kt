@@ -35,7 +35,8 @@ class PendingBackups(
 
     /** Call just before the file picker opens. Kept in a file because the app may be closed while it is open. */
     fun pickerOpened() {
-        pickerTime.writeText(now().toString())
+        // Without it, the file is treated as not provably new and is never deleted.
+        runCatching { pickerTime.writeText(now().toString()) }
     }
 
     /** The picker returned [uri]. A file with content is not recorded, so it can never be deleted. */
@@ -46,7 +47,9 @@ class PendingBackups(
         if (!runCatching { documents.isEmpty(uri) }.getOrDefault(false)) return
         val info = runCatching { documents.info(uri) }.getOrNull()
         val modified = info?.modified
-        val created = opened != null && modified != null && modified >= opened - CLOCK_TOLERANCE
+        // A time in the future proves nothing either.
+        val created = opened != null && modified != null &&
+            modified in (opened - CLOCK_TOLERANCE)..(now() + CLOCK_TOLERANCE)
         documents.keepAccess(uri)
         active += uri
         val saved = read()
@@ -73,7 +76,8 @@ class PendingBackups(
     /** Writing or checking failed. The content is ours, so a file created for this backup is removed. */
     @Synchronized
     fun failed(uri: String) {
-        val entry = read().entries.firstOrNull { it.uri == uri } ?: return
+        val entry = read().entries.firstOrNull { it.uri == uri }
+            ?: return close(uri, notice = incomplete(Entry(uri, "", null, created = false)))
         val removed = entry.created && runCatching { documents.delete(uri) }.getOrDefault(false)
         close(uri, notice = if (removed) null else incomplete(entry))
     }
@@ -112,7 +116,11 @@ class PendingBackups(
             return close(entry.uri, notice = if (entry.writing) incomplete(entry) else null)
         }
         // The same address can later hold another file of the same name.
-        if (info.name != entry.name || info.modified != entry.modified) return close(entry.uri, notice = null)
+        if (info.name != entry.name || info.modified != entry.modified) {
+            // Keep it. Say so if it may be ours: writing had started, or the time can no longer be checked.
+            val unsure = entry.writing || info.modified == null
+            return close(entry.uri, notice = if (unsure) leftOver(entry) else null)
+        }
         val removed = info.canDelete && runCatching { documents.delete(entry.uri) }.getOrDefault(false)
         close(entry.uri, notice = if (removed) null else leftOver(entry))
     }
@@ -149,8 +157,12 @@ class PendingBackups(
         )
     }.getOrDefault(Saved(emptyList(), emptyList()))
 
-    // A record that cannot be read means nothing is deleted.
+    // A record that cannot be read or saved means nothing extra is deleted, and never a crash (full storage).
     private fun write(entries: List<Entry>, notices: List<String>) {
+        runCatching { save(entries, notices) }
+    }
+
+    private fun save(entries: List<Entry>, notices: List<String>) {
         if (entries.isEmpty() && notices.isEmpty()) {
             record.delete()
             return

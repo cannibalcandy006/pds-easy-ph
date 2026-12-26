@@ -36,7 +36,7 @@ what happened, and a screenshot (fictional data only).
 - The test signing key is held in GitHub repository secrets, not in the repository. It is for testing only.
   A build stops if the key is missing or wrong.
 
-## Checks for Milestone 2A (when a test APK is approved)
+## Checks for Milestone 2A (passed on Build #31)
 1. Install over Build #23. Profiles and saved entries are unchanged.
 2. Section IV shows the heading with barangay eligibility and driver's licence.
 3. Review names each missing education level.

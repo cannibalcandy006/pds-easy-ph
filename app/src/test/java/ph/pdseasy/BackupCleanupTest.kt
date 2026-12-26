@@ -86,4 +86,14 @@ class BackupCleanupTest {
         model.dismissNotices()
         waitFor { model.notices.isEmpty() }
     }
+
+    @Test fun aChosenFileThatVanishesIsNotReportedAsSaved() {
+        val model = BackupViewModel(app, pending)
+        val file = atPasswordStep(model)
+        file.delete()
+        model.save("fictional test password", emptySet())
+        waitFor { model.state is BackupState.Finished }
+        assertNotEquals("Backup complete", (model.state as BackupState.Finished).title)
+        assertFalse(file.exists())
+    }
 }

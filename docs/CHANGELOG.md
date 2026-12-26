@@ -3,9 +3,12 @@
 ## Milestone 2B: encrypted backup and restore (under review, no test APK yet)
 - "Back up / Restore" on the home screen: one password-protected file with all profiles and photos.
 - Restore checks the whole file, shows a summary and only adds profiles.
+- The destination is chosen before the password. The empty file of an unfinished backup is removed when it can be
+  proven to be that file.
+- Review fixes: future-dated files are never deleted; no crash from full storage or deeply nested backup content.
 - No database, workflow, signing or dependency change.
 
-## Milestone 2A: form accuracy and input (under review, no test APK yet)
+## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)
 - Item 27 heading now uses the main form (C2) wording.
 - Review names each education level that has no entry, without prescribing N/A for it. Nothing is added automatically.
 - Editing a date never reformats on cursor moves or deletions.
