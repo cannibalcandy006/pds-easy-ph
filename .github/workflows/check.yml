@@ -3,8 +3,14 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Temporary: regular use stops GitHub removing the cached signing key (removed after 7 idle days).
+  schedule:
+    - cron: '17 1 */3 * *'
 permissions:
   contents: read
+env:
+  # Public fingerprint of the test signing certificate.
+  PDS_CERT_SHA256: ebd788c6f70ce95bdc64baa81d089cb3621713fe133af48ff8c9f09b22c5d72e
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,29 +29,34 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      # One debug key for all test builds. It is not a release key and is never committed.
-      - name: Restore test signing key
-        id: key
+      # One fixed debug key for all test builds. It is not a release key and is never committed.
+      # A missing key stops the build: a different key could not update installed test apps.
+      # Cache fallback is temporary, until the repository secret is set and verified.
+      - name: Restore test signing key from cache
         if: github.event_name != 'pull_request'
         uses: actions/cache/restore@v4
         with:
           path: ~/pds-debug
           key: pds-debug-keystore-v1
-      - name: Create test signing key (first build only)
-        if: github.event_name != 'pull_request' && steps.key.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p ~/pds-debug
-          keytool -genkeypair -keystore ~/pds-debug/debug.keystore -storepass android -keypass android \
-            -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
-      - name: Save test signing key
-        if: github.event_name != 'pull_request' && steps.key.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ~/pds-debug
-          key: pds-debug-keystore-v1
-      - name: Use test signing key
+      - name: Use and verify test signing key
         if: github.event_name != 'pull_request'
-        run: echo "PDS_DEBUG_KEYSTORE=$HOME/pds-debug/debug.keystore" >> "$GITHUB_ENV"
+        env:
+          KEY_B64: ${{ secrets.PDS_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEY_B64" ]; then
+            file="$RUNNER_TEMP/pds-debug.keystore"
+            (umask 077; printf '%s' "$KEY_B64" | base64 -d > "$file")
+            echo "Signing key source: repository secret"
+          else
+            file="$HOME/pds-debug/debug.keystore"
+            echo "Signing key source: Actions cache"
+          fi
+          test -f "$file" || { echo "::error::Test signing key not found. Not creating a new one."; exit 1; }
+          actual=$(keytool -list -v -keystore "$file" -storepass android -alias androiddebugkey \
+            | awk '/SHA256:/{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "Certificate SHA-256: $actual"
+          test "$actual" = "$PDS_CERT_SHA256" || { echo "::error::Wrong signing certificate."; exit 1; }
+          echo "PDS_DEBUG_KEYSTORE=$file" >> "$GITHUB_ENV"
 
       - run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
 
@@ -56,6 +67,9 @@ jobs:
           "$tools/aapt2" dump permissions "$apk"
           ! "$tools/aapt2" dump permissions "$apk" | grep -q 'android.permission.INTERNET'
           "$tools/apksigner" verify --print-certs "$apk" | grep SHA-256
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            "$tools/apksigner" verify --print-certs "$apk" | grep -q "SHA-256 digest: $PDS_CERT_SHA256"
+          fi
 
       - name: Upload test APK
         if: github.event_name != 'pull_request'
