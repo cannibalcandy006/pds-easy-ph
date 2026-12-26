@@ -33,7 +33,14 @@ what happened, and a screenshot (fictional data only).
 ## Notes
 - The APK is downloadable by any signed-in GitHub user because the repository is public. Artifacts expire after 30 days
   (run the workflow again from the Actions page for a new one).
-- The test signing key is kept in the GitHub Actions cache, not in the repository. It is for testing only:
-  caches in a public repository can be read by workflows from pull requests. GitHub removes caches unused
-  for 7 days; the next build then has a **new key** and will not install over the old app.
-  Check this before updating after a long break.
+- The test signing key is held in GitHub repository secrets, not in the repository. It is for testing only.
+  A build stops if the key is missing or wrong.
+
+## Checks for Milestone 2A (when a test APK is approved)
+1. Install over Build #23. Profiles and saved entries are unchanged.
+2. Section IV shows the heading with barangay eligibility and driver's licence.
+3. Review names each missing education level.
+4. Section 42 shows the declaration and the every-page signing reminder.
+5. Date, year, number, phone and ID fields open a number keypad; a date can be typed as eight digits.
+6. Enter adds no line break. E-mail stays as typed.
+7. Answer YES, type details, choose NO, then YES: the details return, also after reopening the app.

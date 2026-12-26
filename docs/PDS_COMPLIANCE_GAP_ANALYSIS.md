@@ -2,6 +2,9 @@
 
 App reviewed at commit `84d0426` (database version 1). Source reading only; no code was changed.
 
+## Milestone 2A update
+Addressed on branch `milestone-2a`, awaiting review: **G1, G2, G3, G8**, and **G10** (the rule exists; the export that will use it does not). The tables below describe the app as of `84d0426`.
+
 ## Status by section
 | Section | State | Main gaps |
 |---|---|---|
