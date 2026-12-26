@@ -19,7 +19,7 @@ import ph.pdseasy.deleteProfile
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfilesScreen(app: PdsApp, onOpen: (String) -> Unit) {
+fun ProfilesScreen(app: PdsApp, onOpen: (String) -> Unit, onBackup: () -> Unit) {
     val profiles by remember { app.repository.summaries() }.collectAsStateWithLifecycle(emptyList())
     val scope = rememberCoroutineScope()
     var adding by rememberSaveable { mutableStateOf(false) }
@@ -38,6 +38,12 @@ fun ProfilesScreen(app: PdsApp, onOpen: (String) -> Unit) {
         ) {
             item { Text(stringResource(R.string.home_note), style = MaterialTheme.typography.bodyMedium) }
             item { Text("Test version $version. Use fictional information only.", style = MaterialTheme.typography.bodySmall) }
+            item {
+                Column {
+                    Text("Your profiles are only on this phone. Keep a backup.", style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = onBackup) { Text("Back up / Restore") }
+                }
+            }
             if (profiles.isEmpty()) item { Text(stringResource(R.string.home_empty)) }
             items(profiles, key = { it.id }) { p ->
                 Card(onClick = { onOpen(p.id) }, modifier = Modifier.fillMaxWidth()) {
