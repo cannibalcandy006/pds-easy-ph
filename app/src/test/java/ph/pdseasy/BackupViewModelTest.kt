@@ -4,7 +4,9 @@ import android.os.Looper
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
@@ -34,6 +36,23 @@ class BackupViewModelTest {
     private val pending by lazy { PendingBackups(home) }
     private val old by lazy { File(folder, "old.pdsbak").apply { writeText("an earlier backup") } }
 
+    private val models = mutableListOf<BackupViewModel>()
+
+    private fun model(records: PendingBackups = pending) = BackupViewModel(app, records).also { models += it }
+
+    /**
+     * No test may end with work still on its way to the main thread. Robolectric would drop it, and Compose tests
+     * running later in the same process would then never become idle.
+     */
+    @After fun finishBackgroundWork() {
+        repeat(3000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (models.all { it.viewModelScope.coroutineContext.job.children.none() }) return
+            Thread.sleep(10)
+        }
+        error("Background work did not finish")
+    }
+
     /** After every scenario: nothing deleted, and the file that was already there unchanged. */
     @After fun existingFilesAreUntouched() {
         assertTrue(provider.deletions.isEmpty())
@@ -57,7 +76,7 @@ class BackupViewModelTest {
         provider
         val factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>) = BackupViewModel(app, pending) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>) = model() as T
         }
         val model = ViewModelProvider(store, factory)[BackupViewModel::class.java]
         model.destinationChosen(TREE)
@@ -110,7 +129,7 @@ class BackupViewModelTest {
     @Test fun cancellingTheFolderPickerDoesNothing() {
         old
         provider
-        val model = BackupViewModel(app, pending)
+        val model = model()
         model.destinationChosen(null)
         assertEquals(BackupState.Start, model.state)
     }
@@ -118,7 +137,7 @@ class BackupViewModelTest {
     @Test fun anUnusableFolderIsRejectedBeforeThePassword() {
         old
         provider.supportsCreate = false
-        val model = BackupViewModel(app, pending)
+        val model = model()
         model.destinationChosen(TREE)
         assertEquals("Choose another folder", (model.await() as BackupState.Finished).title)
         assertTrue(provider.created.isEmpty())
@@ -173,7 +192,7 @@ class BackupViewModelTest {
         provider
         val half = File(folder, "half.pdsbak").apply { writeText("PDSEZBAK half") }
         PendingBackups(home).begin(half.name) // then the process dies
-        val model = BackupViewModel(app, PendingBackups(home))
+        val model = model(PendingBackups(home))
         repeat(3000) {
             shadowOf(Looper.getMainLooper()).idle()
             if (model.notices.isEmpty()) Thread.sleep(10)
