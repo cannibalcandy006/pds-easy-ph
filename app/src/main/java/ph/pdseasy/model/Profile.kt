@@ -177,6 +177,19 @@ data class Questions(
     @Embedded(prefix = "q40c_") val q40c: Answer = Answer(),
 )
 
+/**
+ * What an export may print: details belong to a YES answer. The saved profile keeps them, so changing
+ * an answer back to YES shows them again.
+ */
+fun Questions.forExport(): Questions {
+    fun Answer.shown() = if (yes == true) this else copy(details = null)
+    return Questions(
+        q34a.shown(), q34b.shown(), q35a.shown(), q35b.shown(),
+        q35bDateFiled.takeIf { q35b.yes == true }, q35bStatusOfCases.takeIf { q35b.yes == true },
+        q36.shown(), q37.shown(), q38a.shown(), q38b.shown(), q39.shown(), q40a.shown(), q40b.shown(), q40c.shown(),
+    )
+}
+
 data class Reference(
     val name: String? = null,
     val officeResidentialAddress: String? = null,

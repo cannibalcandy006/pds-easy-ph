@@ -1,5 +1,14 @@
 # Changelog
 
+## Milestone 2A: form accuracy and input (under review, no test APK yet)
+- Item 27 heading now uses the main form (C2) wording.
+- Review names each education level that has no entry, without prescribing N/A for it. Nothing is added automatically.
+- Editing a date never reformats on cursor moves or deletions.
+- The item 42 declaration from the official workbook is shown, with a reminder to sign and date every page.
+- Number keyboards for numbers, dates, years, phone and ID numbers; a "Present" button; Enter no longer adds line breaks; no capitals or autocorrect for e-mail and reference contacts.
+- Details of a NO answer stay saved and are excluded from the export view (`Questions.forExport()`).
+- No database change.
+
 ## Phase 4: device testing fixes
 - Cursor stays at the end of a date after the slashes are added.
 - "Present" and "N/A" are accepted in any letter case.

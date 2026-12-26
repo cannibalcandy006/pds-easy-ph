@@ -31,7 +31,7 @@ fun LazyListScope.questionsSection(q: Questions, set: (Questions) -> Unit) {
     question("35b", "b. Have you been criminally charged before any court?", "If YES, give details", q.q35b) { set(q.copy(q35b = it)) }
     if (q.q35b.yes == true) {
         item(key = "35b-date") { Field("Date Filed", q.q35bDateFiled, { set(q.copy(q35bDateFiled = it)) }, Kind.DATE) }
-        item(key = "35b-status") { Field("Status of Case/s", q.q35bStatusOfCases, { set(q.copy(q35bStatusOfCases = it)) }) }
+        item(key = "35b-status") { Field("Status of Case/s", q.q35bStatusOfCases, { set(q.copy(q35bStatusOfCases = it)) }, long = true) }
     }
     question("36", "36. Have you ever been convicted of any crime or violation of any law, decree, ordinance or regulation by any court or tribunal?", "If YES, give details", q.q36) { set(q.copy(q36 = it)) }
     question("37", "37. Have you ever been separated from the service in any of the following modes: resignation, retirement, dropped from the rolls, dismissal, termination, end of term, finished contract or phased out (abolition) in the public or private sector?", "If YES, give details", q.q37) { set(q.copy(q37 = it)) }
@@ -50,7 +50,7 @@ private fun LazyListScope.question(key: String, text: String, detailLabel: Strin
             Text(text)
             Choice(null, listOf(true, false), a.yes, { if (it) "YES" else "NO" }) { set(a.copy(yes = it)) }
             // Details typed earlier are kept while the answer is changed.
-            if (a.yes == true) Field(detailLabel, a.details, { set(a.copy(details = it)) })
+            if (a.yes == true) Field(detailLabel, a.details, { set(a.copy(details = it)) }, long = true)
         }
     }
 }
@@ -62,14 +62,29 @@ fun LazyListScope.referencesSection(list: List<Reference>, open: MutableState<St
         summary = { it.name ?: "Reference" }, onChange = set,
     ) { r, change ->
         Field("NAME (FIRST NAME, MI, SURNAME)", r.name, { change(r.copy(name = it)) })
-        Field("OFFICE / RESIDENTIAL ADDRESS", r.officeResidentialAddress, { change(r.copy(officeResidentialAddress = it)) })
-        Field("CONTACT NO. AND/OR EMAIL", r.contactNoAndOrEmail, { change(r.copy(contactNoAndOrEmail = it)) })
+        Field("OFFICE / RESIDENTIAL ADDRESS", r.officeResidentialAddress, { change(r.copy(officeResidentialAddress = it)) }, long = true)
+        Field("CONTACT NO. AND/OR EMAIL", r.contactNoAndOrEmail, { change(r.copy(contactNoAndOrEmail = it)) }, Kind.CONTACT)
     }
 }
+
+/** Item 42 of the official workbook (C4). Only its layout spacing is collapsed to single spaces. */
+const val DECLARATION_TEXT =
+    "I declare under oath that I have personally accomplished this Personal Data Sheet which is a true, correct, " +
+        "and complete statement pursuant to the provisions of pertinent laws, rules, and regulations of the Republic " +
+        "of the Philippines. I authorize the agency head/authorized representative to verify/validate the contents " +
+        "stated herein. I agree that any misrepresentation made in this document and its attachments shall cause the " +
+        "filing of administrative/criminal case/s against me."
+
+const val SIGNING_REMINDER =
+    "The official Guide requires your e-signature or digital certificate and the date of accomplishment at the " +
+        "bottom of every page. Check each page before you submit it."
 
 fun LazyListScope.declarationSection(editor: EditorViewModel, profile: Profile) {
     val id = profile.governmentIssuedId
     fun set(v: GovernmentIssuedId) = editor.edit { it.copy(governmentIssuedId = v) }
+    item { Heading("42. Declaration") }
+    item(key = "declaration") { Text(DECLARATION_TEXT) }
+    item(key = "signing") { Text(SIGNING_REMINDER, style = MaterialTheme.typography.bodyMedium) }
     item { Heading("Government Issued ID") }
     item { Field("Government Issued ID", id.type, { set(id.copy(type = it)) }) }
     item { Field("ID/License/Passport No.", id.idLicensePassportNo, { set(id.copy(idLicensePassportNo = it)) }) }
@@ -78,7 +93,7 @@ fun LazyListScope.declarationSection(editor: EditorViewModel, profile: Profile) 
     item { DateAccomplished(profile.dateAccomplished) { v -> editor.edit { it.copy(dateAccomplished = v) } } }
     item { PhotoPicker(editor, profile) }
     item {
-        Text("Sign, add your thumbmark and take the oath yourself on the finished form. The app leaves those parts blank.")
+        Text("Sign, add your thumbmark and take the oath yourself on the finished form. The person administering the oath fills in their own part. The app leaves all of these blank.")
     }
 }
 

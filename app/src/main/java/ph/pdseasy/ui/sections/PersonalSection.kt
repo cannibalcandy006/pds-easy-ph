@@ -40,11 +40,11 @@ fun LazyListScope.personalSection(p: PersonalInformation, set: (PersonalInformat
     item { Field("7. HEIGHT (m)", p.heightM, { set(p.copy(heightM = it)) }, Kind.NUMBER) }
     item { Field("8. WEIGHT (kg)", p.weightKg, { set(p.copy(weightKg = it)) }, Kind.NUMBER) }
     item { Field("9. BLOOD TYPE", p.bloodType, { set(p.copy(bloodType = it)) }) }
-    item { Field("10. UMID ID NO.", p.umidIdNo, { set(p.copy(umidIdNo = it)) }) }
-    item { Field("11. PAG-IBIG ID NO.", p.pagIbigIdNo, { set(p.copy(pagIbigIdNo = it)) }) }
-    item { Field("12. PHILHEALTH NO.", p.philHealthNo, { set(p.copy(philHealthNo = it)) }) }
-    item { Field("13. PhilSys Card Number (PCN)", p.philSysCardNumber, { set(p.copy(philSysCardNumber = it)) }) }
-    item { Field("14. TIN NO.", p.tinNo, { set(p.copy(tinNo = it)) }) }
+    item { Field("10. UMID ID NO.", p.umidIdNo, { set(p.copy(umidIdNo = it)) }, Kind.ID_NUMBER) }
+    item { Field("11. PAG-IBIG ID NO.", p.pagIbigIdNo, { set(p.copy(pagIbigIdNo = it)) }, Kind.ID_NUMBER) }
+    item { Field("12. PHILHEALTH NO.", p.philHealthNo, { set(p.copy(philHealthNo = it)) }, Kind.ID_NUMBER) }
+    item { Field("13. PhilSys Card Number (PCN)", p.philSysCardNumber, { set(p.copy(philSysCardNumber = it)) }, Kind.ID_NUMBER) }
+    item { Field("14. TIN NO.", p.tinNo, { set(p.copy(tinNo = it)) }, Kind.ID_NUMBER) }
     item { Field("15. AGENCY EMPLOYEE NO.", p.agencyEmployeeNo, { set(p.copy(agencyEmployeeNo = it)) }) }
     item { CitizenshipFields(p.citizenship) { set(p.copy(citizenship = it)) } }
     item { Heading("17. RESIDENTIAL ADDRESS") }
@@ -61,8 +61,8 @@ fun LazyListScope.personalSection(p: PersonalInformation, set: (PersonalInformat
         }
     }
     address("perm", p.permanentAddress) { set(p.copy(permanentAddress = it)) }
-    item { Field("19. TELEPHONE NO.", p.telephoneNo, { set(p.copy(telephoneNo = it)) }) }
-    item { Field("20. MOBILE NO.", p.mobileNo, { set(p.copy(mobileNo = it)) }) }
+    item { Field("19. TELEPHONE NO.", p.telephoneNo, { set(p.copy(telephoneNo = it)) }, Kind.PHONE) }
+    item { Field("20. MOBILE NO.", p.mobileNo, { set(p.copy(mobileNo = it)) }, Kind.PHONE) }
     item { Field("21. E-MAIL ADDRESS (if any)", p.emailAddress, { set(p.copy(emailAddress = it)) }, Kind.EMAIL) }
 }
 
@@ -73,7 +73,7 @@ private fun LazyListScope.address(key: String, a: Address, set: (Address) -> Uni
     item(key = "$key-4") { Field("Barangay", a.barangay, { set(a.copy(barangay = it)) }) }
     item(key = "$key-5") { Field("City/Municipality", a.cityMunicipality, { set(a.copy(cityMunicipality = it)) }) }
     item(key = "$key-6") { Field("Province", a.province, { set(a.copy(province = it)) }) }
-    item(key = "$key-7") { Field("ZIP CODE", a.zipCode, { set(a.copy(zipCode = it)) }) }
+    item(key = "$key-7") { Field("ZIP CODE", a.zipCode, { set(a.copy(zipCode = it)) }, Kind.PHONE) }
 }
 
 @Composable

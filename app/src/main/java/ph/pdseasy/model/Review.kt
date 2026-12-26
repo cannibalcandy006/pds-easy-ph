@@ -88,7 +88,10 @@ object Review {
             field(s, "Mother MIDDLE NAME", f.mothersMaidenName.middleName)
         }
 
-        empty(Part.EDUCATION, "EDUCATIONAL BACKGROUND", p.educationalBackground)
+        // The form has a row for each of the five levels, so each one is checked on its own.
+        Level.entries.filter { level -> p.educationalBackground.none { it.level == level } }.forEach { level ->
+            add(Note(Part.EDUCATION, "${level.label}: no entry. If you attended this level, add your record. The official Guide does not clearly say how to show a level that does not apply; you may ask the office you are applying to."))
+        }
         p.educationalBackground.forEach { e ->
             val n = e.level.label
             field(Part.EDUCATION, "$n NAME OF SCHOOL", e.nameOfSchool)
