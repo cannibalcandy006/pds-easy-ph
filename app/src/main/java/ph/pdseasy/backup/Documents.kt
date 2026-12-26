@@ -10,7 +10,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 
-data class Child(val id: String, val name: String)
+data class FolderEntry(val id: String, val name: String)
 
 data class Created(val uri: String, val id: String, val name: String, val size: Long?)
 
@@ -20,7 +20,7 @@ data class Created(val uri: String, val id: String, val name: String, val size: 
  */
 interface Documents {
     /** Everything in the folder. Throws if it cannot take new files or cannot be listed completely. */
-    fun list(folder: String): List<Child>
+    fun list(folder: String): List<FolderEntry>
     fun create(folder: String, name: String): Created
     /** For writing, in append mode. Throws, having written nothing, unless the open file holds no bytes. */
     fun openEmpty(uri: String): FileOutputStream
@@ -51,7 +51,7 @@ fun Documents.createNew(folder: String, name: String): Created {
 }
 
 class AndroidDocuments(private val resolver: ContentResolver) : Documents {
-    override fun list(folder: String): List<Child> {
+    override fun list(folder: String): List<FolderEntry> {
         val tree = Uri.parse(folder)
         val id = DocumentsContract.getTreeDocumentId(tree)
         query(DocumentsContract.buildDocumentUriUsingTree(tree, id), Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS)
@@ -68,10 +68,10 @@ class AndroidDocuments(private val resolver: ContentResolver) : Documents {
             ) {
                 throw UnsafeDestination("The folder could not be listed completely")
             }
-            val found = ArrayList<Child>(it.count)
+            val found = ArrayList<FolderEntry>(it.count)
             while (it.moveToNext()) {
                 if (it.isNull(0) || it.isNull(1)) throw UnsafeDestination("The folder could not be listed completely")
-                found += Child(it.getString(0), it.getString(1))
+                found += FolderEntry(it.getString(0), it.getString(1))
             }
             return found
         }
