@@ -135,4 +135,22 @@ class CountryPickerTest {
         save(value)
         assertNull(app.repository.load(id)!!.personalInformation.citizenship.country)
     }
+
+    @Test fun burmaAndMyanmarBothShowAndSaveTheOfficialName() = runBlocking {
+        val app = context as PdsApp
+        val id = app.repository.create("Burma")
+        show(Citizenship(dualCitizenship = true))
+        for (term in listOf("Myanmar", "Burma")) {
+            compose.runOnIdle { value = value.copy(country = null) }
+            compose.onNodeWithText("Select country").performClick()
+            search(term)
+            compose.onNode(isSelectable() and hasText("Myanmar")).assertDoesNotExist()
+            entry("Burma").performClick()
+            compose.onNodeWithText("Burma").assertExists()
+
+            val p = app.repository.load(id)!!
+            app.repository.save(p.copy(personalInformation = p.personalInformation.copy(citizenship = value)))
+            assertEquals(term, "Burma", app.repository.load(id)!!.personalInformation.citizenship.country)
+        }
+    }
 }
