@@ -1,18 +1,25 @@
 package ph.pdseasy.ui.sections
 
 import android.content.Context
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import ph.pdseasy.model.*
 import ph.pdseasy.ui.components.*
+
+/** Official workbook wording, item 16. */
+private const val COUNTRY_LABEL = "Pls. indicate country:"
 
 /** The country list of the official workbook. */
 fun countries(context: Context): List<String> =
@@ -70,7 +77,7 @@ private fun LazyListScope.address(key: String, a: Address, set: (Address) -> Uni
 }
 
 @Composable
-private fun CitizenshipFields(c: Citizenship, set: (Citizenship) -> Unit) {
+internal fun CitizenshipFields(c: Citizenship, set: (Citizenship) -> Unit) {
     var picking by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("16. CITIZENSHIP", style = MaterialTheme.typography.labelLarge)
@@ -91,26 +98,43 @@ private fun CitizenshipFields(c: Citizenship, set: (Citizenship) -> Unit) {
         if (c.dualCitizenship == true) {
             Text("If holder of dual citizenship, please indicate the details.", style = MaterialTheme.typography.bodySmall)
             Choice(null, CitizenshipMode.entries, c.mode, { it.label }) { set(c.copy(mode = it)) }
-            OutlinedButton(onClick = { picking = true }) { Text(c.country ?: "Pls. indicate country") }
+            Text(COUNTRY_LABEL, style = MaterialTheme.typography.labelLarge)
+            OutlinedButton(onClick = { picking = true }) { Text(c.country ?: "Select country") }
         }
     }
-    if (picking) CountryDialog(onDismiss = { picking = false }) { set(c.copy(country = it)); picking = false }
+    if (picking) CountryDialog(c.country, onDismiss = { picking = false }) { set(c.copy(country = it)); picking = false }
 }
 
 @Composable
-private fun CountryDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
+private fun CountryDialog(selected: String?, onDismiss: () -> Unit, onPick: (String) -> Unit) {
     val context = LocalContext.current
     val all = remember { countries(context) }
     var query by remember { mutableStateOf("") }
+    val matches = searchCountries(all, query)
+    // Opens at the current choice; a search starts from the top.
+    val list = rememberLazyListState(maxOf(0, all.indexOf(selected)))
+    LaunchedEffect(query) { if (query.isNotEmpty()) list.scrollToItem(0) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Country") },
+        title = { Text(COUNTRY_LABEL) },
         text = {
             Column {
                 OutlinedTextField(query, { query = it }, label = { Text("Search") }, singleLine = true)
-                LazyColumn(Modifier.heightIn(max = 320.dp)) {
-                    items(all.filter { it.contains(query, ignoreCase = true) }) { country ->
-                        Text(country, Modifier.fillMaxWidth().clickable { onPick(country) }.padding(vertical = 12.dp))
+                if (matches.isEmpty()) Text("No matches", Modifier.padding(vertical = 12.dp))
+                LazyColumn(Modifier.heightIn(max = 320.dp), state = list) {
+                    items(matches) { country ->
+                        val chosen = country == selected
+                        val colors = MaterialTheme.colorScheme
+                        val color = if (chosen) colors.onPrimaryContainer else colors.onSurface
+                        Row(
+                            Modifier.fillMaxWidth()
+                                .background(if (chosen) colors.primaryContainer else Color.Transparent)
+                                .selectable(selected = chosen) { onPick(country) }
+                                .padding(horizontal = 8.dp, vertical = 12.dp),
+                        ) {
+                            Text(country, Modifier.weight(1f), color = color, fontWeight = if (chosen) FontWeight.Bold else null)
+                            if (chosen) Text("✓", color = color)
+                        }
                     }
                 }
             }
