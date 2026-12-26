@@ -1,7 +1,6 @@
 package ph.pdseasy.ui
 
 import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,6 +14,7 @@ import ph.pdseasy.PdsApp
 import ph.pdseasy.awaitPendingWrites
 import ph.pdseasy.backup.BackupException
 import ph.pdseasy.backup.OpenBackup
+import ph.pdseasy.backup.PendingBackups
 import ph.pdseasy.backup.PhotoIssue
 
 sealed interface BackupState {
@@ -28,15 +28,42 @@ sealed interface BackupState {
 }
 
 /** Passwords are held only in memory, never in saved screen state. */
-class BackupViewModel(private val app: PdsApp) : ViewModel() {
+class BackupViewModel(
+    private val app: PdsApp,
+    private val pending: PendingBackups = app.pendingBackups,
+) : ViewModel() {
     var state by mutableStateOf<BackupState>(BackupState.Start)
         private set
+    /** Files that could not be removed or may be incomplete. */
+    var notices by mutableStateOf(emptyList<String>())
+        private set
+
+    init {
+        cleanUp { sweep() }
+    }
+
+    private fun cleanUp(action: PendingBackups.() -> Unit) {
+        viewModelScope.launch {
+            notices = withContext(Dispatchers.IO) {
+                pending.action()
+                pending.notices()
+            }
+        }
+    }
+
+    fun dismissNotices() {
+        cleanUp { dismissNotices() }
+    }
+
+    fun pickerOpened() {
+        pending.pickerOpened()
+    }
 
     private fun work(message: String, block: suspend () -> BackupState) {
         if (state is BackupState.Working) return
         state = BackupState.Working(message)
         viewModelScope.launch {
-            state = try {
+            val next = try {
                 block()
             } catch (e: CancellationException) {
                 throw e
@@ -47,6 +74,8 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
             } catch (e: OutOfMemoryError) {
                 BackupState.Finished("Not completed", "This phone ran out of memory. Close other apps and try again.")
             }
+            notices = withContext(Dispatchers.IO) { pending.notices() }
+            state = next
         }
     }
 
@@ -57,13 +86,15 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
             app.awaitPendingWrites()
             withContext(Dispatchers.IO) {
                 try {
+                    pending.chosen(destination.toString())
                     if (!isEmpty(destination)) {
+                        pending.forget(destination.toString())
                         hasContent()
                     } else {
                         BackupState.NewPassword(app.repository.ids().size, app.backups.photoIssues(), destination)
                     }
                 } catch (e: Exception) {
-                    discardIfEmpty(destination)
+                    pending.abandon(destination.toString())
                     throw e
                 }
             }
@@ -84,8 +115,13 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
 
     private suspend fun write(destination: Uri, secret: String, leaveOut: Set<String>): BackupState {
         val resolver = app.contentResolver
+        val file = destination.toString()
         // Never write over an existing file: a failure would destroy an earlier backup.
-        if (!isEmpty(destination)) return hasContent()
+        if (!isEmpty(destination)) {
+            pending.forget(file)
+            return hasContent()
+        }
+        pending.writing(file)
         var complete = false
         try {
             @Suppress("DEPRECATION")
@@ -107,23 +143,19 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
                 )
             }
             complete = true
+            pending.forget(file)
             return BackupState.Finished(
                 "Backup complete",
                 "${written.profiles} profile(s) saved and checked. Keep a second copy away from this phone, " +
                     "and remember the password: it cannot be recovered.",
             )
         } finally {
-            if (!complete) runCatching { DocumentsContract.deleteDocument(resolver, destination) }
+            if (!complete) pending.failed(file)
         }
     }
 
     private fun isEmpty(file: Uri) =
         checkNotNull(app.contentResolver.openInputStream(file)).use { it.read() == -1 }
-
-    /** Removes the file the picker created, but only while it is still empty. */
-    private fun discardIfEmpty(file: Uri) {
-        runCatching { if (isEmpty(file)) DocumentsContract.deleteDocument(app.contentResolver, file) }
-    }
 
     fun chooseSource(source: Uri?) {
         if (source != null) state = BackupState.OldPassword(source, null)
@@ -167,7 +199,13 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
         val current = state
         if (current is BackupState.Working) return
         if (current is BackupState.Summary) current.backup.close()
-        if (current is BackupState.NewPassword) discardIfEmpty(current.destination)
+        if (current is BackupState.NewPassword) cleanUp { abandon(current.destination.toString()) }
         state = BackupState.Start
+    }
+
+    /** The screen is gone for good (not just rotated) while waiting for the password. */
+    override fun onCleared() {
+        val step = state as? BackupState.NewPassword ?: return
+        app.cleanupScope.launch { pending.abandon(step.destination.toString()) }
     }
 }

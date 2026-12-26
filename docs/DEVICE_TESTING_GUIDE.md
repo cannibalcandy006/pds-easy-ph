@@ -50,6 +50,8 @@ Use fictional data.
 1. Install over the current build. Profiles are unchanged.
 2. Tap "Create backup": the file picker opens first, then the password screen. Save to phone storage.
    It ends with "Backup complete". Note how long it takes. Also try "Back" on the password screen: no empty file stays.
+   Then, on the password screen, close the app from recent apps (or Settings > Force stop) and open it again,
+   go to "Back up / Restore": the empty file is gone, or its name is shown. Try phone storage and USB.
 3. Repeat to a USB drive, if available.
 4. Restore with a wrong password: an error, nothing changes.
 5. Restore with the right one: unchanged profiles show "identical" and are not selected.

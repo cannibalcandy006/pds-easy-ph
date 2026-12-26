@@ -77,7 +77,10 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
                         else "${profiles.size} profile(s) will be backed up. First choose where to save the file.",
                     )
                     Button(
-                        onClick = { createFile.launch("PDS-Backup-${LocalDate.now()}.pdsbak") },
+                        onClick = {
+                            model.pickerOpened()
+                            createFile.launch("PDS-Backup-${LocalDate.now()}.pdsbak")
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = profiles.isNotEmpty(),
                     ) { Text("Create backup") }
@@ -85,6 +88,10 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
                         Text("Restore backup")
                     }
                     Text("Restoring only adds profiles. It never replaces or deletes one.")
+                    if (model.notices.isNotEmpty()) {
+                        model.notices.forEach { Text(it, color = MaterialTheme.colorScheme.error) }
+                        TextButton(onClick = { model.dismissNotices() }) { Text("OK") }
+                    }
                 }
                 is BackupState.Working -> {
                     LinearProgressIndicator(Modifier.fillMaxWidth())

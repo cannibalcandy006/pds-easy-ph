@@ -11,7 +11,22 @@ It is one `.pdsbak` file protected by the password. A forgotten password cannot 
 4. The app encrypts directly into that file.
 5. The app reads the file back and verifies it.
 
-Cancelling at step 3 removes the empty file. If Android closes the app there, the empty file can remain; delete it.
+### Unfinished backups
+The chosen file is recorded in private storage until the backup ends. It is deleted only if the picker created it
+for this backup (empty, and not older than the opening of the picker) and, when cleaned up later, it still has the
+same name and time and is still empty. This happens on "Back", when the screen is closed for good, and at the next
+start or visit to the backup screen. A new file whose writing fails is deleted; a partial file left by a closed app
+is kept and reported, never deleted.
+
+Limits set by Android and storage providers:
+- No code runs when Android kills the app. Cleanup waits until the app is opened again.
+- If the app is removed or its data cleared first, the file stays.
+- If the app is killed after the picker creates the file but before the app receives it, or the task is closed
+  while the picker is open, the app never learns of the file.
+- A provider may refuse deletion, not keep access after the app closes, or be unavailable (unplugged drive).
+  An unavailable one is retried; otherwise the file name is shown so the user can delete it.
+- A provider that reports no file time, or a clock far from the phone's, gives no proof that the file is new,
+  so it is never deleted.
 
 ## File format, version 1
 All numbers are big-endian.
