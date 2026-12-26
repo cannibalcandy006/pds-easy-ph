@@ -23,7 +23,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import ph.pdseasy.ui.BackupScreen
 
-// The order of the screens: file picker first, then the password, then writing and checking.
+// The order of the screens: folder picker first, then the password, then writing and checking.
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class BackupSequenceTest {
@@ -33,7 +33,9 @@ class BackupSequenceTest {
 
     private class Launch(val requestCode: Int, val contract: Any, val input: Any?)
 
-    /** Stands in for Android's file picker. */
+    private var provider: FolderProvider? = null
+
+    /** Stands in for Android's folder picker. */
     private val launches = mutableListOf<Launch>()
     private val registry = object : ActivityResultRegistry() {
         override fun <I, O> onLaunch(
@@ -73,20 +75,20 @@ class BackupSequenceTest {
         compose.onAllNodesWithText("Backup password").assertCountEquals(0)
     }
 
-    @Test fun destinationThenPasswordThenSaveAndCheck() {
+    private fun chosenFolder() = folder.newFolder("chosen").also { provider = FolderProvider.register(it) }
+
+    @Test fun folderThenPasswordThenNewFileAndCheck() {
         runBlocking { app.repository.create("Sample") }
-        val file = folder.newFile()
+        val chosen = chosenFolder()
         show()
         tapCreate()
 
-        val picker = launches.single()
-        assertTrue(picker.contract is ActivityResultContracts.CreateDocument)
-        assertTrue((picker.input as String).matches(Regex("""PDS-Backup-\d{4}-\d{2}-\d{2}\.pdsbak""")))
+        assertTrue(launches.single().contract is ActivityResultContracts.OpenDocumentTree)
         assertNoPasswordField()
 
-        answerPicker(Uri.fromFile(file))
+        answerPicker(TREE)
         waitFor(hasText("Backup password"))
-        assertEquals(0, file.length())
+        assertEquals(0, chosen.listFiles()!!.size)
 
         compose.onNodeWithText("Backup password").performTextInput("fictional test password")
         compose.onNodeWithText("Type it again").performTextInput("fictional test password")
@@ -95,10 +97,11 @@ class BackupSequenceTest {
 
         assertEquals(1, launches.size) // the picker is not opened a second time
         runBlocking {
-            file.inputStream().use { app.backups.open(it, "fictional test password") }.use {
+            chosen.listFiles()!!.single().inputStream().use { app.backups.open(it, "fictional test password") }.use {
                 assertEquals(listOf("Sample"), it.items.map { item -> item.name })
             }
         }
+        assertTrue(provider!!.deletions.isEmpty())
     }
 
     @Test fun cancellingThePickerAsksForNoPassword() {
@@ -111,15 +114,16 @@ class BackupSequenceTest {
         compose.onNodeWithText("Create backup").assertIsEnabled()
     }
 
-    @Test fun aFileWithContentIsRefusedBeforeThePassword() {
+    @Test fun anUnusableFolderIsRefusedBeforeThePassword() {
         runBlocking { app.repository.create("Sample") }
-        val file = folder.newFile().apply { writeText("an earlier backup") }
+        val chosen = chosenFolder()
+        provider!!.supportsCreate = false
         show()
         tapCreate()
-        answerPicker(Uri.fromFile(file))
-        waitFor(hasText("Not saved"))
+        answerPicker(TREE)
+        waitFor(hasText("Choose another folder"))
         assertNoPasswordField()
-        assertEquals("an earlier backup", file.readText())
+        assertEquals(0, chosen.listFiles()!!.size)
     }
 
     @Test fun withNoProfilesThePickerCannotBeOpened() {

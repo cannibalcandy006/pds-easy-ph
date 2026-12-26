@@ -27,7 +27,6 @@ import ph.pdseasy.backup.Match
 import ph.pdseasy.backup.OpenBackup
 import ph.pdseasy.backup.PhotoIssue
 import java.text.DateFormat
-import java.time.LocalDate
 import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,9 +43,9 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
         onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 
-    val createFile = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/octet-stream"),
-    ) { model.destinationChosen(it) }
+    val chooseFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) {
+        model.destinationChosen(it)
+    }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { model.chooseSource(it) }
 
     fun back() {
@@ -74,13 +73,11 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
                     Text("A backup is one password-protected file with all your profiles and photos.")
                     Text(
                         if (profiles.isEmpty()) "There are no profiles to back up yet."
-                        else "${profiles.size} profile(s) will be backed up. First choose where to save the file.",
+                        else "${profiles.size} profile(s) will be backed up. First choose a folder. The app creates a new " +
+                            "file there. If Android will not let you pick Download, make or pick a folder inside it.",
                     )
                     Button(
-                        onClick = {
-                            model.pickerOpened()
-                            createFile.launch("PDS-Backup-${LocalDate.now()}.pdsbak")
-                        },
+                        onClick = { chooseFolder.launch(null) },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = profiles.isNotEmpty(),
                     ) { Text("Create backup") }
@@ -98,7 +95,7 @@ fun BackupScreen(app: PdsApp, onBack: () -> Unit) {
                     Text(state.message)
                     Text("Keep the app open.")
                 }
-                is BackupState.NewPassword -> key(state.destination) {
+                is BackupState.NewPassword -> key(state.folder) {
                     NewPasswordStep(state.profiles, state.issues, model::save)
                 }
                 is BackupState.OldPassword -> key(state) {

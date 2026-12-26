@@ -12,16 +12,25 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ph.pdseasy.PdsApp
 import ph.pdseasy.awaitPendingWrites
+import ph.pdseasy.backup.AndroidDocuments
 import ph.pdseasy.backup.BackupException
+import ph.pdseasy.backup.Documents
+import ph.pdseasy.backup.NotVerified
 import ph.pdseasy.backup.OpenBackup
 import ph.pdseasy.backup.PendingBackups
 import ph.pdseasy.backup.PhotoIssue
+import ph.pdseasy.backup.UnsafeDestination
+import ph.pdseasy.backup.createNew
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.UUID
 
 sealed interface BackupState {
     data object Start : BackupState
     data class Working(val message: String) : BackupState
-    /** The file is already chosen, and still empty. */
-    data class NewPassword(val profiles: Int, val issues: List<PhotoIssue>, val destination: Uri) : BackupState
+    /** The folder is chosen. No file exists yet. */
+    data class NewPassword(val profiles: Int, val issues: List<PhotoIssue>, val folder: Uri) : BackupState
     data class OldPassword(val source: Uri, val error: String?) : BackupState
     data class Summary(val backup: OpenBackup) : BackupState
     data class Finished(val title: String, val message: String) : BackupState
@@ -32,9 +41,11 @@ class BackupViewModel(
     private val app: PdsApp,
     private val pending: PendingBackups = app.pendingBackups,
 ) : ViewModel() {
+    private val documents: Documents = AndroidDocuments(app.contentResolver)
+
     var state by mutableStateOf<BackupState>(BackupState.Start)
         private set
-    /** Files that could not be removed or may be incomplete. */
+    /** Files that may be empty or incomplete, for the user to check. */
     var notices by mutableStateOf(emptyList<String>())
         private set
 
@@ -53,10 +64,6 @@ class BackupViewModel(
 
     fun dismissNotices() {
         cleanUp { dismissNotices() }
-    }
-
-    fun pickerOpened() {
-        pending.pickerOpened()
     }
 
     private fun work(message: String, block: suspend () -> BackupState) {
@@ -79,89 +86,100 @@ class BackupViewModel(
         }
     }
 
-    /** Called with the file the picker created, or null if the user cancelled. The password is asked for next. */
-    fun destinationChosen(destination: Uri?) {
-        if (destination == null) return
+    /** Called with the folder the user picked, or null if cancelled. Nothing is created yet. */
+    fun destinationChosen(folder: Uri?) {
+        if (folder == null) return
         work("Reading your profiles…") {
             app.awaitPendingWrites()
             withContext(Dispatchers.IO) {
                 try {
-                    pending.chosen(destination.toString())
-                    if (!isEmpty(destination)) {
-                        pending.forget(destination.toString())
-                        hasContent()
-                    } else {
-                        BackupState.NewPassword(app.repository.ids().size, app.backups.photoIssues(), destination)
-                    }
+                    documents.list(folder.toString())
                 } catch (e: Exception) {
-                    pending.abandon(destination.toString())
-                    throw e
+                    return@withContext unusableFolder()
                 }
+                BackupState.NewPassword(app.repository.ids().size, app.backups.photoIssues(), folder)
             }
         }
     }
 
-    /** Encrypts into the chosen file, then checks it. The password is not kept. */
+    /** Creates a new file in the chosen folder, encrypts into it, then checks it. The password is not kept. */
     fun save(password: String, leaveOut: Set<String>) {
         val step = state as? BackupState.NewPassword ?: return
         work("Encrypting and checking the backup…") {
             app.awaitPendingWrites()
-            withContext(Dispatchers.IO) { write(step.destination, password, leaveOut) }
+            withContext(Dispatchers.IO) { write(step.folder.toString(), password, leaveOut) }
         }
     }
 
-    private fun hasContent() =
-        BackupState.Finished("Not saved", "That file already has content. Choose a new file name.")
+    private fun unusableFolder() = BackupState.Finished(
+        "Choose another folder",
+        "The app could not be sure it can safely create a new file there, so nothing was written.",
+    )
 
-    private suspend fun write(destination: Uri, secret: String, leaveOut: Set<String>): BackupState {
-        val resolver = app.contentResolver
-        val file = destination.toString()
-        // Never write over an existing file: a failure would destroy an earlier backup.
-        val empty = try {
-            isEmpty(destination)
+    private suspend fun write(folder: String, secret: String, leaveOut: Set<String>): BackupState {
+        @Suppress("DEPRECATION")
+        val version = app.packageManager.getPackageInfo(app.packageName, 0).versionCode
+        var name = newName()
+        val ticket = try {
+            pending.begin(name)
         } catch (e: Exception) {
-            pending.abandon(file)
-            throw e
+            return BackupState.Finished("Not saved", "Free some storage space and try again. No file was created.")
         }
-        if (!empty) {
-            pending.forget(file)
-            return hasContent()
-        }
-        pending.writing(file)
         var complete = false
+        var notice: String? = null
         try {
-            @Suppress("DEPRECATION")
-            val version = app.packageManager.getPackageInfo(app.packageName, 0).versionCode
-            val written = checkNotNull(resolver.openOutputStream(destination, "wt")).use {
-                app.backups.write(it, secret, version, leaveOut)
+            // Until the file is known to be new, a failure may or may not have left one behind.
+            notice = PendingBackups.incomplete(name)
+            val file = try {
+                documents.createNew(folder, name)
+            } catch (e: UnsafeDestination) {
+                notice = null
+                return unusableFolder()
+            } catch (e: NotVerified) {
+                name = e.name
+                notice = PendingBackups.incomplete(name)
+                return notSaved(notice)
+            } catch (e: Exception) {
+                return notSaved(notice)
             }
-            // Read back what the storage location kept, and check every part of it.
-            val intact = try {
-                checkNotNull(resolver.openInputStream(destination)).use { app.backups.open(it, secret) }.use {
+            name = file.name
+            notice = PendingBackups.incomplete(name)
+            try {
+                pending.rename(ticket, name)
+                val written = documents.openEmpty(file.uri).use {
+                    val result = app.backups.write(it, secret, version, leaveOut)
+                    it.flush()
+                    it.fd.sync()
+                    result
+                }
+                // Read back what the storage location kept, and check every part of it.
+                val intact = documents.read(file.uri).use { app.backups.open(it, secret) }.use {
                     it.sha256.contentEquals(written.sha256) && it.items.size == written.profiles
                 }
-            } catch (e: BackupException) {
-                false
-            }
-            if (!intact) {
+                if (!intact) return notSaved(notice)
+                complete = true
                 return BackupState.Finished(
-                    "Not saved", "The saved file did not pass its check. Try another location.",
+                    "Backup complete",
+                    "${written.profiles} profile(s) saved and checked as \"$name\". Keep a second copy away " +
+                        "from this phone, and remember the password: it cannot be recovered.",
                 )
+            } catch (e: Exception) {
+                return notSaved(notice)
+            } catch (e: OutOfMemoryError) {
+                return notSaved(notice)
             }
-            complete = true
-            pending.forget(file)
-            return BackupState.Finished(
-                "Backup complete",
-                "${written.profiles} profile(s) saved and checked. Keep a second copy away from this phone, " +
-                    "and remember the password: it cannot be recovered.",
-            )
         } finally {
-            if (!complete) pending.failed(file)
+            pending.end(ticket, if (complete) null else notice)
         }
     }
 
-    private fun isEmpty(file: Uri) =
-        checkNotNull(app.contentResolver.openInputStream(file)).use { it.read() == -1 }
+    private fun notSaved(notice: String?) = BackupState.Finished("Not saved", notice.orEmpty())
+
+    /** Unlikely to exist already: date, time and a random part. */
+    private fun newName(): String {
+        val time = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.US).format(Date())
+        return "PDS-Backup-$time-${UUID.randomUUID().toString().take(6)}.pdsbak"
+    }
 
     fun chooseSource(source: Uri?) {
         if (source != null) state = BackupState.OldPassword(source, null)
@@ -205,13 +223,6 @@ class BackupViewModel(
         val current = state
         if (current is BackupState.Working) return
         if (current is BackupState.Summary) current.backup.close()
-        if (current is BackupState.NewPassword) cleanUp { abandon(current.destination.toString()) }
         state = BackupState.Start
-    }
-
-    /** The screen is gone for good (not just rotated) while waiting for the password. */
-    override fun onCleared() {
-        val step = state as? BackupState.NewPassword ?: return
-        app.cleanupScope.launch { pending.abandon(step.destination.toString()) }
     }
 }

@@ -6,30 +6,42 @@ It is one `.pdsbak` file protected by the password. A forgotten password cannot 
 
 ## Creating a backup
 1. Tap "Create backup".
-2. Choose the destination in Android's file picker.
+2. Choose a folder in Android's folder picker. Android 11 and later do not allow the top of the phone's storage or
+   the Download folder itself; a folder inside Download, or Documents, works.
 3. Enter and confirm the password.
-4. The app encrypts directly into that file.
+4. The app creates a new file in that folder, named with the date, time and a random part, and encrypts into it.
 5. The app reads the file back and verifies it.
 
-### Unfinished backups
-The chosen file is recorded in private storage until the backup ends. It is deleted only if the picker created it
-for this backup (empty, and dated between the opening of the picker and now, within 3 seconds) and, when cleaned
-up later, it still has the same name and time and is still empty. This happens on "Back", when the screen is closed for good, and at the next
-start or visit to the backup screen. A new file whose writing or checking fails is deleted; a partial file left by
-a closed app is kept and reported, never deleted. A partial file never restores: missing parts are detected.
+No file exists before step 4, so going back or cancelling leaves nothing behind.
 
-Limits set by Android and storage providers:
-- No code runs when Android kills the app. Cleanup waits until the app is opened again.
-- If the app is removed or its data cleared first, the file stays.
-- If the app is killed after the picker creates the file but before the app receives it, or the task is closed
-  while the picker is open, the app never learns of the file.
-- A provider may refuse deletion, not keep access after the app closes, or be unavailable (unplugged drive).
-  An unavailable one is retried; otherwise the file name is shown so the user can delete it.
-- A provider that reports no file time, or a clock far from the phone's, gives no proof that the file is new,
-  so it is never deleted.
-- Android does not say whether the picker created a file, so this is inferred. An empty file that something else
-  changed while the picker was open, and that you then chose to overwrite, would count as new.
-- There is an instant between the last check and the deletion in which another app could change the file.
+### When the app writes
+All of these must hold, otherwise it writes nothing and asks for another folder or reports the problem:
+- The folder accepts new files and can be listed completely (not still loading, no error).
+- The new file's ID and name were not in the folder before it was created.
+- The provider reports the new file as 0 bytes, and the file, once opened, holds 0 bytes. An unknown size fails.
+- The file is opened in append mode, so bytes already in a file would not be replaced or cut off.
+
+A zero size alone is never taken as proof that a file is new.
+
+### The app never deletes a document
+There is no deletion, renaming or truncation of documents anywhere in the app, including after Back, cancellation,
+a restart or a failure. A file left by a failed or interrupted backup stays. Its name is shown so that you can
+check it and delete it yourself. The name is kept in private storage before the file is created; if it cannot be
+saved, no file is created. A partial file never restores: missing or changed parts are detected.
+
+Limits:
+- Android gives no proof that a file is new. The app relies on the storage provider following Android's rule that a
+  created document gets a new ID, and on what it reports. A faulty provider that hands back an existing, empty file
+  under a new ID and name would not be detected.
+- Another app could write to the new file after the checks. Appending would keep its bytes, and the backup would
+  fail its check.
+- Some storage providers (often cloud apps) offer no folder choice, or cannot pass these checks. They cannot be
+  used for saving.
+- After an interruption the app cannot tell whether the file was created, or is complete, and it shows the name
+  requested if the provider had not yet answered. A backup that finished just before the app closed may be
+  reported as unfinished. "Restore backup" tells whether it opens.
+- Empty or partial files can pile up until you delete them. If the app's data is cleared, the reminder is lost.
+- Choosing a folder lets the app see the file names in it while it runs. Access is not kept after the app closes.
 - "Backup complete" means the storage provider returned the whole file correctly. A cloud provider may still be
   uploading it.
 
@@ -67,7 +79,7 @@ Never rename a field or an enum value. `fictional-v1.pdsbak` must stay readable
 - The database on the phone is not encrypted.
 - The password and decrypted data are in memory for a while and cannot be reliably wiped.
 - A compromised phone or keyboard can capture the password. Screenshot blocking covers only the backup screen.
-- A cloud folder chosen in the file picker may upload the encrypted file.
+- A cloud folder chosen in the folder picker may upload the encrypted file.
 - The password is checked for length only, not for how easy it is to guess.
 - A large file that is not a backup is copied (up to 512 MB) before it is rejected.
 - A deliberately built backup with a huge number of profiles could make the app slow or run out of memory.

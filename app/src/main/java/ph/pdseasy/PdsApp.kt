@@ -4,7 +4,6 @@ import android.app.Application
 import kotlinx.coroutines.job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
-import ph.pdseasy.backup.AndroidDocuments
 import ph.pdseasy.backup.BackupStore
 import ph.pdseasy.backup.PendingBackups
 import java.io.File
@@ -20,7 +19,7 @@ class PdsApp : Application() {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val repository by lazy { ProfileRepository(PdsDatabase.open(this)) }
     val backups by lazy { BackupStore(repository, filesDir, cacheDir) }
-    val pendingBackups by lazy { PendingBackups(filesDir, AndroidDocuments(contentResolver)) }
+    val pendingBackups by lazy { PendingBackups(filesDir) }
 
     /** Apart from [appScope]: a slow storage provider must not hold up saving or backup. */
     val cleanupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -30,7 +29,7 @@ class PdsApp : Application() {
         // Left over if the app was closed during a restore. The copies in the cache are still encrypted.
         cacheDir.listFiles()?.filter { it.name.startsWith(BackupStore.CACHE_PREFIX) }?.forEach { it.delete() }
         if (File(filesDir, BackupStore.JOURNAL).exists()) appScope.launch(Dispatchers.IO) { backups.cleanUp() }
-        // The empty file of a backup that was never finished.
+        // Tell the user about a backup that never finished. Its file is not touched.
         if (File(filesDir, PendingBackups.RECORD).exists()) cleanupScope.launch { pendingBackups.sweep() }
     }
 }

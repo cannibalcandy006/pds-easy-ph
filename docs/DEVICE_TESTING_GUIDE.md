@@ -48,14 +48,16 @@ what happened, and a screenshot (fictional data only).
 ## Checks for Milestone 2B (when a test APK is approved)
 Use fictional data.
 1. Install over the current build. Profiles are unchanged.
-2. Tap "Create backup": the file picker opens first, then the password screen. Save to phone storage.
-   It ends with "Backup complete". Note how long it takes. Also try "Back" on the password screen: no empty file stays.
-   Then, on the password screen, close the app from recent apps (or Settings > Force stop) and open it again,
-   go to "Back up / Restore": the empty file is gone, or its name is shown. Try phone storage and USB.
-3. Repeat to a USB drive, if available.
+2. Tap "Create backup": the folder picker opens first, then the password screen. Make or pick a folder such as
+   Documents/PDS (Download itself is not allowed). It ends with "Backup complete" and a file name. Note how long it
+   takes. Then start again and tap "Back" on the password screen: no new file appears.
+3. Back up twice into the same folder, which also holds some other file: each backup is a new file and nothing
+   else changes. Repeat on a USB drive, if available.
+   Force stop the app while it says "Encrypting…" (it may be too quick), open it again and go to
+   "Back up / Restore": the file name is shown and the file is still there. It may or may not restore.
 4. Restore with a wrong password: an error, nothing changes.
 5. Restore with the right one: unchanged profiles show "identical" and are not selected.
 6. Edit one profile, restore again: a "(restored)" copy is added with its photo; the edited one is unchanged.
 7. Delete that copy: the original and its photo remain.
-8. Cancel the file picker, and rotate the phone on each step: nothing breaks.
+8. Cancel the folder picker, and rotate the phone on each step: nothing breaks.
 9. On a second phone, if you can borrow one: restore and compare.
