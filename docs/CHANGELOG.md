@@ -1,5 +1,10 @@
 # Changelog
 
+## Milestone 2B: encrypted backup and restore (under review, no test APK yet)
+- "Back up / Restore" on the home screen: one password-protected file with all profiles and photos.
+- Restore checks the whole file, shows a summary and only adds profiles.
+- No database, workflow, signing or dependency change.
+
 ## Milestone 2A: form accuracy and input (under review, no test APK yet)
 - Item 27 heading now uses the main form (C2) wording.
 - Review names each education level that has no entry, without prescribing N/A for it. Nothing is added automatically.

@@ -25,5 +25,6 @@ Single Gradle module, Kotlin and Jetpack Compose, fully offline (no internet per
 
 ## Data safety
 - Every child table is keyed by profile and deleted with it (foreign key cascade).
-- Profile, entry and photo removal ask for confirmation. There is no undo and no backup yet.
+- Profile, entry and photo removal ask for confirmation. There is no undo.
+- Backup only reads; restore only inserts. See `BACKUP_AND_RESTORE.md`. Code: `backup/`.
 - Question 34 checkboxes must be verified before Excel export is released.

@@ -21,7 +21,7 @@ The home screen shows the test version, for example `0.1.0-test.12`. Quote it in
 Install the newer APK over the old one. Profiles should stay.
 
 **If Android says "App not installed", stop. Do not uninstall** if you want to keep the test data; report it.
-Uninstalling, or "Clear storage", permanently erases all profiles. There is no backup yet.
+Uninstalling, or "Clear storage", permanently erases all profiles. Do neither, even to test restore.
 
 ## Offline check
 The app requests no internet permission. Testing in airplane mode should work fully.
@@ -44,3 +44,15 @@ what happened, and a screenshot (fictional data only).
 5. Date, year, number, phone and ID fields open a number keypad; a date can be typed as eight digits.
 6. Enter adds no line break. E-mail stays as typed.
 7. Answer YES, type details, choose NO, then YES: the details return, also after reopening the app.
+
+## Checks for Milestone 2B (when a test APK is approved)
+Use fictional data.
+1. Install over the current build. Profiles are unchanged.
+2. Create a backup in phone storage. It ends with "Backup complete". Note how long it takes.
+3. Repeat to a USB drive, if available.
+4. Restore with a wrong password: an error, nothing changes.
+5. Restore with the right one: unchanged profiles show "identical" and are not selected.
+6. Edit one profile, restore again: a "(restored)" copy is added with its photo; the edited one is unchanged.
+7. Delete that copy: the original and its photo remain.
+8. Cancel the file picker, and rotate the phone on each step: nothing breaks.
+9. On a second phone, if you can borrow one: restore and compare.

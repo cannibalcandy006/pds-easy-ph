@@ -143,7 +143,16 @@ class BackupViewModel(private val app: PdsApp) : ViewModel() {
     fun restore(backup: OpenBackup, selected: Set<String>) = work("Restoring…") {
         app.awaitPendingWrites()
         withContext(Dispatchers.IO) {
-            val result = backup.use { app.backups.restore(it, selected) }
+            val result = try {
+                backup.use { app.backups.restore(it, selected) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A restore is all or nothing, so a failure added nothing.
+                return@withContext BackupState.Finished(
+                    "Restore failed", "Nothing was added. Check free storage space and try again.",
+                )
+            }
             val skipped = if (result.skipped.isEmpty()) "" else "\n\nSkipped: ${result.skipped.joinToString()}"
             BackupState.Finished(
                 "Restore complete",
