@@ -3,6 +3,12 @@ package ph.pdseasy.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -25,11 +31,16 @@ fun Field(label: String, value: String?, onChange: (String?) -> Unit, kind: Kind
         else -> null
     }
     val support = problem ?: hint
+    // The cursor is tracked here so it can move to the end when slashes are added to a date.
+    var input by remember { mutableStateOf(TextFieldValue(value ?: "")) }
+    val shown = if (input.text == (value ?: "")) input
+    else TextFieldValue(value ?: "", TextRange((value ?: "").length))
     OutlinedTextField(
-        value = value ?: "",
+        value = shown,
         onValueChange = { typed ->
-            val text = if (isDate) Validation.formatDate(typed) else typed
-            onChange(text.ifEmpty { null })
+            val text = if (isDate) Validation.formatDate(typed.text) else typed.text
+            input = if (text == typed.text) typed else TextFieldValue(text, TextRange(text.length))
+            if (text != (value ?: "")) onChange(text.ifEmpty { null })
         },
         modifier = Modifier.fillMaxWidth(),
         label = { Text(label) },

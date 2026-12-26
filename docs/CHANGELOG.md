@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 4: device testing fixes
+- Cursor stays at the end of a date after the slashes are added.
+- "Present" and "N/A" are accepted in any letter case.
+- A work entry marked N/A no longer asks for a GOV'T SERVICE answer.
+
 ## Phase 4: device testing preparation
 - Debug APK as a GitHub Actions artifact, with one test signing key and increasing version numbers.
 - Confirmation before removing an entry or photo, or replacing the permanent address.

@@ -122,7 +122,9 @@ object Review {
             field(Part.WORK, "$x MONTHLY SALARY", w.monthlySalary)
             field(Part.WORK, "$x SALARY GRADE & STEP", w.salaryGradeStep, Kind.SALARY_GRADE)
             field(Part.WORK, "$x STATUS OF APPOINTMENT", w.statusOfAppointment)
-            if (w.govtService == null) add(Note(Part.WORK, "$x GOV'T SERVICE: unanswered"))
+            // A "not applicable" row has no Y or N to choose.
+            val notApplicable = w.positionTitle.equals(NOT_APPLICABLE, ignoreCase = true)
+            if (w.govtService == null && !notApplicable) add(Note(Part.WORK, "$x GOV'T SERVICE: unanswered"))
         }
 
         empty(Part.LEARNING, "LEARNING AND DEVELOPMENT", p.learningAndDevelopment)

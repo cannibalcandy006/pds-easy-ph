@@ -7,11 +7,11 @@ object Validation {
     /** Returns a warning for a typed value, or null if it is fine or unanswered. */
     fun problem(kind: Kind, value: String?): String? {
         val v = value?.trim() ?: return null
-        if (v.isEmpty() || v == NOT_APPLICABLE) return null
+        if (v.isEmpty() || v.equals(NOT_APPLICABLE, ignoreCase = true)) return null
         return when (kind) {
             Kind.TEXT -> null
             Kind.DATE -> "Use dd/mm/yyyy".takeIf { date(v) == null }
-            Kind.DATE_OR_PRESENT -> "Use dd/mm/yyyy or Present".takeIf { v != "Present" && date(v) == null }
+            Kind.DATE_OR_PRESENT -> "Use dd/mm/yyyy or Present".takeIf { !v.equals("Present", ignoreCase = true) && date(v) == null }
             Kind.YEAR -> "Use a 4-digit year".takeIf { !v.matches(Regex("(19|20)\\d{2}")) }
             Kind.NUMBER -> "Enter a number".takeIf { v.toDoubleOrNull()?.let { it >= 0 } != true }
             Kind.SALARY_GRADE -> "Use the format 00-0".takeIf { !v.matches(Regex("\\d{2}-\\d")) }

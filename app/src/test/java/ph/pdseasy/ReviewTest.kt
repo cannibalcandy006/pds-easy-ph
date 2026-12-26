@@ -25,6 +25,16 @@ class ReviewTest {
         assertEquals(3, yes.count { it.startsWith("Question 35 b") })
     }
 
+    @Test fun notApplicableWorkRowNeedsNoGovernmentServiceAnswer() {
+        val row = WorkExperience("N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A")
+        assertTrue(Review.notes(empty.copy(workExperience = listOf(row))).none { it.part == Part.WORK })
+    }
+
+    @Test fun typedCaseDoesNotMatter() {
+        assertNull(Validation.problem(Kind.DATE_OR_PRESENT, "PRESENT"))
+        assertNull(Validation.problem(Kind.DATE, "n/a"))
+    }
+
     @Test fun datesOutOfOrderAreReported() {
         val p = empty.copy(workExperience = listOf(WorkExperience("02/01/2020", "01/01/2020")))
         assertTrue(Review.notes(p).any { "later than" in it.message })
