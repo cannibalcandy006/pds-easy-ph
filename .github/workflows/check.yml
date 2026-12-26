@@ -3,9 +3,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  # Temporary: regular use stops GitHub removing the cached signing key (removed after 7 idle days).
-  schedule:
-    - cron: '17 1 */3 * *'
 permissions:
   contents: read
 env:
@@ -29,47 +26,29 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      # One fixed debug key for all test builds. It is not a release key and is never committed.
-      # A missing key stops the build: a different key could not update installed test apps.
-      # Cache fallback is temporary, until the repository secret is set and verified.
-      - name: Restore test signing key from cache
-        if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/pds-debug
-          key: pds-debug-keystore-v1
+      # One fixed debug key for all test builds, held only in repository secrets. It is not a release key.
+      # A missing or wrong secret stops the build: a different key could not update installed test apps.
+      # Pull requests get no secrets; they build and test only, and upload no APK.
       - name: Use and verify test signing key
-        id: key
         if: github.event_name != 'pull_request'
         env:
           KEY_B64: ${{ secrets.PDS_DEBUG_KEYSTORE_B64 }}
-          KEY_PASSWORD: ${{ secrets.PDS_DEBUG_KEYSTORE_PASSWORD }}
+          STORE_PASS: ${{ secrets.PDS_DEBUG_KEYSTORE_PASSWORD }}
         run: |
-          # A key secret that is incomplete or wrong fails here. It never falls back to the cache.
-          if [ -n "$KEY_B64" ]; then
-            test -n "$KEY_PASSWORD" || { echo "::error::PDS_DEBUG_KEYSTORE_PASSWORD is missing."; exit 1; }
-            export STORE_PASS="$KEY_PASSWORD"
-            source=secret
-            file="$RUNNER_TEMP/pds-debug.keystore"
-            (umask 077; printf '%s' "$KEY_B64" | base64 -d > "$file")
-            echo "Signing key source: repository secret"
-          else
-            file="$HOME/pds-debug/debug.keystore"
-            export STORE_PASS=android
-            source=cache
-            echo "Signing key source: Actions cache"
-          fi
-          test -f "$file" || { echo "::error::Test signing key not found. Not creating a new one."; exit 1; }
+          test -n "$KEY_B64" || { echo "::error::PDS_DEBUG_KEYSTORE_B64 is missing."; exit 1; }
+          test -n "$STORE_PASS" || { echo "::error::PDS_DEBUG_KEYSTORE_PASSWORD is missing."; exit 1; }
+          file="$RUNNER_TEMP/pds-debug.keystore"
+          (umask 077; printf '%s' "$KEY_B64" | base64 -d > "$file")
+          echo "Signing key source: repository secret"
           actual=$(keytool -list -v -keystore "$file" -storepass:env STORE_PASS -alias androiddebugkey \
             | awk '/SHA256:/{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
           echo "Certificate SHA-256: $actual"
           test "$actual" = "$PDS_CERT_SHA256" || { echo "::error::Wrong signing certificate."; exit 1; }
           echo "PDS_DEBUG_KEYSTORE=$file" >> "$GITHUB_ENV"
-          echo "source=$source" >> "$GITHUB_OUTPUT"
 
       - run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
         env:
-          PDS_DEBUG_KEYSTORE_PASSWORD: ${{ steps.key.outputs.source == 'secret' && secrets.PDS_DEBUG_KEYSTORE_PASSWORD || 'android' }}
+          PDS_DEBUG_KEYSTORE_PASSWORD: ${{ secrets.PDS_DEBUG_KEYSTORE_PASSWORD }}
 
       - name: Check that the app has no internet permission
         run: |
