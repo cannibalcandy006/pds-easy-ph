@@ -21,7 +21,13 @@ android {
 
     // CI supplies one fixed debug key; a different key would force an uninstall, which erases data.
     System.getenv("PDS_DEBUG_KEYSTORE")?.let { path ->
-        signingConfigs.getByName("debug") { storeFile = file(path) }
+        signingConfigs.getByName("debug") {
+            storeFile = file(path)
+            // One password opens both the store and the key (PKCS12).
+            val password = System.getenv("PDS_DEBUG_KEYSTORE_PASSWORD")?.ifEmpty { null } ?: "android"
+            storePassword = password
+            keyPassword = password
+        }
     }
 
     buildFeatures { compose = true }

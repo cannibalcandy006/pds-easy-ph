@@ -39,26 +39,37 @@ jobs:
           path: ~/pds-debug
           key: pds-debug-keystore-v1
       - name: Use and verify test signing key
+        id: key
         if: github.event_name != 'pull_request'
         env:
           KEY_B64: ${{ secrets.PDS_DEBUG_KEYSTORE_B64 }}
+          KEY_PASSWORD: ${{ secrets.PDS_DEBUG_KEYSTORE_PASSWORD }}
         run: |
+          # A key secret that is incomplete or wrong fails here. It never falls back to the cache.
           if [ -n "$KEY_B64" ]; then
+            test -n "$KEY_PASSWORD" || { echo "::error::PDS_DEBUG_KEYSTORE_PASSWORD is missing."; exit 1; }
+            export STORE_PASS="$KEY_PASSWORD"
+            source=secret
             file="$RUNNER_TEMP/pds-debug.keystore"
             (umask 077; printf '%s' "$KEY_B64" | base64 -d > "$file")
             echo "Signing key source: repository secret"
           else
             file="$HOME/pds-debug/debug.keystore"
+            export STORE_PASS=android
+            source=cache
             echo "Signing key source: Actions cache"
           fi
           test -f "$file" || { echo "::error::Test signing key not found. Not creating a new one."; exit 1; }
-          actual=$(keytool -list -v -keystore "$file" -storepass android -alias androiddebugkey \
+          actual=$(keytool -list -v -keystore "$file" -storepass:env STORE_PASS -alias androiddebugkey \
             | awk '/SHA256:/{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
           echo "Certificate SHA-256: $actual"
           test "$actual" = "$PDS_CERT_SHA256" || { echo "::error::Wrong signing certificate."; exit 1; }
           echo "PDS_DEBUG_KEYSTORE=$file" >> "$GITHUB_ENV"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
 
       - run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
+        env:
+          PDS_DEBUG_KEYSTORE_PASSWORD: ${{ steps.key.outputs.source == 'secret' && secrets.PDS_DEBUG_KEYSTORE_PASSWORD || 'android' }}
 
       - name: Check that the app has no internet permission
         run: |
