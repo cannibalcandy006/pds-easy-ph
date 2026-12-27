@@ -11,19 +11,19 @@
 | Item 16 | Country picker improvements |
 | Milestone 1 | Official reference, field mapping, gap analysis |
 | Milestone 2A | Form accuracy and input corrections; merged (PR #1) |
+| Workspace synchronization | Merged (PR #4, `973c13b`) |
 | Shared AI workspace | Documentation, not an app milestone; merged (PR #3, `931d82c`) |
 
 ## Active
 | Work | State |
 |---|---|
-| Workspace synchronization after PR #3 | Draft pull request from `docs/post-pr3-sync` (documentation only) |
+| Milestone 2B, encrypted backup | Resumed 28 December; draft PR #2; code accepted by ChatGPT at `ad10e53`; Build #57 device tests passed (owner); awaiting the owner's merge decision |
 
 ## Deferred by the owner (28 December; none completed)
 | Work | State when deferred |
 |---|---|
-| Milestone 2B, encrypted backup | Draft PR #2; backup and restore of profile information reported working; a restored photo did not display, cause unconfirmed; remaining checks not done |
 | Page 4 PDF trial | Built; not yet installed or tested on either device |
-| Restored-photo investigation (Huawei MatePad) | Cause not confirmed |
+| Restored-photo investigation (Huawei MatePad) | Not reproduced with Builds #55 and #57; cause not confirmed |
 | Remaining backup and restore checks | Not done |
 | Milestone 3, PDS generation and PDF export | Not started; also not authorized (below) |
 

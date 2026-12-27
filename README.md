@@ -9,22 +9,26 @@ Not affiliated with the Civil Service Commission.
 - Never commit real personal data.
 
 ## Planned
-Backup import/export (under review, see below), official Excel output and faithful PDF output.
+Official Excel and faithful PDF output.
 
 ## Status
-On `main`: data entry for multiple profiles with autosave, tested on a Samsung Galaxy A23 4G (Build #31). Debug builds only.
+Data entry for multiple profiles with autosave works, and was tested on a Samsung Galaxy A23 4G (Build #31).
+Debug builds only.
 
-Encrypted backup and restore is on branch `milestone-2b` (draft PR #2), not merged. The owner reports that Build #53
-made a backup on the Galaxy A23 and restored it on a Huawei MatePad SE 10.4. The owner later reported that a restored
-photo did not display; the cause is not confirmed.
+[Encrypted backup and restore](docs/BACKUP_AND_RESTORE.md): the owner reports that with test Build #57 a fictional
+profile and its photo were backed up on a Galaxy A23 and restored on a Huawei MatePad SE 10.4, leaving the existing
+profile unchanged. Some backup checks are still untested; see
+[the report](docs/DEVICE_TESTING_GUIDE.md). No independent security audit has been done.
 
 ### Known limitations
 - Excel and PDF generation are not implemented.
 - Question 34 checkbox verification still blocks Excel export.
-- `main` has no backup: uninstalling erases all data.
+- Uninstalling erases all data on the phone. Without a backup file it cannot be recovered.
+- With an earlier build, a restored photo once did not display. It did not recur with Builds #55 or #57; the cause is unknown.
 
 ## Testing
 See [the device testing guide](docs/DEVICE_TESTING_GUIDE.md) and [test plan](docs/PHASE_4_TEST_PLAN.md).
 
 ## Build
-GitHub Actions builds, tests and lints every push, and keeps a debug APK as a 30-day artifact. No release is published.
+GitHub Actions builds, tests and lints every push and pull request. Push builds keep a debug APK as a 30-day
+artifact; pull request builds upload nothing. No release is published.

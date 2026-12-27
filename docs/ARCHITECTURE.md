@@ -6,7 +6,8 @@ Single Gradle module, Kotlin and Jetpack Compose, fully offline (no internet per
 |---|---|
 | `model` | Approved data model, table capacities, input validation, draft review. Room annotations only for embedding. |
 | `data` | Room entities and DAO, `ProfileRepository`, `AutoSaver`, `Photos` |
-| `ui` | Navigation, profile list, section menu, `EditorViewModel` |
+| `backup` | Encrypted file format, data mapping, restore, safe creation of backup files |
+| `ui` | Navigation, profile list, section menu, `EditorViewModel`, backup screen and `BackupViewModel` |
 | `ui/components`, `ui/sections` | Field controls, repeated-entry lists, one file per group of sections |
 
 - `EditorViewModel` holds one profile in memory. Each change is saved after 500 ms, and on leaving the screen or app.
@@ -25,5 +26,7 @@ Single Gradle module, Kotlin and Jetpack Compose, fully offline (no internet per
 
 ## Data safety
 - Every child table is keyed by profile and deleted with it (foreign key cascade).
-- Profile, entry and photo removal ask for confirmation. There is no undo and no backup yet.
+- Profile, entry and photo removal ask for confirmation. There is no undo.
+- Backup only reads profiles; restore only inserts. See `BACKUP_AND_RESTORE.md`.
+- At start, the app removes what an interrupted restore left in its private storage and reports unfinished backups. It never deletes a document in the user's storage.
 - Question 34 checkboxes must be verified before Excel export is released.

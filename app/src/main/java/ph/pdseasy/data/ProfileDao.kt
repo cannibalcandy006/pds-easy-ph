@@ -13,6 +13,11 @@ interface ProfileDao {
     @Query("SELECT id, profileName, updatedAt FROM profile ORDER BY updatedAt DESC")
     fun summaries(): Flow<List<ProfileSummary>>
 
+    @Query("SELECT id, profileName, updatedAt FROM profile ORDER BY updatedAt, id")
+    suspend fun allSummaries(): List<ProfileSummary>
+    @Query("SELECT photoPath FROM profile WHERE photoPath IS NOT NULL")
+    suspend fun photoPaths(): List<String>
+
     @Query("SELECT * FROM profile WHERE id = :id") suspend fun profile(id: String): ProfileEntity?
     @Insert suspend fun insert(profile: ProfileEntity)
     // @Update, not REPLACE: replacing would cascade-delete the child rows.

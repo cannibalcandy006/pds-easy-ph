@@ -1,5 +1,26 @@
 # Changelog
 
+## Milestone 2B: encrypted backup and restore (under review, debug test builds only)
+- "Back up / Restore" on the home screen: one password-protected file with all profiles and photos.
+- Restore checks the whole file, shows a summary and only adds profiles.
+- You choose a folder, then the password; the app creates a new file there. It never deletes or replaces a
+  document. An unfinished file is left for you to remove, and its name is shown.
+- Review fixes: no advice to delete a file the backup did not write; unconfirmed files are reported; warnings stay
+  until dismissed; clearer password and cloud wording; no crash from deeply nested backup content.
+- No database, workflow, signing or dependency change.
+- Test Build #53, as reported by the owner: a backup made on a Galaxy A23 restored all profiles and information on a
+  Huawei MatePad SE 10.4; the originals stayed intact. That first report included no photos.
+- The owner later reported that a restored photo did not display. The cause is not confirmed.
+- Opening a backup no longer loads the existing photo on the phone into memory: it compares presence, then size, then
+  a SHA-256 read in 64 KB pieces; a photo over 20 MB counts as different without being read. Checked by automated
+  tests and code review, not on a device with an oversized photo.
+- Test Build #57, as reported by the owner: installed over the previous build on both devices with profiles and photos
+  preserved; a fictional profile and photo restored from the Galaxy A23 onto the MatePad, still visible after reopening,
+  with the MatePad's original profile intact.
+- Test Build #55, as reported by the owner: installed over the existing app on both devices with profiles intact; a
+  fictional profile and its photo restored from the Galaxy A23 onto the MatePad, and the photo stayed visible after
+  reopening. The earlier photo problem did not appear; with no code change, it is not counted as fixed.
+
 ## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)
 - Item 27 heading now uses the main form (C2) wording.
 - Review names each education level that has no entry, without prescribing N/A for it. Nothing is added automatically.

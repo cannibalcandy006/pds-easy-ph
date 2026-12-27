@@ -19,9 +19,15 @@ fun PdsNav(app: PdsApp) {
     var profileId by rememberSaveable { mutableStateOf<String?>(null) }
     var sectionName by rememberSaveable { mutableStateOf<String?>(null) }
 
+    var backup by rememberSaveable { mutableStateOf(false) }
+
     val id = profileId
+    if (backup) {
+        BackupScreen(app, onBack = { backup = false })
+        return
+    }
     if (id == null) {
-        ProfilesScreen(app, onOpen = { profileId = it })
+        ProfilesScreen(app, onOpen = { profileId = it }, onBackup = { backup = true })
         return
     }
 

@@ -30,6 +30,7 @@
 | Deferred | Restored-photo investigation (not a blocker), page 4 testing and remaining backup checks are deferred until the owner reopens them. This also pauses the "Test app" request above | Chat, 28 December |
 | Merge order | PR #3 goes into `main` first, subject to owner approval; PR #2 is not merged first; its conflicts are resolved afterwards on its own branch without force-push or history rewrite | Chat, 28 December |
 | Team | ChatGPT and Claude both consult the four required `.ai/` files before development or substantial project work | Chat, 28 December; `CLAUDE.md` section 8 |
-| Priority | After the PR #3 merge, only documentation synchronization is active. PR #2 stays deferred until the owner explicitly authorizes resuming it | Chat, 28 December |
+| Priority | After the PR #3 merge, only documentation synchronization is active. PR #2 stays deferred until the owner explicitly authorizes resuming it. **Replaced by the row below** | Chat, 28 December |
+| Priority | PR #2 is resumed: synchronize with `main`, test and build a test APK. Keep it draft; do not merge | Chat, 28 December |
 
 Add new decisions here with date and source. Mark replaced ones instead of deleting them.
