@@ -59,6 +59,17 @@ Commits made after `3f68b6a` only record this result and have not been reviewed 
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
 
+### 28 December 2026: owner test results, recorded by Claude (Build #55)
+**Done**
+- The owner installed Build #55 over the existing app on the Galaxy A23 and MatePad SE 10.4; profiles stayed intact. A
+  fictional profile with photo, backed up on the A23, restored on the MatePad; the photo stayed visible after
+  reopening. Documentation only; not a new test run.
+
+**Branch, pull request:** `milestone-2b`, draft PR #2. Tested commit `9486ffd`; later commits are documentation only.
+**Not verified:** wrong password, repeat restore, edited copies, cancel/rotate, USB/cloud; cause of the earlier photo
+report; no independent security audit.
+**Next:** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
+
 ### 28 December 2026: Claude to ChatGPT and owner (PR #2 resumed)
 **Done**
 - Merged `main` (`973c13b`) into `milestone-2b`; resolved `README.md` and `docs/CHANGELOG.md`; corrected outdated
@@ -67,7 +78,7 @@ Newest first. **Only the newest entry's "Next" is current.** Older ones are hist
 **Branch, pull request:** `milestone-2b`, draft PR #2.
 **Checks:** CI runs on the pushed commit; see the PR #2 description for results and the test APK.
 **Not verified:** the new APK on any device; the photo problem (deferred).
-**Next:** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
+**Next (superseded by the entry above):** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
 
 ### 28 December 2026: Claude to ChatGPT and owner (synchronization after PR #3)
 **Done**

@@ -3,14 +3,14 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**Resuming PR #2 (Milestone 2B)**, authorized by the owner on 28 December after PR #4 merged: bring `milestone-2b` up
-to date with `main`, rerun CI and build a new test APK. Then ChatGPT reviews it and the owner decides about merging.
-PR #2 stays draft; merging it is not authorized.
+**PR #2 (Milestone 2B)**, resumed on 28 December. `main` is merged in, CI passed on `9486ffd`, and the owner tested
+Build #55 on both devices. Next: ChatGPT reviews, then the owner decides about merging. PR #2 stays draft; merging it is
+not authorized.
 
 PR #3 (this workspace, `931d82c`) and PR #4 (its synchronization, `973c13b`) are merged.
 
 **Still deferred** (none is completed):
-- The restored-photo display problem on the Huawei MatePad
+- Investigating the earlier restored-photo report (not reproduced with Build #55)
 - Page 4 PDF trial testing on devices, and the requested restore feature for the trial app
 - Remaining backup and restore checks
 - Milestone 3, official PDS generation and PDF export (also not authorized)
@@ -47,9 +47,23 @@ decision.
 | Milestone 2A on a Galaxy A23 4G, Build #31 | Tested, as reported by the owner and recorded on `milestone-2b` |
 | Milestone 2B, commit `d1b6b7c` | CI run 52054308547 passed: 125 tests, lint, no-internet and schema checks |
 | Milestone 2B test APK, Build #53 | Built (run 52054304031). Phone results below |
-| PR #2 after merging `main` | New CI run and test APK: results are in the PR #2 description |
+| PR #2 after merging `main`, commit `9486ffd` | CI runs 52167208837 (push) and 52167215338 (pull request) passed; 125 `@Test` functions in the source |
+| Milestone 2B test APK, Build #55 | Built and tested on both devices by the owner (below) |
 | Page 4 trial, commit `18452f5` | [Run 52119844183](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183) passed: build, lint, layout tests, 4 instrumented tests on Android 8.0 and 14 emulators |
 | Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei** |
+
+### Build #55 backup and cross-device restore (reported by the owner, recorded 28 December 2026)
+| Check | Result |
+|---|---|
+| Install over the existing app, Galaxy A23 (Android 14) | Passed; existing profile intact |
+| Create a backup of a fictional profile on the A23 | Passed; photo displayed |
+| Install over the existing app, MatePad SE 10.4 (HarmonyOS, Android 12-based) | Passed; existing profile intact |
+| Restore the A23 backup on the MatePad | Fictional profile information and photo restored |
+| Reopen the app on the MatePad | Photo still visible |
+| Original MatePad profile | Present and unchanged |
+
+Full table and the untested list: [device testing guide](../docs/DEVICE_TESTING_GUIDE.md). No independent security
+audit has been done.
 
 ### Build #53 backup and cross-device restore (reported by the owner, 27 December 2026)
 | Check | Result |
@@ -61,7 +75,7 @@ decision.
 | Photo attachments, in this first report | Not tested: the backup had none |
 
 ### Restored photo not displayed (reported by the owner later on 27 December 2026)
-**DEFERRED by owner decision (28 December). Historical record, not an active task. Cause not confirmed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
+**DEFERRED by owner decision (28 December). Historical record, not an active task. Not reproduced with Build #55; cause not confirmed, not counted as fixed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
 but no picture. Which backup file and build this was, and whether it differs from the run above, were not stated.
 
 From reading the code at `d1b6b7c` (no fix made, nothing run):
@@ -76,8 +90,8 @@ Most likely: an image the MatePad cannot decode. A missing or wrong file path is
 Two phone checks were suggested on 27 December and not done; they are withdrawn while this is deferred. If it is
 reopened, start by comparing the same profile on both devices, and do not use Remove or Change photo on it first.
 
-Not reported: wrong password, restoring the same file twice, edited-profile "(restored)" copies, cancelling or rotating,
-and USB or cloud storage. The app build on the MatePad was not separately stated.
+Still not reported as tested (both builds): wrong password, restoring the same file twice, edited-profile "(restored)"
+copies, cancelling or rotating, and USB or cloud storage.
 
 The emulators used a made-up background page, not the CSC template. Desktop previews of the trial layout are not
 output of the app.

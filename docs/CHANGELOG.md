@@ -10,7 +10,10 @@
 - No database, workflow, signing or dependency change.
 - Test Build #53, as reported by the owner: a backup made on a Galaxy A23 restored all profiles and information on a
   Huawei MatePad SE 10.4; the originals stayed intact. That first report included no photos.
-- Open: the owner later reported that a restored photo did not display. The cause is not confirmed; it is not fixed.
+- The owner later reported that a restored photo did not display. The cause is not confirmed.
+- Test Build #55, as reported by the owner: installed over the existing app on both devices with profiles intact; a
+  fictional profile and its photo restored from the Galaxy A23 onto the MatePad, and the photo stayed visible after
+  reopening. The earlier photo problem did not appear; with no code change, it is not counted as fixed.
 
 ## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)
 - Item 27 heading now uses the main form (C2) wording.
