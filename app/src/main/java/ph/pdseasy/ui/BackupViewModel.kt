@@ -19,8 +19,8 @@ import ph.pdseasy.backup.OpenBackup
 import ph.pdseasy.backup.PendingBackups
 import ph.pdseasy.backup.PhotoIssue
 import ph.pdseasy.backup.UnsafeDestination
+import ph.pdseasy.backup.WriteTracker
 import ph.pdseasy.backup.createNew
-import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -140,17 +140,16 @@ class BackupViewModel(
             }
             notice = PendingBackups.untouched(file.name)
             try {
+                pending.created(ticket, file.name)
+                notice = PendingBackups.notOpened(file.name)
                 val written = documents.openEmpty(file.uri).use {
-                    pending.writing(ticket, file.name)
-                    notice = PendingBackups.incomplete(file.name)
-                    val output = WriteTracker(it)
-                    val result = try {
-                        app.backups.write(output, secret, version, leaveOut)
-                    } catch (e: Throwable) {
-                        // Some failures, such as a missing photo, happen before the first byte.
-                        if (!output.attempted) notice = PendingBackups.untouched(file.name)
-                        throw e
+                    notice = PendingBackups.untouched(file.name)
+                    // Marked as writing only when the first bytes are about to go in.
+                    val output = WriteTracker(it) {
+                        pending.writing(ticket)
+                        notice = PendingBackups.incomplete(file.name)
                     }
+                    val result = app.backups.write(output, secret, version, leaveOut)
                     output.flush()
                     it.fd.sync()
                     result
@@ -179,24 +178,6 @@ class BackupViewModel(
     }
 
     private fun notSaved(notice: String?) = BackupState.Finished("Not saved", notice.orEmpty())
-
-    /** Notes whether anything was handed to the file, even by a write that then failed. */
-    private class WriteTracker(private val out: OutputStream) : OutputStream() {
-        var attempted = false
-            private set
-
-        override fun write(b: Int) {
-            attempted = true
-            out.write(b)
-        }
-
-        override fun write(b: ByteArray, off: Int, len: Int) {
-            attempted = true
-            out.write(b, off, len)
-        }
-
-        override fun flush() = out.flush()
-    }
 
     /** Unlikely to exist already: date, time and a random part. */
     private fun newName(): String {

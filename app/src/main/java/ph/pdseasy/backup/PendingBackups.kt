@@ -11,8 +11,10 @@ import java.util.UUID
  * the app. It only keeps names in the app's private folder. It never touches the file itself.
  */
 class PendingBackups(private val folder: File) {
-    /** [writing] is set just before the first byte goes into the file. */
-    private data class Entry(val id: String, val name: String, val writing: Boolean = false)
+    /** How far a backup got. Each step is saved before the next one starts. */
+    private enum class Stage { REQUESTED, CREATED, WRITING }
+
+    private data class Entry(val id: String, val name: String, val stage: Stage = Stage.REQUESTED)
 
     private class Saved(val entries: List<Entry>, val notices: List<String>)
 
@@ -32,13 +34,23 @@ class PendingBackups(private val folder: File) {
     }
 
     /**
-     * Call before writing into the file the storage created, which may have another name than the one asked for.
-     * Throws if this cannot be saved, so nothing is written that would later be described wrongly.
+     * Call once the new file has passed its checks. The storage may have given it another name than the one asked
+     * for. Throws if this cannot be saved.
      */
     @Synchronized
-    fun writing(id: String, name: String) {
+    fun created(id: String, name: String) = advance(id, Stage.CREATED, name)
+
+    /**
+     * Call just before the first byte goes into the file. Throws if this cannot be saved, so nothing is written
+     * that would later be described wrongly.
+     */
+    @Synchronized
+    fun writing(id: String) = advance(id, Stage.WRITING)
+
+    private fun advance(id: String, stage: Stage, name: String? = null) {
         val saved = read()
-        save(saved.entries.map { if (it.id == id) Entry(id, name, writing = true) else it }, saved.notices)
+        val entries = saved.entries.map { if (it.id == id) Entry(id, name ?: it.name, stage) else it }
+        save(entries, saved.notices)
     }
 
     /** The backup ended. [notice] is what the user should still be told after leaving the screen. */
@@ -55,7 +67,12 @@ class PendingBackups(private val folder: File) {
     @Synchronized
     fun sweep() {
         read().entries.filterNot { it.id in active }.forEach {
-            end(it.id, if (it.writing) incomplete(it.name) else interrupted(it.name))
+            val notice = when (it.stage) {
+                Stage.REQUESTED -> interrupted(it.name)
+                Stage.CREATED -> untouched(it.name)
+                Stage.WRITING -> incomplete(it.name)
+            }
+            end(it.id, notice)
         }
     }
 
@@ -79,7 +96,7 @@ class PendingBackups(private val folder: File) {
             Saved(
                 List(list.length()) {
                     val o = list.getJSONObject(it)
-                    Entry(o.getString("id"), o.getString("name"), o.optBoolean("writing"))
+                    Entry(o.getString("id"), o.getString("name"), Stage.valueOf(o.getString("stage")))
                 },
                 List(notices.length()) { notices.getString(it) },
             )
@@ -93,7 +110,7 @@ class PendingBackups(private val folder: File) {
             return
         }
         val list = JSONArray()
-        entries.forEach { list.put(JSONObject().put("id", it.id).put("name", it.name).put("writing", it.writing)) }
+        entries.forEach { list.put(JSONObject().put("id", it.id).put("name", it.name).put("stage", it.stage.name)) }
         val text = JSONObject().put("entries", list).put("notices", JSONArray(notices)).toString()
         val temporary = File(folder, "$RECORD.tmp")
         FileOutputStream(temporary).use {
@@ -109,10 +126,15 @@ class PendingBackups(private val folder: File) {
             "The list of earlier backup warnings could not be read. Check your backup folders: a file there may be " +
                 "incomplete. \"Restore backup\" shows whether it opens."
 
-        /** Nothing was written, so there is no advice to remove anything. */
+        /** A new, checked file that nothing was written into. No advice to remove anything. */
         fun untouched(name: String) =
-            "No backup data was written to \"$name\". If a file of that name is in the folder you chose, " +
-                "the app left it as it was."
+            "The app created a new file named \"$name\", but no backup data was written to it. The file was left " +
+                "empty. Your existing files were not modified."
+
+        /** The new file could not be opened as empty, so it may not be: say nothing about its content. */
+        fun notOpened(name: String) =
+            "The app created a new file named \"$name\", but could not open it as an empty file, so no backup " +
+                "data was written to it. The app did not change or delete it."
 
         /** A file was asked for and could not be checked. It may not exist. */
         fun unconfirmed(name: String) =

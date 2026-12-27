@@ -37,7 +37,8 @@ What you are told, and it is only suggested that you delete a file once the app 
 | --- | --- |
 | The folder cannot be checked | No backup data written; existing files untouched |
 | The storage gave no usable answer, another app's file, or a file that fails a check | The file may or may not exist; nothing written |
-| The new file could not be opened as empty, or writing never started | Nothing written; any file left as it was |
+| The new file could not be opened as empty | Nothing written to it; the app did not change or delete it |
+| The new file was created but writing never started | Nothing written; the file was left empty |
 | Writing or the final check failed | The file may be incomplete; check it with "Restore backup" |
 
 Warnings have no limit and no expiry. They stay until you press OK under them on the backup screen. If their record

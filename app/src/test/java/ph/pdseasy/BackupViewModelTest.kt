@@ -99,7 +99,7 @@ class BackupViewModelTest {
     }
 
     private fun assertNoRemovalAdvice(text: String) {
-        assertTrue(text.contains("No backup data was written"))
+        assertTrue(text.contains("o backup data was written"))
         assertFalse(text.contains("delete it yourself"))
         assertFalse(text.contains("remove it"))
     }
@@ -197,8 +197,9 @@ class BackupViewModelTest {
     @Test fun contentFoundOnOpeningIsKeptAndNotSuggestedForRemoval() {
         val model = atPasswordStep()
         provider.contentAtOpen = "arrived late"
-        reports(model, PendingBackups::untouched)
+        reports(model, PendingBackups::notOpened)
         assertNoRemovalAdvice(pending.notices().single())
+        assertFalse(pending.notices().single().contains("left empty"))
         assertEquals("arrived late", provider.created.single().readText())
     }
 
@@ -247,7 +248,7 @@ class BackupViewModelTest {
         old
         provider
         val half = File(folder, "half.pdsbak").apply { writeText("PDSEZBAK half") }
-        PendingBackups(home).apply { writing(begin(half.name), half.name) } // then the process dies
+        PendingBackups(home).apply { writing(begin(half.name)) } // then the process dies
         val model = model(PendingBackups(home))
         repeat(3000) {
             shadowOf(Looper.getMainLooper()).idle()

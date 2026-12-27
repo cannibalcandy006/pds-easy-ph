@@ -8,7 +8,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import ph.pdseasy.backup.PendingBackups
+import ph.pdseasy.backup.WriteTracker
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.OutputStream
 
 // The record of unfinished backups: it reports names and never touches the files.
 // Robolectric supplies the real org.json.
@@ -23,7 +26,7 @@ class PendingBackupsTest {
 
     @Test fun anInterruptedBackupIsReportedOnceAndItsFileKept() {
         val file = folder.newFile("a.pdsbak").apply { writeText("half") }
-        start().apply { writing(begin("a.pdsbak"), "a.pdsbak") } // then the process dies
+        start().apply { writing(begin("a.pdsbak")) } // then the process dies
         val next = start()
         next.sweep()
         assertEquals(listOf(PendingBackups.incomplete("a.pdsbak")), next.notices())
@@ -35,7 +38,7 @@ class PendingBackupsTest {
     }
 
     @Test fun theNameTheStorageGaveIsReported() {
-        start().apply { writing(begin("asked.pdsbak"), "given.pdsbak") }
+        start().apply { created(begin("asked.pdsbak"), "given.pdsbak") }
         val next = start()
         next.sweep()
         assertTrue(next.notices().single().contains("given.pdsbak"))
@@ -113,5 +116,49 @@ class PendingBackupsTest {
         assertEquals(listOf(PendingBackups.UNREADABLE, "another"), next.notices())
         next.dismissNotices(next.notices())
         assertTrue(start().notices().isEmpty())
+    }
+
+    /** What the app would say if it were restarted right now. */
+    private fun afterRestart(): String {
+        val next = start()
+        next.sweep()
+        return next.notices().single()
+    }
+
+    /** A backup up to the point where the file is open and nothing has been written. */
+    private fun opened(records: PendingBackups, out: OutputStream): WriteTracker {
+        val id = records.begin("a.pdsbak")
+        records.created(id, "a.pdsbak")
+        return WriteTracker(out) { records.writing(id) }
+    }
+
+    @Test fun terminationBeforeTheFirstWriteIsNotReportedAsWriting() {
+        val file = ByteArrayOutputStream()
+        val output = opened(start(), file)
+        output.flush()
+        output.write(ByteArray(0), 0, 0) // no bytes, so still not writing
+        // The process dies here.
+        assertEquals(PendingBackups.untouched("a.pdsbak"), afterRestart())
+        assertEquals(0, file.size())
+    }
+
+    @Test fun writingIsSavedBeforeTheFirstByteIsHandedOver() {
+        val seen = mutableListOf<String>()
+        val file = object : OutputStream() {
+            override fun write(b: Int) {
+                seen += File(home, PendingBackups.RECORD).readText()
+            }
+        }
+        opened(start(), file).write(1)
+        assertTrue(seen.single().contains("\"stage\":\"WRITING\""))
+        assertEquals(PendingBackups.incomplete("a.pdsbak"), afterRestart())
+    }
+
+    @Test fun ifWritingCannotBeSavedNothingIsHandedOver() {
+        val file = ByteArrayOutputStream()
+        val output = opened(start(), file)
+        File(home, "${PendingBackups.RECORD}.tmp").mkdirs()
+        repeat(2) { assertTrue(runCatching { output.write(ByteArray(8)) }.isFailure) }
+        assertEquals(0, file.size())
     }
 }
