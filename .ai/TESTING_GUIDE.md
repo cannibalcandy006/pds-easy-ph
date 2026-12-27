@@ -1,0 +1,35 @@
+# Testing guide
+
+Use fictional data only.
+
+## Automated
+There is no Android SDK in Claude's workspace; builds and tests run in GitHub Actions.
+
+| Where | Command | Tests |
+|---|---|---|
+| `main` | `gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` | 52 `@Test` functions |
+| `milestone-2b` | same | 125 |
+| `poc/page4-pdf` | workflow "PDF trial (manual)", started by hand | 7 layout tests, 4 emulator tests |
+
+`check.yml` also verifies there is no internet permission, the signing certificate and the committed database schema.
+
+## Phone
+- Install and update steps: [docs/DEVICE_TESTING_GUIDE.md](../docs/DEVICE_TESTING_GUIDE.md)
+- 31 core cases: [docs/PHASE_4_TEST_PLAN.md](../docs/PHASE_4_TEST_PLAN.md)
+- Backup checks: the device testing guide on `milestone-2b`
+- **Never uninstall PDS Easy PH or clear its storage** to fix an install problem.
+
+## Page 4 trial
+1. Open the [build](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183), download
+   `pdf-trial-apk` (kept until 26 January 2027), extract and install `pdf-trial.apk`.
+2. In **PDF Trial**, choose the provisional template, run the trial, save the ZIP.
+3. Also check: another PDF is refused; it works in airplane mode; print both methods and both photo versions at 100% on
+   A4; PDS Easy PH profiles are still there.
+
+Each trial build has a new temporary key, so uninstall only "PDF Trial" before installing a newer trial build.
+
+Limits applied: median 5 s and slowest 8 s over 10 runs; memory rise 150 MB; file 2 MB; changed pixels outside filled
+areas at most 0.01% (D) and 0.5% (C); ticks visible; too-long text refused.
+
+## Reporting a problem
+Test case, app version, Android version, steps, expected, actual, screenshot.
