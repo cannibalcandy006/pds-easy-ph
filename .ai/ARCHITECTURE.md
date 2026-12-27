@@ -15,6 +15,9 @@ One Gradle module (`:app`), package `ph.pdseasy`.
 - `EditorViewModel` holds one profile and saves after 500 ms and on leaving.
 - Versions: AGP 8.7.3, Kotlin 2.0.21, Compose BOM 2024.12.01, Room 2.6.1, Robolectric 4.14.1, Gradle 8.9.
 
+`Photos` keeps each photo as a file in app-private storage; the profile stores only its name. A file that cannot be
+decoded shows no preview and no message.
+
 ## Added on `milestone-2b` (not merged)
 Package `backup`: one password-protected `.pdsbak` file, AES-256-GCM, PBKDF2-HMAC-SHA256 with 600,000 iterations.
 Restore only adds profiles. The app never deletes a document. No database or dependency change.

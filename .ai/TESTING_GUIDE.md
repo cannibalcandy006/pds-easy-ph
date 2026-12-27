@@ -17,7 +17,7 @@ There is no Android SDK in Claude's workspace; builds and tests run in GitHub Ac
 ## Phone
 - Install and update steps: [docs/DEVICE_TESTING_GUIDE.md](../docs/DEVICE_TESTING_GUIDE.md)
 - 31 core cases: [docs/PHASE_4_TEST_PLAN.md](../docs/PHASE_4_TEST_PLAN.md)
-- Backup checks: the device testing guide on `milestone-2b`. Results so far are in CURRENT_STATUS; photos still need testing
+- Backup checks: the device testing guide on `milestone-2b`. Results so far are in CURRENT_STATUS; the restored-photo problem is open, and backup tests use placeholder bytes, not real images
 - **Never uninstall PDS Easy PH or clear its storage** to fix an install problem.
 
 ## Page 4 trial

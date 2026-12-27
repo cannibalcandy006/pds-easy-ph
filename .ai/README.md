@@ -3,7 +3,10 @@
 One place where ChatGPT, Claude and the project owner read the same project facts.
 It is documentation only: nothing here is used by the app or the build.
 
-**State as of 27 December 2026.** Start with [CURRENT_STATUS.md](CURRENT_STATUS.md), then [HANDOFF.md](HANDOFF.md).
+**State as of 28 December 2026.**
+
+**Before any development, read:** this file, [CURRENT_STATUS.md](CURRENT_STATUS.md), [DECISIONS.md](DECISIONS.md) and
+[HANDOFF.md](HANDOFF.md). The same rule is in section 8 of [CLAUDE.md](../CLAUDE.md).
 
 | Role | Who | Does |
 |---|---|---|
@@ -25,7 +28,7 @@ messages and links between them.
 | [DECISIONS.md](DECISIONS.md) | Owner-approved decisions |
 | [ROADMAP.md](ROADMAP.md) | Done, in progress, not authorized |
 | [TESTING_GUIDE.md](TESTING_GUIDE.md) | Automated and phone testing |
-| [HANDOFF.md](HANDOFF.md) | Latest handover between contributors |
+| [HANDOFF.md](HANDOFF.md) | Handover process, review findings and latest entries |
 
 ## When sources disagree
 1. The owner's latest instruction.
@@ -35,8 +38,8 @@ messages and links between them.
 5. Other documents. Record the conflict under open questions in CURRENT_STATUS.
 
 ## Keeping it accurate
-- Update HANDOFF.md every time work is finished or handed over, and CURRENT_STATUS.md when a branch, pull request or
-  build changes.
+- Follow the process at the top of HANDOFF.md after every significant task.
+- These files are current only where they have been committed. Check GitHub before relying on a commit or state.
 - Write only what was checked. Say who reported a phone test result.
 - Never add personal data, passwords, keys or filled forms. **This repository is public.**
 - Detailed records stay in [`docs/`](../docs); link to them instead of copying them.

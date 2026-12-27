@@ -20,6 +20,7 @@
 | Compatibility | Package name unchanged; Build #23 and later stay compatible; stop before any migration | Chat |
 | CSC form | No invented, renamed or rearranged fields; original workbook unmodified; CSC typos preserved | Chat |
 | Team | ChatGPT plans and reviews, Claude develops, owner decides | Repo: `CLAUDE.md` |
+| Team | Claude reads four `.ai/` files before development; HANDOFF is updated after every significant task | Chat, 27 December; `CLAUDE.md` section 8 |
 | PDF | Excel Android export accepted as a **provisional** template for a page 4 trial only | Chat, 27 December |
 | PDF trial | Separate branch and app `ph.pdseasy.pdfpoc`; manual workflow without signing secrets; PdfBox-Android in the trial only; no Liberation Sans Narrow until its version, licence and distribution terms are provided; print both photo versions without deciding compliance; measure time and peak memory on a Galaxy A23; fictional data; no merge or release | Chat, 27 December |
 | Devices | Huawei MatePad SE 10.4 is the second test device; the Samsung installation is to stay untouched by the second test app | Chat, 27 December |

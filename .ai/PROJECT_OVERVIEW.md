@@ -14,12 +14,12 @@ It is not affiliated with the Civil Service Commission.
 - Multiple profiles with autosave, stored in a Room database (version 1)
 - Data entry for the four main pages' items and the repeated tables, with capacity limits
 - Country picker for dual citizenship, searchable by common other names
-- Photo attachment (copied as chosen)
+- Photo attachment (copied as chosen; an unreadable photo is not reported to the user)
 - Draft review with warnings
 - Milestone 2A corrections (headings, declaration text, keyboards, date editing)
 
 ## Implemented but not merged
-- Encrypted backup and restore: branch `milestone-2b`, draft PR #2 (cross-device restore reported working; photos untested)
+- Encrypted backup and restore: branch `milestone-2b`, draft PR #2 (cross-device restore of information reported working; a restored photo did not display, cause unconfirmed)
 - Page 4 PDF trial, a separate app: branch `poc/page4-pdf`. It is an experiment, not part of the product.
 
 ## Not implemented

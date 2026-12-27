@@ -186,3 +186,21 @@ The goal is to build the best possible PDS Easy PH together.
 **One project. One team. One shared mission.**
 
 Let's build something genuinely useful for Filipinos.
+
+## 8. Required Reading and Handoff
+
+**Before any development**, read these four files, in this order:
+
+1. `.ai/README.md`
+2. `.ai/CURRENT_STATUS.md`
+3. `.ai/DECISIONS.md`
+4. `.ai/HANDOFF.md`
+
+If the branch you are on does not have them or has older copies, read them from the documentation branch
+(for example `git show origin/docs/ai-workspace:.ai/HANDOFF.md`) until they are on `main`.
+Check what they say about branches and pull requests against GitHub before relying on it.
+
+**After every significant task**, update `.ai/HANDOFF.md` as described there, and `.ai/CURRENT_STATUS.md` if any
+branch, commit, pull request, test result or open item changed.
+
+This section adds to the sections above. It does not replace any of them.

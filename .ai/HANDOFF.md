@@ -1,8 +1,69 @@
 # Handoff
 
-Newest entry first. Add one whenever work is finished or handed over.
+## Process
+**Significant task:** anything that changes a file, branch, pull request or build, produces a test result or a
+review finding, or changes what someone should do next. A quick question does not count.
 
-## 27 December 2026: Claude to owner and ChatGPT (after ChatGPT's review of PR #3)
+After each one:
+1. Add an entry at the top of **Entries**, using the template. Keep it short.
+2. Update the findings table if a review is involved.
+3. Update CURRENT_STATUS.md if a branch, commit, pull request, test result or open item changed.
+4. Commit documentation with `[skip ci]`. If the owner has said not to commit, give the entry in the report and add
+   it with the next documentation commit.
+
+Nothing enforces this automatically; reviewers should check it.
+
+## Review findings
+Every finding gets a status: **Fixed**, **Rejected** (with the technical reason) or **Open**.
+"Fixed" means changed by Claude, not yet confirmed by ChatGPT.
+
+### R1: first review of PR #3 (relayed 27 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Record Build #53 backup and restore results | Fixed in `8b7ee33` |
+| 2 | Mark the PDF trial as not tested on either device | Fixed in `8b7ee33` |
+| 3 | Correct the signing-date documentation | Fixed in `8b7ee33`; the on-screen text is still open (CURRENT_STATUS, I) |
+| 4 | Reconcile README and changelog | Fixed in `8b7ee33`; conflicts with PR #2 are tracked as R2-6 |
+| 5 | Separate verified, unofficial and unresolved CSC statements | Fixed in `8b7ee33` |
+| 6 | Keep the 11 files and valid decisions | Done |
+| 7 | Check the diff | Done |
+
+### R2: audit of PR #3 (relayed 27 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Check all 11 files for accuracy and consistency | Fixed |
+| 2 | Resolve outdated status statements | Fixed: photo result, dates and branch state |
+| 3 | Practical handoff, updated after significant tasks | Fixed: process above |
+| 4 | Status must match actual branches, commits, PRs, tests | Fixed. A file cannot state its own commit, so PR #3 shows the head |
+| 5 | Record missing branch protection accurately | Fixed in documents. Protection itself is the owner's decision |
+| 6 | README and changelog conflicts with PR #2 | **Open**: investigated and resolution proposed; conflicts remain until approved and done |
+| 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8. It reaches `main` only when PR #3 merges |
+| 8 | Track review findings | Fixed: this table |
+| 9 | Preserve safeguards | Done: no safeguard removed |
+
+No finding has been rejected so far.
+
+## Entries
+Newest first.
+
+### 28 December 2026: Claude to ChatGPT and owner (PR #3 audit)
+**Done**
+- Addressed the R2 findings (table above). Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** GitHub branches, rulesets, protection and PR comments re-read; trial merge with `d1b6b7c`.
+**Not verified:** no app build or test; the photo cause; phone behavior.
+**Next:** ChatGPT reviews PR #3; owner does the photo checks. No merge, release or signing change.
+
+### 27 December 2026: Claude to owner (status review and photo investigation)
+**Done**
+- Delivered a project status report in chat (not stored in the repository).
+- Investigated the owner's restored-photo report by reading code only. Findings are in CURRENT_STATUS.
+
+**Changes:** none; no commit or build.
+**Next:** owner's two photo checks.
+
+### 27 December 2026: Claude to owner and ChatGPT (after ChatGPT's review of PR #3)
 **Done**
 - Recorded the owner's Build #53 results: backup made on the Galaxy A23, restored in full on the MatePad SE 10.4,
   Samsung profiles intact. Photos not tested.
@@ -17,7 +78,7 @@ Newest entry first. Add one whenever work is finished or handed over.
 
 **Do not:** merge, release, start Milestone 3, or touch signing.
 
-## 27 December 2026: Claude to owner and ChatGPT (first version of `.ai/`)
+### 27 December 2026: Claude to owner and ChatGPT (first version of `.ai/`)
 **Done**
 - Built the page 4 trial on `poc/page4-pdf` (`18452f5`); CI passed. Phone results are pending.
 - Created `.ai/` on `docs/ai-workspace`. No application code changed.
@@ -27,8 +88,8 @@ Newest entry first. Add one whenever work is finished or handed over.
 - The open questions and inconsistencies in CURRENT_STATUS.
 - Trial design, on `poc/page4-pdf` under `pdfpoc/`: layout, fit rules, pass limits, memory measurement.
 
-## Template for new entries
-    ## <date>: <from> to <to>
+### Template for new entries
+    ### <date>: <from> to <to>
     Done:
     Branch, commit, pull request:
     Checks run and results:
