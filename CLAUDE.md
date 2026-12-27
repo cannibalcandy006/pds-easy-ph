@@ -189,7 +189,8 @@ Let's build something genuinely useful for Filipinos.
 
 ## 8. Required Reading and Handoff
 
-**Before any development**, read these four files, in this order:
+**Before undertaking project development or substantial project work**, both Claude and ChatGPT should consult these
+four files, in this order (the owner shares them or their links with ChatGPT):
 
 1. `.ai/README.md`
 2. `.ai/CURRENT_STATUS.md`
@@ -203,4 +204,5 @@ Check what they say about branches and pull requests against GitHub before relyi
 **After every significant task**, update `.ai/HANDOFF.md` as described there, and `.ai/CURRENT_STATUS.md` if any
 branch, commit, pull request, test result or open item changed.
 
-This section adds to the sections above. It does not replace any of them.
+This section adds to the sections above. It does not replace any of them: the division of responsibilities in
+section 2 and the owner's approval requirements stay as they are.

@@ -12,7 +12,7 @@ Taken from the project mission, the owner's instructions and `docs/`. Status is 
 | Never fill "N/A" or other answers on the user's behalf | Implemented |
 | Encrypted, portable backup and restore | `milestone-2b`, not merged; owner reports a Samsung to Huawei restore of information worked; a restored photo did not display, cause unconfirmed |
 | Accurate official Excel output | Not implemented; blocked by question 34 verification |
-| Faithful PDF output and printing | Not implemented; page 4 trial in progress |
+| Faithful PDF output and printing | Not implemented; page 4 trial built, testing deferred |
 | Photo 4.5 x 3.5 cm, unfiltered, recent | Not enforced |
 | Work Experience Sheet | Out of scope until the official form is supplied |
 | Clear instructions and error prevention for non-technical users | Partly: warnings and review screen |

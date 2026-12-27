@@ -5,8 +5,9 @@ It is documentation only: nothing here is used by the app or the build.
 
 **State as of 28 December 2026.**
 
-**Before any development, read:** this file, [CURRENT_STATUS.md](CURRENT_STATUS.md), [DECISIONS.md](DECISIONS.md) and
-[HANDOFF.md](HANDOFF.md). The same rule is in section 8 of [CLAUDE.md](../CLAUDE.md).
+**Before development or substantial project work, both ChatGPT and Claude read:** this file, [CURRENT_STATUS.md](CURRENT_STATUS.md), [DECISIONS.md](DECISIONS.md) and
+[HANDOFF.md](HANDOFF.md). The same rule is in section 8 of [CLAUDE.md](../CLAUDE.md). Until these files are on `main`, read them on the
+`docs/ai-workspace` branch.
 
 | Role | Who | Does |
 |---|---|---|
@@ -26,7 +27,7 @@ messages and links between them.
 | [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md) | Boundaries for any change |
 | [CURRENT_STATUS.md](CURRENT_STATUS.md) | Branches, pull requests, builds, waiting items, open questions |
 | [DECISIONS.md](DECISIONS.md) | Owner-approved decisions |
-| [ROADMAP.md](ROADMAP.md) | Done, in progress, not authorized |
+| [ROADMAP.md](ROADMAP.md) | Done, active, deferred, not authorized |
 | [TESTING_GUIDE.md](TESTING_GUIDE.md) | Automated and phone testing |
 | [HANDOFF.md](HANDOFF.md) | Handover process, review findings and latest entries |
 

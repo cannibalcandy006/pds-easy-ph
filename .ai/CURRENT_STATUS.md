@@ -2,6 +2,17 @@
 
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
+## Active priority
+**Only one task is active: reviewing and completing PR #3** (this AI workspace). The owner set this on 28 December 2026.
+
+Immediate next action: ChatGPT reviews the latest PR #3 commit, then the owner decides whether to approve and merge it.
+
+**Deferred until the owner reopens them** (not blockers, nothing to do now):
+- The restored-photo display problem
+- Page 4 PDF trial testing, and the requested restore feature for the trial app
+- Remaining backup checks
+- The decision about PR #2 (it follows PR #3)
+
 ## Branches and pull requests
 | Ref | Commit | State |
 |---|---|---|
@@ -38,7 +49,7 @@ Turning protection on is the owner's decision.
 | Photo attachments, in this first report | Not tested: the backup had none |
 
 ### Restored photo not displayed (reported by the owner later on 27 December 2026)
-**Open. Cause not confirmed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
+**DEFERRED by owner decision (28 December). Historical record, not an active task. Cause not confirmed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
 but no picture. Which backup file and build this was, and whether it differs from the run above, were not stated.
 
 From reading the code at `d1b6b7c` (no fix made, nothing run):
@@ -50,9 +61,8 @@ From reading the code at `d1b6b7c` (no fix made, nothing run):
 
 Most likely: an image the MatePad cannot decode. A missing or wrong file path is less likely.
 
-Checks asked of the owner (no result yet): does the same profile show its photo on the Samsung; and on the MatePad,
-open the backup for restore and stop at the profile list, to see whether it says "identical" and "with photo".
-Meanwhile, do not tap Remove or Change photo on that profile.
+Two phone checks were suggested on 27 December and not done; they are withdrawn while this is deferred. If it is
+reopened, start by comparing the same profile on both devices, and do not use Remove or Change photo on it first.
 
 Not reported: wrong password, restoring the same file twice, edited-profile "(restored)" copies, cancelling or rotating,
 and USB or cloud storage. The app build on the MatePad was not separately stated.
@@ -64,12 +74,9 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. Say whether to build the requested restore feature into the page 4 test app (proposed; not started).
-2. Install and run the page 4 trial and send the results.
-3. Do the two photo checks above, and approve or decline a fix. Claude advises holding PR #2 until this is settled.
-4. Finish the remaining backup checks and decide about PR #2.
-5. Review this documentation pull request.
-6. Decide whether to protect `main`.
+1. After ChatGPT's review, approve or decline merging PR #3.
+
+Branch protection for `main` remains the owner's choice; it is not an active task.
 
 ## Open questions
 
@@ -114,17 +121,22 @@ A trial merge of `d1b6b7c` with this branch conflicts in two files only.
 | `README.md`, status (2 places) | Backup under review, not yet tried on a phone; uninstalling loses data without a backup file | `main` has no backup; Build #53 results for PR #2 |
 | `docs/CHANGELOG.md` | Adds a "Milestone 2B" section headed "no test APK yet" | No 2B section |
 
-**Proposed resolution (not carried out; needs owner approval):**
-1. Settle the photo problem, then the owner decides about PR #2 and it is merged first.
-2. Merge `main` into `docs/ai-workspace` with an ordinary merge commit (no rebase, no force-push).
-3. In `README.md`, describe backup as part of `main`, keep the warning that uninstalling erases all data unless a
-   backup file exists, keep the owner-reported test results, and state the photo result as it stands then.
-4. In `docs/CHANGELOG.md`, keep PR #2's Milestone 2B section and replace "under review, no test APK yet" in its
-   heading with the true state.
-5. Update `.ai/` to the merged state, check the diff, then ask for review of PR #3 again.
+**Agreed order: PR #3 first.** PR #3 targets `main` and GitHub reports it mergeable (`clean`). Nothing below has been
+carried out.
 
-If PR #2 is not merged soon and PR #3 should go first, the conflict moves to PR #2 and would be resolved on
-`milestone-2b` the same way. That changes PR #2's branch, so it needs separate approval.
+1. ChatGPT reviews PR #3; the owner approves.
+2. The owner marks PR #3 ready and merges it into `main`, with `[skip ci]` in the merge commit message. Without it, the
+   push to `main` builds and uploads a test APK.
+3. PR #2 will then conflict with `main`. When the owner reopens PR #2, resolve it **on `milestone-2b`**: merge `main`
+   into that branch with an ordinary merge commit (no rebase, no force-push). That needs the owner's approval.
+4. In `README.md`, keep PR #2's description of backup and its warning about uninstalling, updated with the
+   owner-reported Build #53 results and the photo result as it stands then.
+5. In `docs/CHANGELOG.md`, keep PR #2's Milestone 2B section and correct its "no test APK yet" heading.
+6. Keep `.ai/` from `main`, update it to the true state, and let CI run on PR #2 (this builds a test APK artifact, not a
+   release).
+
+After PR #3 is merged, the lines here that call it a draft will be out of date; correct them with the next
+documentation change.
 
 ## Corrected in this pull request
 Outdated statements in `README.md` and `docs/CHANGELOG.md`, signing-date wording in three `docs/` files, and required

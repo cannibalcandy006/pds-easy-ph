@@ -1,7 +1,7 @@
 # Development rules
 
 ## Before and after work
-- Read `.ai/README.md`, `CURRENT_STATUS.md`, `DECISIONS.md` and `HANDOFF.md` before development.
+- Read `.ai/README.md`, `CURRENT_STATUS.md`, `DECISIONS.md` and `HANDOFF.md` before development or substantial project work (ChatGPT and Claude alike).
 - Follow the handoff process in `HANDOFF.md` after every significant task.
 
 ## Approval

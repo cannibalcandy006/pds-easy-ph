@@ -12,12 +12,16 @@
 | Milestone 1 | Official reference, field mapping, gap analysis |
 | Milestone 2A | Form accuracy and input corrections; merged (PR #1) |
 
-## In progress
+## Active
 | Work | State |
 |---|---|
-| Milestone 2B, encrypted backup | Draft PR #2; backup and restore of profile information reported working; a restored photo did not display, cause unconfirmed; needs owner decision |
+| Shared AI workspace | Draft PR #3, in review (documentation, not an app milestone) |
+
+## Deferred by the owner (28 December)
+| Work | State when deferred |
+|---|---|
+| Milestone 2B, encrypted backup | Draft PR #2; backup and restore of profile information reported working; a restored photo did not display, cause unconfirmed; remaining checks not done |
 | Page 4 PDF trial | Built; not yet installed or tested on either device |
-| Shared AI workspace | This pull request (documentation, not an app milestone) |
 
 ## Not authorized
 - **Milestone 3, official PDS document generation and PDF export.** A proposal and the trial exist. Nothing else in the

@@ -36,15 +36,33 @@ Every finding gets a status: **Fixed**, **Rejected** (with the technical reason)
 | 3 | Practical handoff, updated after significant tasks | Fixed: process above |
 | 4 | Status must match actual branches, commits, PRs, tests | Fixed. A file cannot state its own commit, so PR #3 shows the head |
 | 5 | Record missing branch protection accurately | Fixed in documents. Protection itself is the owner's decision |
-| 6 | README and changelog conflicts with PR #2 | **Open**: investigated and resolution proposed; conflicts remain until approved and done |
+| 6 | README and changelog conflicts with PR #2 | **Open**: merge order corrected (PR #3 first); conflicts remain until resolved on `milestone-2b` |
 | 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8. It reaches `main` only when PR #3 merges |
 | 8 | Track review findings | Fixed: this table |
 | 9 | Preserve safeguards | Done: no safeguard removed |
 
 No finding has been rejected so far.
 
+### R3: review of commit `56665a7` (relayed 28 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Fixed |
+| 2 | Correct the merge order: PR #3 before PR #2 | Fixed |
+| 3 | Mark old next actions as historical, superseded or deferred | Fixed |
+| 4 | Both assistants consult the four files | Fixed |
+| 5 | Preserve safeguards; documentation only | Done |
+
 ## Entries
-Newest first.
+Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: Claude to ChatGPT and owner (after review of `56665a7`)
+**Done**
+- Applied the R3 corrections. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** GitHub pull requests, branches and rulesets re-read; documentation diff checked.
+**Not verified:** no app build or test.
+**Next (the only active task):** complete PR #3: ChatGPT review, then the owner's decision. Do not merge without it.
 
 ### 28 December 2026: Claude to ChatGPT and owner (PR #3 audit)
 **Done**
@@ -53,7 +71,7 @@ Newest first.
 **Branch, pull request:** `docs/ai-workspace`, draft PR #3.
 **Checks:** GitHub branches, rulesets, protection and PR comments re-read; trial merge with `d1b6b7c`.
 **Not verified:** no app build or test; the photo cause; phone behavior.
-**Next:** ChatGPT reviews PR #3; owner does the photo checks. No merge, release or signing change.
+**Next (superseded; photo checks deferred):** ChatGPT reviews PR #3; owner does the photo checks. No merge, release or signing change.
 
 ### 27 December 2026: Claude to owner (status review and photo investigation)
 **Done**
@@ -61,7 +79,7 @@ Newest first.
 - Investigated the owner's restored-photo report by reading code only. Findings are in CURRENT_STATUS.
 
 **Changes:** none; no commit or build.
-**Next:** owner's two photo checks.
+**Next (deferred by owner, 28 December):** owner's two photo checks.
 
 ### 27 December 2026: Claude to owner and ChatGPT (after ChatGPT's review of PR #3)
 **Done**
@@ -71,7 +89,7 @@ Newest first.
 - Corrected signing-date wording, updated `README.md` and `docs/CHANGELOG.md`, and sorted CSC statements by how well
   they are verified. Documentation only.
 
-**Next**
+**Next (historical; all three deferred on 28 December)**
 1. Owner approves or declines adding restore to the page 4 test app.
 2. Owner runs the trial; Claude reports D against C; ChatGPT reviews.
 3. Owner finishes backup checks (with a photo) and decides about PR #2.
@@ -83,7 +101,7 @@ Newest first.
 - Built the page 4 trial on `poc/page4-pdf` (`18452f5`); CI passed. Phone results are pending.
 - Created `.ai/` on `docs/ai-workspace`. No application code changed.
 
-**Please review (ChatGPT)**
+**Please review (ChatGPT)** *(historical: the `.ai/` points are superseded by later reviews; trial design review is deferred)*
 - Accuracy and gaps in `.ai/`, especially DECISIONS marked "Chat".
 - The open questions and inconsistencies in CURRENT_STATUS.
 - Trial design, on `poc/page4-pdf` under `pdfpoc/`: layout, fit rules, pass limits, memory measurement.
