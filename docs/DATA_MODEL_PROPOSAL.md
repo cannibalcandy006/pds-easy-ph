@@ -110,7 +110,7 @@ Child tables have `id`, `profileId` (foreign key, cascade delete, indexed) and `
 - Oath fields are not modelled; they stay blank.
 - Dates and numbers are text; the UI validates dd/mm/yyyy.
 - Signature and thumbmark are not stored.
-- Signing date on every page: pending approval.
+- Signing date on every page: not copied automatically unless the owner explicitly approves it and a verified official requirement supports it (owner, 27 December 2026).
 
 ## Capacity (entry is blocked at the limit)
 | List | Main + continuation | Limit |

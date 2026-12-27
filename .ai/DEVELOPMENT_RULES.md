@@ -9,7 +9,8 @@
 ## Security and privacy
 - **The repository is public.** Never commit personal data, filled forms, backups, official template files, keystores,
   passwords or other credentials.
-- Use fictional data in tests.
+- Use fictional data in the repository and automated tests. Real data is allowed only for the owner's own testing, on
+  the owner's devices.
 - Do not replace, regenerate, expose or change the test signing key, alias, passwords or repository secrets.
   Public certificate SHA-256: `ebd788c6f70ce95bdc64baa81d089cb3621713fe133af48ff8c9f09b22c5d72e`.
 - No internet permission.

@@ -1,6 +1,7 @@
 # Testing guide
 
-Use fictional data only.
+The repository and automated tests use fictional data only. On the owner's own devices, the owner may test with real data;
+it must never reach GitHub, chat messages or screenshots without personal details covered.
 
 ## Automated
 There is no Android SDK in Claude's workspace; builds and tests run in GitHub Actions.
@@ -16,10 +17,12 @@ There is no Android SDK in Claude's workspace; builds and tests run in GitHub Ac
 ## Phone
 - Install and update steps: [docs/DEVICE_TESTING_GUIDE.md](../docs/DEVICE_TESTING_GUIDE.md)
 - 31 core cases: [docs/PHASE_4_TEST_PLAN.md](../docs/PHASE_4_TEST_PLAN.md)
-- Backup checks: the device testing guide on `milestone-2b`
+- Backup checks: the device testing guide on `milestone-2b`. Results so far are in CURRENT_STATUS; photos still need testing
 - **Never uninstall PDS Easy PH or clear its storage** to fix an install problem.
 
 ## Page 4 trial
+Not yet installed or tested on either device.
+
 1. Open the [build](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183), download
    `pdf-trial-apk` (kept until 26 January 2027), extract and install `pdf-trial.apk`.
 2. In **PDF Trial**, choose the provisional template, run the trial, save the ZIP.

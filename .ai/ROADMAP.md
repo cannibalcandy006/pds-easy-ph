@@ -15,8 +15,8 @@
 ## In progress
 | Work | State |
 |---|---|
-| Milestone 2B, encrypted backup | Draft PR #2; needs phone test and owner decision |
-| Page 4 PDF trial | Built; needs phone test and owner decision |
+| Milestone 2B, encrypted backup | Draft PR #2; backup and cross-device restore reported working; photos untested; needs owner decision |
+| Page 4 PDF trial | Built; not yet installed or tested on either device |
 | Shared AI workspace | This pull request (documentation, not an app milestone) |
 
 ## Not authorized

@@ -10,7 +10,7 @@
 | Entry limits | Repeated entries up to workbook capacity; warn and block beyond it | Repo: same |
 | Answers | "N/A" is never written automatically; blank citizenship stays blank; "Present" for ongoing work | Repo: same |
 | Declaration | Oath section left blank | Repo: same |
-| Signing date | Not copied automatically unless official instructions confirm it | Chat |
+| Signing date | Not copied automatically unless the owner explicitly approves it and a verified official requirement supports it | Chat, 27 December |
 | Question 34 | Checkbox verification blocks Excel export | Repo and chat |
 | Work Experience Sheet | Out of scope until the official form is supplied | Repo: `docs/FIELD_MAPPING_REVIEW.md` |
 | Backup | Password-protected AES-256 encryption | Repo: same |
@@ -22,6 +22,8 @@
 | Team | ChatGPT plans and reviews, Claude develops, owner decides | Repo: `CLAUDE.md` |
 | PDF | Excel Android export accepted as a **provisional** template for a page 4 trial only | Chat, 27 December |
 | PDF trial | Separate branch and app `ph.pdseasy.pdfpoc`; manual workflow without signing secrets; PdfBox-Android in the trial only; no Liberation Sans Narrow until its version, licence and distribution terms are provided; print both photo versions without deciding compliance; measure time and peak memory on a Galaxy A23; fictional data; no merge or release | Chat, 27 December |
+| Devices | Huawei MatePad SE 10.4 is the second test device; the Samsung installation is to stay untouched by the second test app | Chat, 27 December |
+| Test app | Requested: restore main-app backups in the page 4 test app and test with real data on the owner's devices. **Not built; awaiting go-ahead.** This changes "fictional data only" for on-device testing | Chat, 27 December |
 | Milestone 3 | Full implementation is **not** authorized | Chat, 27 December |
 
 Add new decisions here with date and source. Mark replaced ones instead of deleting them.

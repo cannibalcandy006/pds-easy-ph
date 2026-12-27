@@ -218,7 +218,7 @@ Room table `reference_person`. C4 rows 52-54. Status R.
 | Declaration under oath (item 42 text) | none (printed) | - | C4 row 55 | |
 | PHOTO | `photoPath` | R | C4 box above L56 | 4.5 x 3.5 cm, unfiltered, taken within 6 months |
 | Signature / e-signature | not stored | M | every page | Guide: on every page |
-| Date Accomplished | `dateAccomplished` | R | C4 G64 and every used page | Entered once, copied (owner decision) |
+| Date Accomplished | `dateAccomplished` | R | C4 G64 and every used page | Entered once for C4; not copied to other pages without owner approval and a verified official requirement |
 | Right Thumbmark | not stored | M | C4 above L65 | Guide: for those unable to sign |
 | SUBSCRIBED AND SWORN, Person Administering Oath | not stored | M | C4 rows 67-69 | Left blank |
 

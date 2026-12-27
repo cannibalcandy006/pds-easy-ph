@@ -19,7 +19,7 @@ It is not affiliated with the Civil Service Commission.
 - Milestone 2A corrections (headings, declaration text, keyboards, date editing)
 
 ## Implemented but not merged
-- Encrypted backup and restore: branch `milestone-2b`, draft PR #2
+- Encrypted backup and restore: branch `milestone-2b`, draft PR #2 (cross-device restore reported working; photos untested)
 - Page 4 PDF trial, a separate app: branch `poc/page4-pdf`. It is an experiment, not part of the product.
 
 ## Not implemented
