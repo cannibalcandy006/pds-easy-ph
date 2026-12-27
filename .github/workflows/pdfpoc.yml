@@ -47,6 +47,9 @@ jobs:
           } | tee $out/apk.txt
           ! $tools/aapt2 dump permissions $both | grep -q 'uses-permission'
           cp $both pdfpoc/build/report/pdf-trial.apk
+      # The layout holds fictional data only. Printing it lets it be previewed without downloading.
+      - name: Print the computed layouts
+        run: for f in pdfpoc/build/preview/*.json; do echo "LAYOUT $(basename $f) $(cat $f)"; done
       - uses: actions/upload-artifact@v4
         with:
           name: pdf-trial-apk
