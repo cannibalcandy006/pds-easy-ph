@@ -1,6 +1,6 @@
 # Changelog
 
-## Milestone 2B: encrypted backup and restore (under review, no test APK yet)
+## Milestone 2B: encrypted backup and restore (under review, debug test builds only)
 - "Back up / Restore" on the home screen: one password-protected file with all profiles and photos.
 - Restore checks the whole file, shows a summary and only adds profiles.
 - You choose a folder, then the password; the app creates a new file there. It never deletes or replaces a
@@ -8,6 +8,9 @@
 - Review fixes: no advice to delete a file the backup did not write; unconfirmed files are reported; warnings stay
   until dismissed; clearer password and cloud wording; no crash from deeply nested backup content.
 - No database, workflow, signing or dependency change.
+- Test Build #53, as reported by the owner: a backup made on a Galaxy A23 restored all profiles and information on a
+  Huawei MatePad SE 10.4; the originals stayed intact. That first report included no photos.
+- Open: the owner later reported that a restored photo did not display. The cause is not confirmed; it is not fixed.
 
 ## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)
 - Item 27 heading now uses the main form (C2) wording.

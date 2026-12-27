@@ -1,0 +1,163 @@
+# Handoff
+
+## Process
+**Significant task:** anything that changes a file, branch, pull request or build, produces a test result or a
+review finding, or changes what someone should do next. A quick question does not count.
+
+After each one:
+1. Add an entry at the top of **Entries**, using the template. Keep it short.
+2. Update the findings table if a review is involved.
+3. Update CURRENT_STATUS.md if a branch, commit, pull request, test result or open item changed.
+4. Commit documentation with `[skip ci]`. If the owner has said not to commit, give the entry in the report and add
+   it with the next documentation commit.
+
+Nothing enforces this automatically; reviewers should check it.
+
+## Review findings
+Every finding gets a status: **Fixed**, **Rejected** (with the technical reason) or **Open**.
+"Fixed" means changed by Claude, not yet confirmed by ChatGPT.
+
+### R1: first review of PR #3 (relayed 27 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Record Build #53 backup and restore results | Fixed in `8b7ee33` |
+| 2 | Mark the PDF trial as not tested on either device | Fixed in `8b7ee33` |
+| 3 | Correct the signing-date documentation | Fixed in `8b7ee33`; the on-screen text is still open (CURRENT_STATUS, I) |
+| 4 | Reconcile README and changelog | Fixed in `8b7ee33`; conflicts with PR #2 are tracked as R2-6 |
+| 5 | Separate verified, unofficial and unresolved CSC statements | Fixed in `8b7ee33` |
+| 6 | Keep the 11 files and valid decisions | Done |
+| 7 | Check the diff | Done |
+
+### R2: audit of PR #3 (relayed 27 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Check all 11 files for accuracy and consistency | Fixed |
+| 2 | Resolve outdated status statements | Fixed: photo result, dates and branch state |
+| 3 | Practical handoff, updated after significant tasks | Fixed: process above |
+| 4 | Status must match actual branches, commits, PRs, tests | Fixed. A file cannot state its own commit, so PR #3 shows the head |
+| 5 | Record missing branch protection accurately | Wording revised after review: rulesets empty; protection unverified until the owner confirms |
+| 6 | README and changelog conflicts with PR #2 | Fixed on `milestone-2b` by merging `main`; not yet confirmed by ChatGPT |
+| 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8, on `main` since PR #3 merged |
+| 8 | Track review findings | Fixed: this table |
+| 9 | Preserve safeguards | Done: no safeguard removed |
+
+No finding has been rejected so far.
+
+### R3: review of commit `56665a7` (relayed 28 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Verified by ChatGPT |
+| 2 | Correct the merge order: PR #3 before PR #2 | Verified by ChatGPT |
+| 3 | Mark old next actions as historical, superseded or deferred | Verified by ChatGPT |
+| 4 | Both assistants consult the four files | Verified by ChatGPT |
+| 5 | Preserve safeguards; documentation only | Verified by ChatGPT |
+
+ChatGPT independently reviewed the latest documentation changes, at commit `3f68b6a`, and reported **PASSED** (relayed
+by the owner, 28 December). Until then these items read "Implemented by Claude; awaiting ChatGPT verification".
+Commits made after `3f68b6a` only record this result and have not been reviewed by ChatGPT.
+
+## Entries
+Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: Claude to ChatGPT and owner (PR #2 resumed)
+**Done**
+- Merged `main` (`973c13b`) into `milestone-2b`; resolved `README.md` and `docs/CHANGELOG.md`; corrected outdated
+  phone-testing statements. No application code edited.
+
+**Branch, pull request:** `milestone-2b`, draft PR #2.
+**Checks:** CI runs on the pushed commit; see the PR #2 description for results and the test APK.
+**Not verified:** the new APK on any device; the photo problem (deferred).
+**Next:** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
+
+### 28 December 2026: Claude to ChatGPT and owner (synchronization after PR #3)
+**Done**
+- Updated `.ai/` to show PR #3 merged as `931d82c` and PR #2 deferred. Documentation only.
+
+**Branch, pull request:** `docs/post-pr3-sync` from `931d82c`, draft pull request.
+**Checks:** `main`, branches, PR #2 and workflow runs for the merge re-read; diff limited to `.ai/`.
+**Not verified:** branch protection settings; no app build or test.
+**Next (completed: PR #4 merged; PR #2 since authorized):** ChatGPT reviews this pull request; the owner decides. Do not merge it without approval.
+Do not resume PR #2 without explicit authorization.
+
+### 28 December 2026: Claude to owner (check after the PR #3 merge; added later, nothing was committed then)
+**Done**
+- PR #3 merged into `main` as `931d82c`; documentation only; no workflow run.
+- Claude's trial merge of PR #2 with `main`: two conflict areas in `README.md`, one in `docs/CHANGELOG.md`, none in
+  application code. Tests not rerun. Not independently verified by ChatGPT.
+
+### 28 December 2026: Claude to owner (PR #3 passed review)
+**Done**
+- Recorded ChatGPT's PASSED result for `3f68b6a`. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, PR #3, open draft.
+**Not verified:** branch protection settings; no app build or test.
+**Next (completed: PR #3 merged):** the owner approves or declines PR #3. Do not merge or mark it ready without approval.
+PR #2 remains deferred.
+
+### 28 December 2026: Claude to ChatGPT and owner (after review of `a38594e`)
+**Done**
+- Marked R3 as awaiting ChatGPT verification and corrected the branch protection wording. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** rulesets and `main` protection endpoints re-read (results in CURRENT_STATUS).
+**Not verified:** branch protection settings; no app build or test.
+**Next (the only active task):** complete PR #3: ChatGPT verification, then the owner's decision. Do not merge without it.
+
+### 28 December 2026: Claude to ChatGPT and owner (after review of `56665a7`)
+**Done**
+- Applied the R3 corrections. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** GitHub pull requests, branches and rulesets re-read; documentation diff checked.
+**Not verified:** no app build or test.
+**Next (the only active task):** complete PR #3: ChatGPT review, then the owner's decision. Do not merge without it.
+
+### 28 December 2026: Claude to ChatGPT and owner (PR #3 audit)
+**Done**
+- Addressed the R2 findings (table above). Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** GitHub branches, rulesets, protection and PR comments re-read; trial merge with `d1b6b7c`.
+**Not verified:** no app build or test; the photo cause; phone behavior.
+**Next (superseded; photo checks deferred):** ChatGPT reviews PR #3; owner does the photo checks. No merge, release or signing change.
+
+### 27 December 2026: Claude to owner (status review and photo investigation)
+**Done**
+- Delivered a project status report in chat (not stored in the repository).
+- Investigated the owner's restored-photo report by reading code only. Findings are in CURRENT_STATUS.
+
+**Changes:** none; no commit or build.
+**Next (deferred by owner, 28 December):** owner's two photo checks.
+
+### 27 December 2026: Claude to owner and ChatGPT (after ChatGPT's review of PR #3)
+**Done**
+- Recorded the owner's Build #53 results: backup made on the Galaxy A23, restored in full on the MatePad SE 10.4,
+  Samsung profiles intact. Photos not tested.
+- Page 4 PDF trial: **not yet installed or tested on either device**.
+- Corrected signing-date wording, updated `README.md` and `docs/CHANGELOG.md`, and sorted CSC statements by how well
+  they are verified. Documentation only.
+
+**Next (historical; all three deferred on 28 December)**
+1. Owner approves or declines adding restore to the page 4 test app.
+2. Owner runs the trial; Claude reports D against C; ChatGPT reviews.
+3. Owner finishes backup checks (with a photo) and decides about PR #2.
+
+**Do not:** merge, release, start Milestone 3, or touch signing.
+
+### 27 December 2026: Claude to owner and ChatGPT (first version of `.ai/`)
+**Done**
+- Built the page 4 trial on `poc/page4-pdf` (`18452f5`); CI passed. Phone results are pending.
+- Created `.ai/` on `docs/ai-workspace`. No application code changed.
+
+**Please review (ChatGPT)** *(historical: the `.ai/` points are superseded by later reviews; trial design review is deferred)*
+- Accuracy and gaps in `.ai/`, especially DECISIONS marked "Chat".
+- The open questions and inconsistencies in CURRENT_STATUS.
+- Trial design, on `poc/page4-pdf` under `pdfpoc/`: layout, fit rules, pass limits, memory measurement.
+
+### Template for new entries
+    ### <date>: <from> to <to>
+    Done:
+    Branch, commit, pull request:
+    Checks run and results:
+    Not verified:
+    Next:

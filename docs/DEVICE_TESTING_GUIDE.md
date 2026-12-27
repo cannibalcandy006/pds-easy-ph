@@ -45,8 +45,12 @@ what happened, and a screenshot (fictional data only).
 6. Enter adds no line break. E-mail stays as typed.
 7. Answer YES, type details, choose NO, then YES: the details return, also after reopening the app.
 
-## Checks for Milestone 2B (when a test APK is approved)
-Use fictional data.
+## Checks for Milestone 2B
+Reported by the owner for test Build #53: a backup on a Galaxy A23 restored all profiles and information on a MatePad
+SE 10.4. A restored photo later did not display (cause not confirmed). Wrong password, restoring twice, edited copies,
+cancelling, rotating, and USB or cloud storage are not reported as tested.
+
+Use fictional data in anything you share.
 1. Install over the current build. Profiles are unchanged.
 2. Tap "Create backup": the folder picker opens first, then the password screen. Make or pick a folder such as
    Documents/PDS (Download itself is not allowed). Tick the box about a forgotten password. It ends with "Backup file checked" and a file name. Note how long it
