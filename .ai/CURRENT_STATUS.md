@@ -5,7 +5,8 @@ Branch, pull request and CI facts below were read from GitHub on 28 December 202
 ## Active priority
 **Only one task is active: reviewing and completing PR #3** (this AI workspace). The owner set this on 28 December 2026.
 
-Immediate next action: ChatGPT reviews the latest PR #3 commit, then the owner decides whether to approve and merge it.
+**PR #3 passed ChatGPT's independent review** of commit `3f68b6a` (relayed by the owner, 28 December). It is now
+**awaiting the project owner's approval** and stays open and in draft until then. PR #2 remains deferred.
 
 **Deferred until the owner reopens them** (not blockers, nothing to do now):
 - The restored-photo display problem
@@ -82,7 +83,7 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. After ChatGPT's review, approve or decline merging PR #3.
+1. Approve or decline merging PR #3. It passed ChatGPT's review.
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
@@ -132,7 +133,7 @@ A trial merge of `d1b6b7c` with this branch conflicts in two files only.
 **Agreed order: PR #3 first.** PR #3 targets `main` and GitHub reports it mergeable (`clean`). Nothing below has been
 carried out.
 
-1. ChatGPT reviews PR #3; the owner approves.
+1. The owner approves PR #3 (ChatGPT's review passed at `3f68b6a`).
 2. The owner marks PR #3 ready and merges it into `main`, with `[skip ci]` in the merge commit message. Without it, the
    push to `main` builds and uploads a test APK.
 3. PR #2 will then conflict with `main`. When the owner reopens PR #2, resolve it **on `milestone-2b`**: merge `main`

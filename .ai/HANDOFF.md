@@ -46,14 +46,27 @@ No finding has been rejected so far.
 ### R3: review of commit `56665a7` (relayed 28 December)
 | # | Finding | Status |
 |---|---|---|
-| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Implemented by Claude; awaiting ChatGPT verification |
-| 2 | Correct the merge order: PR #3 before PR #2 | Implemented by Claude; awaiting ChatGPT verification |
-| 3 | Mark old next actions as historical, superseded or deferred | Implemented by Claude; awaiting ChatGPT verification |
-| 4 | Both assistants consult the four files | Implemented by Claude; awaiting ChatGPT verification |
-| 5 | Preserve safeguards; documentation only | Implemented by Claude; awaiting ChatGPT verification |
+| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Verified by ChatGPT |
+| 2 | Correct the merge order: PR #3 before PR #2 | Verified by ChatGPT |
+| 3 | Mark old next actions as historical, superseded or deferred | Verified by ChatGPT |
+| 4 | Both assistants consult the four files | Verified by ChatGPT |
+| 5 | Preserve safeguards; documentation only | Verified by ChatGPT |
+
+ChatGPT independently reviewed the latest documentation changes, at commit `3f68b6a`, and reported **PASSED** (relayed
+by the owner, 28 December). Until then these items read "Implemented by Claude; awaiting ChatGPT verification".
+Commits made after `3f68b6a` only record this result and have not been reviewed by ChatGPT.
 
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: Claude to owner (PR #3 passed review)
+**Done**
+- Recorded ChatGPT's PASSED result for `3f68b6a`. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, PR #3, open draft.
+**Not verified:** branch protection settings; no app build or test.
+**Next (the only active task):** the owner approves or declines PR #3. Do not merge or mark it ready without approval.
+PR #2 remains deferred.
 
 ### 28 December 2026: Claude to ChatGPT and owner (after review of `a38594e`)
 **Done**
