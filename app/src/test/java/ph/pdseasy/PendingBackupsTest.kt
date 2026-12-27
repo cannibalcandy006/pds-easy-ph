@@ -4,10 +4,16 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import ph.pdseasy.backup.PendingBackups
 import java.io.File
 
 // The record of unfinished backups: it reports names and never touches the files.
+// Robolectric supplies the real org.json.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class PendingBackupsTest {
     @get:Rule val folder = TemporaryFolder()
     private val home by lazy { folder.newFolder("private") }
