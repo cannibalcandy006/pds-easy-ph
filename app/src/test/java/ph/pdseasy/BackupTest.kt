@@ -25,6 +25,7 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.io.RandomAccessFile
 import java.lang.reflect.Modifier
 import java.nio.ByteBuffer
 import java.util.UUID
@@ -467,6 +468,52 @@ class BackupTest {
         }
         assertEquals(before, phone.all())
         assertEquals(1, phone.photoFiles().size)
+    }
+
+    /** Backs up one profile, changes its photo file on the same phone, and reports how the two compare. */
+    private fun matchAfter(backedUp: ByteArray?, change: (File) -> Unit = {}): Match {
+        val phone = Phone()
+        val profile = phone.add(full(), backedUp)
+        val bytes = phone.backup(leaveOut = if (backedUp == null) setOf(profile.id) else emptySet())
+        change(File(phone.photos, profile.photoPath ?: "none"))
+        return phone.open(bytes).use { it.items.single().match }
+    }
+
+    /** Larger than one hashing buffer. */
+    private val longPhoto = ByteArray(200_000) { (it * 31).toByte() }
+
+    @Test fun photoLongerThanOneBufferIsIdentical() {
+        assertEquals(Match.IDENTICAL, matchAfter(longPhoto))
+    }
+
+    @Test fun sameSizeWithADifferentLastByteIsDifferent() {
+        val changed = longPhoto.copyOf().also { it[it.lastIndex]++ }
+        assertEquals(Match.DIFFERENT, matchAfter(longPhoto) { it.writeBytes(changed) })
+    }
+
+    @Test fun photoOfADifferentSizeIsDifferent() {
+        assertEquals(Match.DIFFERENT, matchAfter(photo) { it.appendBytes(byteArrayOf(1)) })
+    }
+
+    @Test fun noPhotoOnEitherSideIsIdentical() {
+        assertEquals(Match.IDENTICAL, matchAfter(null))
+    }
+
+    @Test fun photoOnlyInTheBackupIsDifferent() {
+        assertEquals(Match.DIFFERENT, matchAfter(photo) { assertTrue(it.delete()) })
+    }
+
+    @Test fun hugePhotoLeftOutOfTheBackupIsDifferentAndNeverLoaded() {
+        val phone = Phone()
+        val profile = phone.add(full(), byteArrayOf(1))
+        // A sparse file over 2 GB: it takes almost no disk space, and cannot be loaded into one array.
+        RandomAccessFile(File(phone.photos, profile.photoPath!!), "rw").use { it.setLength(3L * 1024 * 1024 * 1024) }
+        val bytes = phone.backup(leaveOut = setOf(profile.id))
+        phone.open(bytes).use { backup ->
+            assertFalse(backup.items.single().hasPhoto)
+            assertEquals(Match.DIFFERENT, backup.items.single().match)
+        }
+        assertEquals(profile, phone.all().single().profile)
     }
 
     @Test fun backupChangesNothing() {

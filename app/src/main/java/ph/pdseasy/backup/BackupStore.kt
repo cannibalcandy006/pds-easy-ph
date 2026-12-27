@@ -212,11 +212,31 @@ class BackupStore(
 
     private suspend fun match(entry: Entry, manifest: Manifest): Match {
         val existing = repository.load(entry.profile.id) ?: return Match.NEW
-        val existingPhoto = existing.photoPath?.let { File(photos, it) }?.takeIf { it.isFile }
-            ?.let { hex(digest().digest(it.readBytes())) }
         val same = existing.copy(photoPath = null) == entry.profile &&
-            existingPhoto == entry.photo?.let { manifest.photos[it].sha256 }
+            samePhoto(existing.photoPath, entry.photo?.let { manifest.photos[it] })
         return if (same) Match.IDENTICAL else Match.DIFFERENT
+    }
+
+    /** A photo whose file is missing counts as no photo. The file on the phone is never loaded whole. */
+    private fun samePhoto(name: String?, backedUp: PhotoInfo?): Boolean {
+        val file = name?.let { File(photos, it) }?.takeIf { it.isFile }
+        if (file == null || backedUp == null) return file == null && backedUp == null
+        val size = file.length()
+        // Sizes first: an oversized or changed photo is different without being read.
+        return size <= MAX_PHOTO && size == backedUp.size.toLong() && fileSha256(file) == backedUp.sha256
+    }
+
+    private fun fileSha256(file: File): String {
+        val sha = digest()
+        val buffer = ByteArray(64 * 1024)
+        file.inputStream().use { input ->
+            while (true) {
+                val n = input.read(buffer)
+                if (n < 0) break
+                sha.update(buffer, 0, n)
+            }
+        }
+        return hex(sha.digest())
     }
 
     /**
