@@ -68,7 +68,7 @@ Proposed, **not verified**: 34 a = H3 (YES) / J3 (NO); 34 b = H8 (YES) / J8 (NO)
 ## 5. Final outstanding approval checklist
 - [ ] Field mapping (section 1)
 - [ ] Data model, revision 4
-- [ ] Signing date: enter once and copy to every used page? (proposed: yes, since the Guide requires it on each page)
+- [x] Signing date: not copied automatically unless the owner explicitly approves it and a verified official requirement supports it (owner, 27 December 2026). The Guide requires a date on every page but does not say software may fill it in. This replaces the earlier proposal to copy it.
 - [ ] Unused table rows: N/A entered by the user in the first row of an empty section? (proposed)
 - [ ] Unanswered fields at export: warn but allow a draft? (proposed)
 - [ ] Database itself not encrypted, only backups? (proposed)

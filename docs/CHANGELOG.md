@@ -1,6 +1,6 @@
 # Changelog
 
-## Milestone 2A: form accuracy and input (under review, no test APK yet)
+## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)
 - Item 27 heading now uses the main form (C2) wording.
 - Review names each education level that has no entry, without prescribing N/A for it. Nothing is added automatically.
 - Editing a date never reformats on cursor moves or deletions.
