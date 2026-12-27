@@ -9,7 +9,8 @@
 - Implement only what has been approved. A proposal or audit finding is not approval.
 - One dedicated branch and pull request per piece of work; keep pull requests draft until the owner decides.
 - No force-push or history rewriting.
-- GitHub does not enforce these: there is no branch protection or ruleset. Follow them anyway.
+- Do not rely on GitHub to enforce these. The rulesets endpoint returned an empty list, and branch protection is
+  unverified until the owner confirms it in GitHub Settings (see CURRENT_STATUS).
 
 ## Security and privacy
 - **The repository is public.** Never commit personal data, filled forms, backups, official template files, keystores,

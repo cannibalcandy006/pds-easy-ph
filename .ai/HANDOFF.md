@@ -35,7 +35,7 @@ Every finding gets a status: **Fixed**, **Rejected** (with the technical reason)
 | 2 | Resolve outdated status statements | Fixed: photo result, dates and branch state |
 | 3 | Practical handoff, updated after significant tasks | Fixed: process above |
 | 4 | Status must match actual branches, commits, PRs, tests | Fixed. A file cannot state its own commit, so PR #3 shows the head |
-| 5 | Record missing branch protection accurately | Fixed in documents. Protection itself is the owner's decision |
+| 5 | Record missing branch protection accurately | Wording revised after review: rulesets empty; protection unverified until the owner confirms |
 | 6 | README and changelog conflicts with PR #2 | **Open**: merge order corrected (PR #3 first); conflicts remain until resolved on `milestone-2b` |
 | 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8. It reaches `main` only when PR #3 merges |
 | 8 | Track review findings | Fixed: this table |
@@ -46,14 +46,23 @@ No finding has been rejected so far.
 ### R3: review of commit `56665a7` (relayed 28 December)
 | # | Finding | Status |
 |---|---|---|
-| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Fixed |
-| 2 | Correct the merge order: PR #3 before PR #2 | Fixed |
-| 3 | Mark old next actions as historical, superseded or deferred | Fixed |
-| 4 | Both assistants consult the four files | Fixed |
-| 5 | Preserve safeguards; documentation only | Done |
+| 1 | Make the workspace the only active priority; defer photo, page 4 and backup checks | Implemented by Claude; awaiting ChatGPT verification |
+| 2 | Correct the merge order: PR #3 before PR #2 | Implemented by Claude; awaiting ChatGPT verification |
+| 3 | Mark old next actions as historical, superseded or deferred | Implemented by Claude; awaiting ChatGPT verification |
+| 4 | Both assistants consult the four files | Implemented by Claude; awaiting ChatGPT verification |
+| 5 | Preserve safeguards; documentation only | Implemented by Claude; awaiting ChatGPT verification |
 
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: Claude to ChatGPT and owner (after review of `a38594e`)
+**Done**
+- Marked R3 as awaiting ChatGPT verification and corrected the branch protection wording. Documentation only.
+
+**Branch, pull request:** `docs/ai-workspace`, draft PR #3.
+**Checks:** rulesets and `main` protection endpoints re-read (results in CURRENT_STATUS).
+**Not verified:** branch protection settings; no app build or test.
+**Next (the only active task):** complete PR #3: ChatGPT verification, then the owner's decision. Do not merge without it.
 
 ### 28 December 2026: Claude to ChatGPT and owner (after review of `56665a7`)
 **Done**

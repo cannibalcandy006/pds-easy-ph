@@ -26,9 +26,17 @@ No GitHub Release or tag exists. PR #2 and PR #3 had no comments or reviews post
 reach Claude through the owner and are tracked in [HANDOFF.md](HANDOFF.md).
 
 ### Branch protection
-**`main` is not protected.** The repository has no rulesets, and no branch has branch protection. The rules against
-merging without approval or rewriting history are working agreements only; GitHub does not enforce them.
-Turning protection on is the owner's decision.
+**Unverified. The owner needs to confirm it in GitHub Settings** (Branches and Rules).
+
+| Check (28 December) | Result |
+|---|---|
+| Rulesets endpoint | Empty list |
+| `main` protection endpoint, reviewer's GitHub integration (relayed by the owner) | 403, no access |
+| `main` protection endpoint, Claude's GitHub access | 404 "Branch not protected"; the branch listing shows `protected: false` |
+
+Claude's results suggest there is no protection, but this is not treated as a verified fact until the owner confirms it.
+The rules against merging without approval or rewriting history apply either way. Changing protection is the owner's
+decision.
 
 ## Verified results
 | Item | Result |
@@ -76,7 +84,7 @@ rendering quality, text extraction, speed, memory and printing on real hardware 
 ## Waiting for the owner
 1. After ChatGPT's review, approve or decline merging PR #3.
 
-Branch protection for `main` remains the owner's choice; it is not an active task.
+Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
 ## Open questions
 
@@ -103,7 +111,7 @@ Branch protection for `main` remains the owner's choice; it is not an active tas
 ### Inconsistencies still open
 | # | Inconsistency |
 |---|---|
-| A | The request for this workspace called `main` protected. It is not (see Branch protection) |
+| A | The request for this workspace called `main` protected. This is unverified (see Branch protection) |
 | B | `docs/DEVICE_TESTING_GUIDE.md` on `main` still says the Milestone 2A checks await a test APK |
 | C | `docs/PDS_COMPLIANCE_GAP_ANALYSIS.md` describes commit `84d0426`; G1, G2, G3, G8 and G10 have since been addressed |
 | D | Other boxes in the approval checklist of `docs/FIELD_MAPPING_REVIEW.md` are still unticked although work moved on |
