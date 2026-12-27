@@ -6,8 +6,7 @@ It is documentation only: nothing here is used by the app or the build.
 **State as of 28 December 2026.**
 
 **Before development or substantial project work, both ChatGPT and Claude read:** this file, [CURRENT_STATUS.md](CURRENT_STATUS.md), [DECISIONS.md](DECISIONS.md) and
-[HANDOFF.md](HANDOFF.md). The same rule is in section 8 of [CLAUDE.md](../CLAUDE.md). Until these files are on `main`, read them on the
-`docs/ai-workspace` branch.
+[HANDOFF.md](HANDOFF.md). The same rule is in section 8 of [CLAUDE.md](../CLAUDE.md). They are on `main`.
 
 | Role | Who | Does |
 |---|---|---|

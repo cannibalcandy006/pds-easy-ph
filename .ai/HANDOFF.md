@@ -37,7 +37,7 @@ Every finding gets a status: **Fixed**, **Rejected** (with the technical reason)
 | 4 | Status must match actual branches, commits, PRs, tests | Fixed. A file cannot state its own commit, so PR #3 shows the head |
 | 5 | Record missing branch protection accurately | Wording revised after review: rulesets empty; protection unverified until the owner confirms |
 | 6 | README and changelog conflicts with PR #2 | **Open**: merge order corrected (PR #3 first); conflicts remain until resolved on `milestone-2b` |
-| 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8. It reaches `main` only when PR #3 merges |
+| 7 | Require reading four files before development | Fixed: `CLAUDE.md` section 8, on `main` since PR #3 merged |
 | 8 | Track review findings | Fixed: this table |
 | 9 | Preserve safeguards | Done: no safeguard removed |
 
@@ -59,13 +59,29 @@ Commits made after `3f68b6a` only record this result and have not been reviewed 
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
 
+### 28 December 2026: Claude to ChatGPT and owner (synchronization after PR #3)
+**Done**
+- Updated `.ai/` to show PR #3 merged as `931d82c` and PR #2 deferred. Documentation only.
+
+**Branch, pull request:** `docs/post-pr3-sync` from `931d82c`, draft pull request.
+**Checks:** `main`, branches, PR #2 and workflow runs for the merge re-read; diff limited to `.ai/`.
+**Not verified:** branch protection settings; no app build or test.
+**Next (the only active task):** ChatGPT reviews this pull request; the owner decides. Do not merge it without approval.
+Do not resume PR #2 without explicit authorization.
+
+### 28 December 2026: Claude to owner (check after the PR #3 merge; added later, nothing was committed then)
+**Done**
+- PR #3 merged into `main` as `931d82c`; documentation only; no workflow run.
+- Claude's trial merge of PR #2 with `main`: two conflict areas in `README.md`, one in `docs/CHANGELOG.md`, none in
+  application code. Tests not rerun. Not independently verified by ChatGPT.
+
 ### 28 December 2026: Claude to owner (PR #3 passed review)
 **Done**
 - Recorded ChatGPT's PASSED result for `3f68b6a`. Documentation only.
 
 **Branch, pull request:** `docs/ai-workspace`, PR #3, open draft.
 **Not verified:** branch protection settings; no app build or test.
-**Next (the only active task):** the owner approves or declines PR #3. Do not merge or mark it ready without approval.
+**Next (completed: PR #3 merged):** the owner approves or declines PR #3. Do not merge or mark it ready without approval.
 PR #2 remains deferred.
 
 ### 28 December 2026: Claude to ChatGPT and owner (after review of `a38594e`)

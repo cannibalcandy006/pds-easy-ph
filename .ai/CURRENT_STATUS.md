@@ -3,27 +3,33 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**Only one task is active: reviewing and completing PR #3** (this AI workspace). The owner set this on 28 December 2026.
+**Documentation synchronization after the PR #3 merge** (branch `docs/post-pr3-sync`, draft pull request). Nothing else
+is active. ChatGPT reviews it; the owner decides whether to merge it.
 
-**PR #3 passed ChatGPT's independent review** of commit `3f68b6a` (relayed by the owner, 28 December). It is now
-**awaiting the project owner's approval** and stays open and in draft until then. PR #2 remains deferred.
+**PR #3 (this workspace) is merged** into `main` as `931d82c8a39759eaaf084a4a8889554cb8dd7ebe` (merge commit message
+contains `[skip ci]`). Claude checked on 28 December: the merge changed documentation only, no application code, and
+no workflow run, build or APK resulted.
 
-**Deferred until the owner reopens them** (not blockers, nothing to do now):
-- The restored-photo display problem
-- Page 4 PDF trial testing, and the requested restore feature for the trial app
-- Remaining backup checks
-- The decision about PR #2 (it follows PR #3)
+**PR #2 is deferred until the owner explicitly authorizes resuming it.** It is the possible next task. It is not
+approved for merging.
+
+**Also deferred** (none is completed):
+- The restored-photo display problem on the Huawei MatePad
+- Page 4 PDF trial testing on devices, and the requested restore feature for the trial app
+- Remaining backup and restore checks
+- Milestone 3, official PDS generation and PDF export (also not authorized)
 
 ## Branches and pull requests
 | Ref | Commit | State |
 |---|---|---|
-| `main` | `e51abec` | Includes PR #1 (Milestone 2A, merged 26 December) and `CLAUDE.md` |
-| `milestone-2b` | `d1b6b7c` | [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2), open draft, merges cleanly into `main` |
-| `docs/ai-workspace` | see PR #3 for the head (previous update `8b7ee33`) | [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3), open draft, documentation only |
+| `main` | `931d82c` | Includes PR #1 (Milestone 2A) and PR #3 (AI workspace, `CLAUDE.md` section 8) |
+| `milestone-2b` | `d1b6b7c` | [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2), open draft, conflicts with `main`, deferred |
+| `docs/post-pr3-sync` | see its pull request | This synchronization; draft, documentation only |
+| `docs/ai-workspace` | `c225e64` | Merged through [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3) |
 | `poc/page4-pdf` | `18452f5` | Page 4 trial; no pull request; not to be merged as is |
 | `milestone-2a` | `215a4d7` | Merged through PR #1 |
 
-No GitHub Release or tag exists. PR #2 and PR #3 had no comments or reviews posted on GitHub; ChatGPT's findings
+No GitHub Release or tag exists. No comments or reviews are posted on GitHub for PR #2 or PR #3; ChatGPT's findings
 reach Claude through the owner and are tracked in [HANDOFF.md](HANDOFF.md).
 
 ### Branch protection
@@ -83,7 +89,9 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. Approve or decline merging PR #3. It passed ChatGPT's review.
+1. After ChatGPT's review, approve or decline the `docs/post-pr3-sync` pull request. If merging, put `[skip ci]` in the
+   merge commit message.
+2. Separately, say whether to resume PR #2. Until then it stays deferred.
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
@@ -119,34 +127,31 @@ Confirming branch protection in GitHub Settings is for the owner when convenient
 | E | An earlier code audit was delivered in chat and is not stored in the repository |
 | F | `check.yml` differs on `poc/page4-pdf`, and the trial workflow has a push trigger whose jobs are all skipped |
 | G | `milestone-2b` documents still say backup was not tried on a real phone or has no test APK |
-| H | This pull request and PR #2 conflict in `README.md` and `docs/CHANGELOG.md` (see below) |
+| H | PR #2 conflicts with `main` in `README.md` and `docs/CHANGELOG.md` (see below) |
 | I | On `main` and `milestone-2b`, the app says the Date Accomplished is "used on every page with entries". No export exists, and this contradicts the signing-date decision. Fixing it needs a code change, not yet approved |
 
-## Conflicts between PR #2 and PR #3
-A trial merge of `d1b6b7c` with this branch conflicts in two files only.
+## PR #2 conflicts with `main`
+**Claude's trial merge** of `d1b6b7c` with `main` at `931d82c` on 28 December. ChatGPT has not independently verified
+it. Nothing was changed on either branch.
 
-| File | PR #2 says | PR #3 says |
+| File | Conflict areas | Subject |
 |---|---|---|
-| `README.md`, status (2 places) | Backup under review, not yet tried on a phone; uninstalling loses data without a backup file | `main` has no backup; Build #53 results for PR #2 |
-| `docs/CHANGELOG.md` | Adds a "Milestone 2B" section headed "no test APK yet" | No 2B section |
+| `README.md` | 2 | Planned and status text; the warning about uninstalling |
+| `docs/CHANGELOG.md` | 1 | PR #2's "Milestone 2B" section, headed "under review, no test APK yet" |
 
-**Agreed order: PR #3 first.** PR #3 targets `main` and GitHub reports it mergeable (`clean`). Nothing below has been
-carried out.
+The trial merge showed no application code conflicts. Tests were **not** rerun on the updated `main`, so the earlier
+CI pass applies only to `d1b6b7c` itself.
 
-1. The owner approves PR #3 (ChatGPT's review passed at `3f68b6a`).
-2. The owner marks PR #3 ready and merges it into `main`, with `[skip ci]` in the merge commit message. Without it, the
-   push to `main` builds and uploads a test APK.
-3. PR #2 will then conflict with `main`. When the owner reopens PR #2, resolve it **on `milestone-2b`**: merge `main`
-   into that branch with an ordinary merge commit (no rebase, no force-push). That needs the owner's approval.
-4. In `README.md`, keep PR #2's description of backup and its warning about uninstalling, updated with the
+**Proposed resolution (not authorized, not started):**
+1. The owner explicitly resumes PR #2.
+2. On `milestone-2b`, merge `main` with an ordinary merge commit (no rebase, no force-push).
+3. In `README.md`, describe backup as included once PR #2 merges, keep PR #2's warning about uninstalling, and add the
    owner-reported Build #53 results and the photo result as it stands then.
-5. In `docs/CHANGELOG.md`, keep PR #2's Milestone 2B section and correct its "no test APK yet" heading.
-6. Keep `.ai/` from `main`, update it to the true state, and let CI run on PR #2 (this builds a test APK artifact, not a
-   release).
+4. In `docs/CHANGELOG.md`, keep the Milestone 2B section and correct its heading.
+5. Keep `.ai/` from `main` and update it to the true state.
+6. With the owner's approval, push so CI runs (this builds a test APK artifact, not a release).
+7. ChatGPT reviews; the owner decides whether to merge.
 
-After PR #3 is merged, the lines here that call it a draft will be out of date; correct them with the next
-documentation change.
-
-## Corrected in this pull request
+## Corrected by PR #3
 Outdated statements in `README.md` and `docs/CHANGELOG.md`, signing-date wording in three `docs/` files, and required
 reading in `CLAUDE.md`.
