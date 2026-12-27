@@ -45,6 +45,25 @@ what happened, and a screenshot (fictional data only).
 6. Enter adds no line break. E-mail stays as typed.
 7. Answer YES, type details, choose NO, then YES: the details return, also after reopening the app.
 
+## Milestone 2B test report: Build #57 (latest)
+Real-device testing performed and reported by the owner (recorded 28 December 2026). Version `0.1.0-test.57`, commit
+`ad10e53`. A fictional profile was used for the backup. Claude did not run these tests.
+
+| Check | Samsung Galaxy A23 (Android 14) | Huawei MatePad SE 10.4 (HarmonyOS, Android 12-based) |
+|---|---|---|
+| Install over the previous build, without uninstalling or clearing data | Passed | Passed |
+| Existing profiles and their information preserved | Passed | Passed |
+| Existing profile photos preserved | Passed | Passed |
+| Create an encrypted backup of a fictional profile | Passed | Not reported |
+| Transfer and restore that backup: information correct | Not reported | Passed |
+| Restored photo displays, also after closing and reopening | Not reported | Passed |
+| Original profile intact after the restore | Not applicable | Passed |
+
+**Oversized photos** (the Build #57 change) were checked by code review and automated tests only, **not reproduced on a
+physical device**.
+
+The untested items listed under Build #55 below are still untested.
+
 ## Milestone 2B test report: Build #55
 Real-device testing performed and reported by the owner (recorded 28 December 2026). Version `0.1.0-test.55`, commit
 `9486ffd`. A fictional profile was used for the backup. Claude did not run these tests.

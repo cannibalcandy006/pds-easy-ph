@@ -51,7 +51,7 @@ is damaged, that is reported too. Removing the app or clearing its data removes 
   cannot append. They are refused, sometimes after they have made an empty file.
 - For a cloud file, the size the app checks may be that of a temporary copy, not of the file in the cloud.
 - Real-device use so far (reported by the owner): backup on a Samsung Galaxy A23, restore on a Huawei MatePad SE 10.4
-  (test Builds #53 and #55). With Build #55 and a fictional profile, the restored photo displayed, also after reopening.
+  (test Builds #53, #55 and #57). With Builds #55 and #57 and a fictional profile, the restored photo displayed, also after reopening.
   Which storage apps were used was not reported; USB and cloud storage are not reported as tried. An earlier report of
   a restored photo not displaying is unexplained. See the report in `DEVICE_TESTING_GUIDE.md`.
 

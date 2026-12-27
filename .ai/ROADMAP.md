@@ -17,13 +17,13 @@
 ## Active
 | Work | State |
 |---|---|
-| Milestone 2B, encrypted backup | Resumed 28 December; draft PR #2; Build #55 cross-device restore with photo passed (owner); awaiting review |
+| Milestone 2B, encrypted backup | Resumed 28 December; draft PR #2; code accepted by ChatGPT at `ad10e53`; Build #57 device tests passed (owner); awaiting the owner's merge decision |
 
 ## Deferred by the owner (28 December; none completed)
 | Work | State when deferred |
 |---|---|
 | Page 4 PDF trial | Built; not yet installed or tested on either device |
-| Restored-photo investigation (Huawei MatePad) | Not reproduced with Build #55; cause not confirmed |
+| Restored-photo investigation (Huawei MatePad) | Not reproduced with Builds #55 and #57; cause not confirmed |
 | Remaining backup and restore checks | Not done |
 | Milestone 3, PDS generation and PDF export | Not started; also not authorized (below) |
 

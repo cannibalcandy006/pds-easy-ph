@@ -56,8 +56,28 @@ ChatGPT independently reviewed the latest documentation changes, at commit `3f68
 by the owner, 28 December). Until then these items read "Implemented by Claude; awaiting ChatGPT verification".
 Commits made after `3f68b6a` only record this result and have not been reviewed by ChatGPT.
 
+### R4: review of PR #2 (relayed 28 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Existing photo read whole, without a size check, when comparing (`BackupStore.match()`); Claude agreed, severity low | Fixed in `ad10e53`; accepted by ChatGPT |
+
+ChatGPT also accepted the documentation commit `5e038ef`. Its review of `ad10e53` found no blocking issue and confirmed:
+photo presence comparison; size checked before hashing; oversized photos treated as different without being read;
+SHA-256 with a bounded 64 KB buffer; six focused tests including the 3 GB sparse file. It is not a formal security audit.
+
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: review and owner test results, recorded by Claude (Build #57)
+**Done**
+- ChatGPT accepted `ad10e53` (R4 above).
+- The owner installed Build #57 over the previous build on both devices; profiles and photos preserved. A fictional
+  profile and photo restored from the A23 onto the MatePad and stayed visible after reopening. Documentation only.
+
+**Branch, pull request:** `milestone-2b`, draft PR #2. Tested code `ad10e53`.
+**Not verified:** oversized photo on a device; wrong password, repeat restore, edited copies, cancel/rotate, USB/cloud;
+cause of the earlier photo report; no independent security audit.
+**Next:** the owner decides about merging PR #2. Do not merge without approval.
 
 ### 28 December 2026: owner test results, recorded by Claude (Build #55)
 **Done**
@@ -68,7 +88,7 @@ Newest first. **Only the newest entry's "Next" is current.** Older ones are hist
 **Branch, pull request:** `milestone-2b`, draft PR #2. Tested commit `9486ffd`; later commits are documentation only.
 **Not verified:** wrong password, repeat restore, edited copies, cancel/rotate, USB/cloud; cause of the earlier photo
 report; no independent security audit.
-**Next:** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
+**Next (superseded by the entry above):** ChatGPT reviews PR #2; the owner decides. Do not merge without approval.
 
 ### 28 December 2026: Claude to ChatGPT and owner (PR #2 resumed)
 **Done**

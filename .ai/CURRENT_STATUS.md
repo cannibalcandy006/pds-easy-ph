@@ -3,14 +3,14 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**PR #2 (Milestone 2B)**, resumed on 28 December. `main` is merged in, CI passed on `9486ffd`, and the owner tested
-Build #55 on both devices. Next: ChatGPT reviews, then the owner decides about merging. PR #2 stays draft; merging it is
-not authorized.
+**PR #2 (Milestone 2B)**, resumed on 28 December. The latest app code is `ad10e53`: CI passed, ChatGPT reviewed it and
+accepted it with no blocking issue, and the owner tested its Build #57 on both devices. Next: the owner decides whether
+PR #2 may be merged. PR #2 stays draft; merging it is not authorized.
 
 PR #3 (this workspace, `931d82c`) and PR #4 (its synchronization, `973c13b`) are merged.
 
 **Still deferred** (none is completed):
-- Investigating the earlier restored-photo report (not reproduced with Build #55)
+- Investigating the earlier restored-photo report (not reproduced with Builds #55 and #57)
 - Page 4 PDF trial testing on devices, and the requested restore feature for the trial app
 - Remaining backup and restore checks
 - Milestone 3, official PDS generation and PDF export (also not authorized)
@@ -49,8 +49,22 @@ decision.
 | Milestone 2B test APK, Build #53 | Built (run 52054304031). Phone results below |
 | PR #2 after merging `main`, commit `9486ffd` | CI runs 52167208837 (push) and 52167215338 (pull request) passed; 125 `@Test` functions in the source |
 | Milestone 2B test APK, Build #55 | Built and tested on both devices by the owner (below) |
+| Photo comparison fix, commit `ad10e53` | CI runs 52171260467 (push) and 52171266578 (pull request) passed; 131 `@Test` functions in the source; ChatGPT review accepted |
+| Milestone 2B test APK, Build #57 | Built and tested on both devices by the owner (below) |
 | Page 4 trial, commit `18452f5` | [Run 52119844183](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183) passed: build, lint, layout tests, 4 instrumented tests on Android 8.0 and 14 emulators |
 | Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei** |
+
+### Build #57 on both devices (reported by the owner, recorded 28 December 2026)
+| Check | Result |
+|---|---|
+| Install over the previous build on the A23 and the MatePad, no uninstall or data clearing | Passed |
+| Existing profiles, information and photos preserved on both | Passed |
+| Encrypted backup of a fictional profile on the A23, restored on the MatePad | Information and photo correct |
+| Photo after closing and reopening on the MatePad | Still visible |
+| Original MatePad profile | Intact |
+
+The oversized-photo case was reviewed in code and automated tests only, not reproduced on a device. No independent
+security audit has been done.
 
 ### Build #55 backup and cross-device restore (reported by the owner, recorded 28 December 2026)
 | Check | Result |
@@ -75,7 +89,7 @@ audit has been done.
 | Photo attachments, in this first report | Not tested: the backup had none |
 
 ### Restored photo not displayed (reported by the owner later on 27 December 2026)
-**DEFERRED by owner decision (28 December). Historical record, not an active task. Not reproduced with Build #55; cause not confirmed, not counted as fixed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
+**DEFERRED by owner decision (28 December). Historical record, not an active task. Not reproduced with Builds #55 and #57; cause not confirmed, not counted as fixed.** After a restore on the MatePad, a profile still showed **Change photo** and **Remove**,
 but no picture. Which backup file and build this was, and whether it differs from the run above, were not stated.
 
 From reading the code at `d1b6b7c` (no fix made, nothing run):
@@ -100,7 +114,8 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. After ChatGPT's review of PR #2, decide whether it may be merged.
+1. Decide whether PR #2 may be merged. The head commit after `ad10e53` is documentation only. A merge commit without
+   `[skip ci]` builds and uploads a test APK from `main`.
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
