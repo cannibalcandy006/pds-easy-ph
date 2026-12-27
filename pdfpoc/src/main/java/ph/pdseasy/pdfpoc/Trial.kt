@@ -61,13 +61,19 @@ class Outcome(val report: String, val files: List<File>)
  * The whole test on the phone. [template] is a private copy; [originalHash] re-reads the file the
  * tester chose, so every generation is checked against the approved fingerprint before and after.
  */
-class Trial(private val context: Context, private val template: File, private val originalHash: () -> String) {
+class Trial(
+    private val context: Context,
+    private val template: File,
+    // Only the emulator test passes another value, because it has no official template.
+    private val expected: String = TEMPLATE_SHA256,
+    private val originalHash: () -> String,
+) {
     private var checks = 0
 
     private fun <T> guarded(block: () -> T): T {
         fun verify(moment: String) {
-            check(originalHash() == TEMPLATE_SHA256) { "Original template changed $moment a run" }
-            check(sha256(template.inputStream()) == TEMPLATE_SHA256) { "Working copy changed $moment a run" }
+            check(originalHash() == expected) { "Original template changed $moment a run" }
+            check(sha256(template.inputStream()) == expected) { "Working copy changed $moment a run" }
             checks += 2
         }
         verify("before")

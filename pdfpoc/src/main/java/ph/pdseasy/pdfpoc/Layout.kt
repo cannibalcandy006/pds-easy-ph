@@ -37,7 +37,7 @@ object Page4 {
     val fields: List<Field> = listOf(
         line("34a", 387f, 65f, 75.5f), line("34b", 387f, 102f, 112.8f), line("35a", 387f, 144f, 155f),
         line("35b", 442f, 177f, 186.7f), line("35b date filed", 442f, 188.8f, 198.4f),
-        line("35b status", 442f, 200f, 210f), line("36", 387f, 242f, 253.3f), line("37", 387f, 278f, 288.6f),
+        line("35b status", 442f, 200f, 210f), line("36", 387f, 242f, 253.3f), line("37", 387f, 280.5f, 288.8f),
         line("38a", 442f, 308f, 317.8f), line("38b", 442f, 336f, 346.5f), line("39", 387f, 375f, 386f),
         line("40a", 476f, 435.5f, 446f), line("40b", 476f, 458.8f, 469.3f), line("40c", 476f, 479.5f, 490f),
     ) + listOf(529.8f to 548.6f, 549.4f to 568.1f, 568.9f to 587.3f).flatMapIndexed { i, (top, bottom) ->

@@ -2,6 +2,7 @@ package ph.pdseasy.pdfpoc
 
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -52,6 +53,25 @@ class DeviceSmokeTest {
             assertTrue("$method text: $text", text.replace(" ", "").contains("Sampleordinance"))
         }
         assertEquals(before, sha256(template.inputStream()))
+    }
+
+    /** The same sequence the tester runs on the phone, with two timed runs instead of ten. */
+    @Test fun wholeTrialRunsAndChecksPass() {
+        val template = background()
+        val hash = sha256(template.inputStream())
+        val outcome = Trial(context, template, hash) { sha256(template.inputStream()) }.run({}, runs = 2)
+        println(outcome.report)
+        assertEquals(12, outcome.files.size)
+        val rendering = outcome.report.lines().filter { line -> Method.values().any { line.startsWith("${it.label} ") } }
+        assertEquals(outcome.report, 12, rendering.count { ": PASS." in it })
+        assertEquals(outcome.report, 3, outcome.report.lines().count { "PASS, refused" in it })
+        for (method in Method.values()) assertTrue(outcome.report, "${method.label}: PASS. median" in outcome.report || "${method.label}: FAIL. median" in outcome.report)
+    }
+
+    @Test fun theScreenOpens() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { assertFalse(it.isFinishing) }
+        }
     }
 
     @Test fun tooLongTextMakesNoFile() {
