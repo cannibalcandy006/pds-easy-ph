@@ -2,7 +2,10 @@
 
 ## What a backup holds
 All profiles (every field, including details kept under a NO answer), their last-updated times and their photos.
-It is one `.pdsbak` file protected by the password. A forgotten password cannot be recovered.
+It is one `.pdsbak` file protected by the password.
+
+**A forgotten password cannot be reset or recovered, by anyone. The backup then stays unreadable for good.** Write
+it down and keep it somewhere safe. The app asks you to confirm this before saving.
 
 ## Creating a backup
 1. Tap "Create backup".
@@ -25,25 +28,39 @@ A zero size alone is never taken as proof that a file is new.
 
 ### The app never deletes a document
 There is no deletion, renaming or truncation of documents anywhere in the app, including after Back, cancellation,
-a restart or a failure. A file left by a failed or interrupted backup stays. Its name is shown so that you can
-check it and delete it yourself. The name is kept in private storage before the file is created; if it cannot be
-saved, no file is created. A partial file never restores: missing or changed parts are detected.
+a restart or a failure. The file name is kept in private storage before the file is requested; if it cannot be
+saved, no file is requested. A partial file never restores: missing or changed parts are detected.
 
-Limits:
+What you are told, and it is only suggested that you delete a file once the app has started writing it:
+
+| What happened | Message |
+| --- | --- |
+| The folder cannot be checked | No backup data written; existing files untouched |
+| The storage gave no usable answer, another app's file, or a file that fails a check | The file may or may not exist; nothing written |
+| The new file could not be opened as empty, or writing never started | Nothing written; any file left as it was |
+| Writing or the final check failed | The file may be incomplete; check it with "Restore backup" |
+
+Warnings have no limit and no expiry. They stay until you press OK under them on the backup screen. If their record
+is damaged, that is reported too. Removing the app or clearing its data removes them.
+
+### Storage and cloud limitations
+- "Backup file checked" means the storage app returned the whole file correctly to this phone. A cloud app may
+  answer from a copy on the phone. **It does not mean an upload has started or finished.** Check in the cloud app.
+- Some storage apps (often cloud apps) offer no folder choice, cannot list a folder at once, report no file size or
+  cannot append. They are refused, sometimes after they have made an empty file.
+- For a cloud file, the size the app checks may be that of a temporary copy, not of the file in the cloud.
+- No storage app, local or cloud, has been tried on a real phone yet.
+
+Other limits:
 - Android gives no proof that a file is new. The app relies on the storage provider following Android's rule that a
   created document gets a new ID, and on what it reports. A faulty provider that hands back an existing, empty file
   under a new ID and name would not be detected.
 - Another app could write to the new file after the checks. Appending would keep its bytes, and the backup would
   fail its check.
-- Some storage providers (often cloud apps) offer no folder choice, or cannot pass these checks. They cannot be
-  used for saving.
-- After an interruption the app cannot tell whether the file was created, or is complete, and it shows the name
-  requested if the provider had not yet answered. A backup that finished just before the app closed may be
-  reported as unfinished. "Restore backup" tells whether it opens.
-- Empty or partial files can pile up until you delete them. If the app's data is cleared, the reminder is lost.
+- A backup that finished just before the app closed may be reported as unfinished. "Restore backup" tells whether
+  it opens.
+- Empty or partial files can pile up until you delete them.
 - Choosing a folder lets the app see the file names in it while it runs. Access is not kept after the app closes.
-- "Backup complete" means the storage provider returned the whole file correctly. A cloud provider may still be
-  uploading it.
 
 ## File format, version 1
 All numbers are big-endian.

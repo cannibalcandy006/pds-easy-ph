@@ -15,12 +15,12 @@ import ph.pdseasy.awaitPendingWrites
 import ph.pdseasy.backup.AndroidDocuments
 import ph.pdseasy.backup.BackupException
 import ph.pdseasy.backup.Documents
-import ph.pdseasy.backup.NotVerified
 import ph.pdseasy.backup.OpenBackup
 import ph.pdseasy.backup.PendingBackups
 import ph.pdseasy.backup.PhotoIssue
 import ph.pdseasy.backup.UnsafeDestination
 import ph.pdseasy.backup.createNew
+import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -63,7 +63,8 @@ class BackupViewModel(
     }
 
     fun dismissNotices() {
-        cleanUp { dismissNotices() }
+        val shown = notices
+        cleanUp { dismissNotices(shown) }
     }
 
     private fun work(message: String, block: suspend () -> BackupState) {
@@ -113,55 +114,59 @@ class BackupViewModel(
 
     private fun unusableFolder() = BackupState.Finished(
         "Choose another folder",
-        "The app could not be sure it can safely create a new file there, so nothing was written.",
+        "The app could not be sure it can safely create a new file there, so no backup data was written. " +
+            "Existing files were left untouched.",
     )
 
     private suspend fun write(folder: String, secret: String, leaveOut: Set<String>): BackupState {
         @Suppress("DEPRECATION")
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionCode
-        var name = newName()
+        val requested = newName()
         val ticket = try {
-            pending.begin(name)
+            pending.begin(requested)
         } catch (e: Exception) {
             return BackupState.Finished("Not saved", "Free some storage space and try again. No file was created.")
         }
-        var complete = false
-        var notice: String? = null
+        // What the user is still told afterwards. Removal is only mentioned once writing has started.
+        var notice: String? = PendingBackups.unconfirmed(requested)
         try {
-            // Until the file is known to be new, a failure may or may not have left one behind.
-            notice = PendingBackups.incomplete(name)
             val file = try {
-                documents.createNew(folder, name)
+                documents.createNew(folder, requested)
             } catch (e: UnsafeDestination) {
                 notice = null
                 return unusableFolder()
-            } catch (e: NotVerified) {
-                name = e.name
-                notice = PendingBackups.incomplete(name)
-                return notSaved(notice)
             } catch (e: Exception) {
                 return notSaved(notice)
             }
-            name = file.name
-            notice = PendingBackups.incomplete(name)
+            notice = PendingBackups.untouched(file.name)
             try {
-                pending.rename(ticket, name)
                 val written = documents.openEmpty(file.uri).use {
-                    val result = app.backups.write(it, secret, version, leaveOut)
-                    it.flush()
+                    pending.writing(ticket, file.name)
+                    notice = PendingBackups.incomplete(file.name)
+                    val output = WriteTracker(it)
+                    val result = try {
+                        app.backups.write(output, secret, version, leaveOut)
+                    } catch (e: Throwable) {
+                        // Some failures, such as a missing photo, happen before the first byte.
+                        if (!output.attempted) notice = PendingBackups.untouched(file.name)
+                        throw e
+                    }
+                    output.flush()
                     it.fd.sync()
                     result
                 }
-                // Read back what the storage location kept, and check every part of it.
+                // Read back what the storage app returns, and check every part of it.
                 val intact = documents.read(file.uri).use { app.backups.open(it, secret) }.use {
                     it.sha256.contentEquals(written.sha256) && it.items.size == written.profiles
                 }
                 if (!intact) return notSaved(notice)
-                complete = true
+                notice = null
                 return BackupState.Finished(
-                    "Backup complete",
-                    "${written.profiles} profile(s) saved and checked as \"$name\". Keep a second copy away " +
-                        "from this phone, and remember the password: it cannot be recovered.",
+                    "Backup file checked",
+                    "${written.profiles} profile(s) saved as \"${file.name}\". The app read the file back and it " +
+                        "passed the check. This does not mean a cloud upload has finished: if the folder belongs " +
+                        "to a cloud app, check there. Keep a second copy away from this phone. If you forget the " +
+                        "password, this backup cannot be opened.",
                 )
             } catch (e: Exception) {
                 return notSaved(notice)
@@ -169,11 +174,29 @@ class BackupViewModel(
                 return notSaved(notice)
             }
         } finally {
-            pending.end(ticket, if (complete) null else notice)
+            pending.end(ticket, notice)
         }
     }
 
     private fun notSaved(notice: String?) = BackupState.Finished("Not saved", notice.orEmpty())
+
+    /** Notes whether anything was handed to the file, even by a write that then failed. */
+    private class WriteTracker(private val out: OutputStream) : OutputStream() {
+        var attempted = false
+            private set
+
+        override fun write(b: Int) {
+            attempted = true
+            out.write(b)
+        }
+
+        override fun write(b: ByteArray, off: Int, len: Int) {
+            attempted = true
+            out.write(b, off, len)
+        }
+
+        override fun flush() = out.flush()
+    }
 
     /** Unlikely to exist already: date, time and a random part. */
     private fun newName(): String {

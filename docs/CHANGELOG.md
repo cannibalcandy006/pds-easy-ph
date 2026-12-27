@@ -5,7 +5,8 @@
 - Restore checks the whole file, shows a summary and only adds profiles.
 - You choose a folder, then the password; the app creates a new file there. It never deletes or replaces a
   document. An unfinished file is left for you to remove, and its name is shown.
-- Review fix: no crash from deeply nested backup content.
+- Review fixes: no advice to delete a file the backup did not write; unconfirmed files are reported; warnings stay
+  until dismissed; clearer password and cloud wording; no crash from deeply nested backup content.
 - No database, workflow, signing or dependency change.
 
 ## Milestone 2A: form accuracy and input (merged, tested on a Galaxy A23 4G as Build #31)

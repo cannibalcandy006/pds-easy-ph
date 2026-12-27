@@ -90,19 +90,37 @@ class BackupViewModelTest {
     }
 
     /** The result names the file left behind, and so does the notice after leaving the screen. */
-    private fun reportsTheFile(model: BackupViewModel) {
+    private fun reports(model: BackupViewModel, message: (String) -> String) {
         val result = model.saved()
         assertEquals("Not saved", result.title)
-        val name = provider.created.single().name
-        assertTrue(result.message.contains(name))
-        assertTrue(pending.notices().single().contains(name))
+        val expected = message(provider.created.single().name)
+        assertEquals(expected, result.message)
+        assertEquals(listOf(expected), pending.notices())
+    }
+
+    private fun assertNoRemovalAdvice(text: String) {
+        assertTrue(text.contains("No backup data was written"))
+        assertFalse(text.contains("delete it yourself"))
+        assertFalse(text.contains("remove it"))
+    }
+
+    /** Nothing can be said about whether a file exists, so only the requested name is given. */
+    private fun reportsUnconfirmed(model: BackupViewModel) {
+        val result = model.saved()
+        assertEquals("Not saved", result.title)
+        assertNoRemovalAdvice(result.message)
+        assertTrue(result.message.contains("may or may not be"))
+        assertTrue(result.message.contains("\"PDS-Backup-"))
+        assertEquals(listOf(result.message), pending.notices())
+        assertTrue(provider.writeModes.isEmpty())
     }
 
     @Test fun savesANewFileAndChecksIt() {
         val model = atPasswordStep()
         assertTrue(provider.created.isEmpty()) // no file before the password
         val result = model.saved()
-        assertEquals("Backup complete", result.title)
+        assertEquals("Backup file checked", result.title)
+        assertTrue(result.message.contains("does not mean a cloud upload has finished"))
         val file = provider.created.single()
         assertTrue(file.name.matches(Regex("""PDS-Backup-\d{4}-\d{2}-\d{2}-\d{6}-[0-9a-f]{6}\.pdsbak""")))
         assertTrue(result.message.contains(file.name))
@@ -146,38 +164,56 @@ class BackupViewModelTest {
     @Test fun anExistingFileHandedBackIsNeverWrittenOrSuggestedForRemoval() {
         val model = atPasswordStep()
         provider.returnExisting = old.name
-        val result = model.saved()
-        assertEquals("Choose another folder", result.title)
-        assertFalse(result.message.contains(old.name))
-        assertTrue(pending.notices().isEmpty())
-        assertTrue(provider.writeModes.isEmpty())
+        reportsUnconfirmed(model)
+        assertFalse(pending.notices().single().contains(old.name))
     }
 
-    @Test fun aNewFileThatFailsItsCheckIsKeptAndReported() {
+    @Test fun aNullResultFromCreationLeavesANeutralNotice() {
+        val model = atPasswordStep()
+        provider.returnNothing = true
+        reportsUnconfirmed(model)
+    }
+
+    @Test fun anUnexpectedAuthorityLeavesANeutralNoticeAndTheFileAlone() {
+        val model = atPasswordStep()
+        provider.returnedAuthority = "somewhere.else"
+        reportsUnconfirmed(model)
+        assertEquals(0, provider.created.single().length())
+    }
+
+    @Test fun aFailedCreationLeavesANeutralNotice() {
+        val model = atPasswordStep()
+        provider.createFails = true
+        reportsUnconfirmed(model)
+    }
+
+    @Test fun aNewFileThatFailsItsCheckIsKeptAndNotSuggestedForRemoval() {
         val model = atPasswordStep()
         provider.reportsSize = false
-        reportsTheFile(model)
-        assertTrue(provider.writeModes.isEmpty())
+        reportsUnconfirmed(model)
+        assertTrue(provider.created.single().exists())
     }
 
-    @Test fun contentFoundOnOpeningIsKept() {
+    @Test fun contentFoundOnOpeningIsKeptAndNotSuggestedForRemoval() {
         val model = atPasswordStep()
         provider.contentAtOpen = "arrived late"
-        reportsTheFile(model)
+        reports(model, PendingBackups::untouched)
+        assertNoRemovalAdvice(pending.notices().single())
         assertEquals("arrived late", provider.created.single().readText())
     }
 
-    @Test fun aFailedWriteKeepsTheFileAndReportsItsName() {
+    @Test fun aFailureBeforeTheFirstByteSaysNothingWasWritten() {
+        val id = runBlocking { app.repository.create("No photo file") }
         val model = atPasswordStep()
-        provider.writeFails = true
-        reportsTheFile(model)
+        runBlocking { app.repository.save(app.repository.load(id)!!.copy(photoPath = "missing")) }
+        reports(model, PendingBackups::untouched)
+        assertEquals(0, provider.created.single().length())
     }
 
-    @Test fun aFailedCreationNamesTheFileThatMayBeThere() {
+    @Test fun aFailedWriteKeepsTheFileAndReportsItAsIncomplete() {
         val model = atPasswordStep()
-        provider.createFails = true
-        assertEquals("Not saved", model.saved().title)
-        assertTrue(pending.notices().single().contains("PDS-Backup-"))
+        provider.writeFails = true
+        reports(model, PendingBackups::incomplete)
     }
 
     @Test fun noFileIsCreatedIfItsNameCannotBeRecorded() {
@@ -187,17 +223,37 @@ class BackupViewModelTest {
         assertTrue(provider.created.isEmpty())
     }
 
+    @Test fun dismissingRemovesTheWarningsShown() {
+        old
+        provider
+        PendingBackups(home).apply { repeat(7) { end(begin("$it.pdsbak"), "warning $it") } }
+        val model = model()
+        waitUntil { model.notices.size == 7 }
+        model.dismissNotices()
+        waitUntil { model.notices.isEmpty() }
+        assertTrue(PendingBackups(home).notices().isEmpty())
+    }
+
+    private fun waitUntil(done: () -> Boolean) {
+        repeat(3000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (done()) return
+            Thread.sleep(10)
+        }
+        fail("Timed out")
+    }
+
     @Test fun anInterruptedBackupIsShownAtTheNextStartAndItsFileKept() {
         old
         provider
         val half = File(folder, "half.pdsbak").apply { writeText("PDSEZBAK half") }
-        PendingBackups(home).begin(half.name) // then the process dies
+        PendingBackups(home).apply { writing(begin(half.name), half.name) } // then the process dies
         val model = model(PendingBackups(home))
         repeat(3000) {
             shadowOf(Looper.getMainLooper()).idle()
             if (model.notices.isEmpty()) Thread.sleep(10)
         }
-        assertTrue(model.notices.single().contains("half.pdsbak"))
+        assertEquals(PendingBackups.incomplete(half.name), model.notices.single())
         assertEquals("PDSEZBAK half", half.readText())
     }
 }

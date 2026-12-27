@@ -27,6 +27,8 @@ class FolderProvider : ContentProvider() {
     var stillLoading = false
     var listError: String? = null
     var createFails = false
+    var returnNothing = false
+    var returnedAuthority: String? = null
     var returnExisting: String? = null
     var reportedName: String? = null
     var reportsSize = true
@@ -101,7 +103,10 @@ class FolderProvider : ContentProvider() {
             contentAtCreate?.let(file::writeText)
             created += file
         }
-        return Bundle().apply { putParcelable("uri", DocumentsContract.buildDocumentUriUsingTree(TREE, name)) }
+        if (returnNothing) return Bundle()
+        var uri = DocumentsContract.buildDocumentUriUsingTree(TREE, name)
+        returnedAuthority?.let { uri = uri.buildUpon().authority(it).build() }
+        return Bundle().apply { putParcelable("uri", uri) }
     }
 
     companion object {

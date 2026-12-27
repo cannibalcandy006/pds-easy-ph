@@ -66,21 +66,21 @@ class SafeDestinationTest {
     @Test fun anExistingEmptyFileHandedBackIsRejected() {
         val old = existing(content = "")
         provider.returnExisting = old.name
-        rejected<UnsafeDestination> { create() }
+        rejected<NotVerified> { create() }
         assertTrue(old.exists())
     }
 
     @Test fun anExistingFileWithContentHandedBackIsRejected() {
         val old = existing()
         provider.returnExisting = old.name
-        rejected<UnsafeDestination> { create() }
+        rejected<NotVerified> { create() }
         assertEquals("an earlier backup", old.readText())
     }
 
     @Test fun aCreatedFileReportingAnExistingNameIsRejected() {
         existing()
         provider.reportedName = "old.pdsbak"
-        rejected<UnsafeDestination> { create() }
+        rejected<NotVerified> { create() }
     }
 
     @Test fun aCreatedFileThatIsNotEmptyIsRejected() {
@@ -105,6 +105,26 @@ class SafeDestinationTest {
         }
     }
 
+    @Test fun aNullOrForeignResultReportsTheRequestedName() {
+        fun requested(setUp: FolderProvider.() -> Unit) {
+            provider.apply {
+                returnNothing = false
+                returnedAuthority = null
+                setUp()
+            }
+            val name = if (provider.returnNothing) "a.pdsbak" else "b.pdsbak"
+            try {
+                create(name)
+                fail("Accepted")
+            } catch (e: NotVerified) {
+                assertEquals(name, e.name)
+            }
+        }
+        requested { returnNothing = true }
+        requested { returnedAuthority = "somewhere.else" }
+        assertTrue(provider.writeModes.isEmpty())
+    }
+
     private fun unlistable(setUp: FolderProvider.() -> Unit) {
         provider.apply {
             supportsCreate = true
@@ -116,7 +136,7 @@ class SafeDestinationTest {
         try {
             create()
             fail("Accepted")
-        } catch (e: java.io.IOException) {
+        } catch (e: UnsafeDestination) {
             assertTrue(provider.created.isEmpty())
         }
     }

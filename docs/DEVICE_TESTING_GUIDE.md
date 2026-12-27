@@ -49,7 +49,7 @@ what happened, and a screenshot (fictional data only).
 Use fictional data.
 1. Install over the current build. Profiles are unchanged.
 2. Tap "Create backup": the folder picker opens first, then the password screen. Make or pick a folder such as
-   Documents/PDS (Download itself is not allowed). It ends with "Backup complete" and a file name. Note how long it
+   Documents/PDS (Download itself is not allowed). Tick the box about a forgotten password. It ends with "Backup file checked" and a file name. Note how long it
    takes. Then start again and tap "Back" on the password screen: no new file appears.
 3. Back up twice into the same folder, which also holds some other file: each backup is a new file and nothing
    else changes. Repeat on a USB drive, if available.

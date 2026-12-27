@@ -146,6 +146,7 @@ fun NewPasswordStep(
     var second by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
     var accepted by remember { mutableStateOf(false) }
+    var understood by remember { mutableStateOf(false) }
 
     if (profiles == 0) {
         Text("There are no profiles to back up yet.")
@@ -160,16 +161,22 @@ fun NewPasswordStep(
     }
     Text(
         "Create a password of at least ${BackupContainer.MIN_PASSWORD_LENGTH} characters. Several unrelated words " +
-            "work well. If you forget it, the backup cannot be opened.",
+            "work well. Write it down and keep it somewhere safe. There is no reset or recovery: if you forget it, " +
+            "this backup can never be opened, not even by the app's developer.",
     )
     PasswordField(first, "Backup password", visible) { first = it }
     PasswordField(second, "Type it again", visible) { second = it }
     CheckRow(visible, "Show password") { visible = it }
     if (second.isNotEmpty() && first != second) Text("The passwords do not match.", color = MaterialTheme.colorScheme.error)
-    Text("If you save to a cloud folder, that service may upload the encrypted file. This app has no internet access.")
+    CheckRow(understood, "I understand a forgotten password cannot be recovered") { understood = it }
+    Text(
+        "If you save to a cloud folder, that app may upload the encrypted file later. This app has no internet " +
+            "access and cannot tell whether an upload finished.",
+    )
     Button(
         onClick = { onDone(first, issues.map { it.profileId }.toSet()) },
-        enabled = BackupContainer.isLongEnough(first) && first == second && (issues.isEmpty() || accepted),
+        enabled = BackupContainer.isLongEnough(first) && first == second && understood &&
+            (issues.isEmpty() || accepted),
     ) { Text("Save backup") }
 }
 

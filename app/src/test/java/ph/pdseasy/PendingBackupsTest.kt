@@ -23,19 +23,19 @@ class PendingBackupsTest {
 
     @Test fun anInterruptedBackupIsReportedOnceAndItsFileKept() {
         val file = folder.newFile("a.pdsbak").apply { writeText("half") }
-        start().begin("a.pdsbak") // then the process dies
+        start().apply { writing(begin("a.pdsbak"), "a.pdsbak") } // then the process dies
         val next = start()
         next.sweep()
         assertEquals(listOf(PendingBackups.incomplete("a.pdsbak")), next.notices())
         assertEquals("half", file.readText())
-        next.dismissNotices()
+        next.dismissNotices(next.notices())
         next.sweep()
         assertTrue(next.notices().isEmpty())
         assertFalse(File(home, PendingBackups.RECORD).exists())
     }
 
     @Test fun theNameTheStorageGaveIsReported() {
-        start().apply { rename(begin("asked.pdsbak"), "given.pdsbak") }
+        start().apply { writing(begin("asked.pdsbak"), "given.pdsbak") }
         val next = start()
         next.sweep()
         assertTrue(next.notices().single().contains("given.pdsbak"))
@@ -65,11 +65,53 @@ class PendingBackupsTest {
         assertTrue(runCatching { start().begin("a.pdsbak") }.isFailure)
     }
 
-    @Test fun aDamagedRecordDoesNotCrash() {
+    @Test fun aBackupStoppedBeforeWritingIsReportedWithoutRemovalAdvice() {
+        start().begin("a.pdsbak")
+        val next = start()
+        next.sweep()
+        assertEquals(listOf(PendingBackups.interrupted("a.pdsbak")), next.notices())
+        assertFalse(next.notices().single().contains("delete"))
+    }
+
+    @Test fun moreThanFiveWarningsAreAllKeptUntilDismissed() {
+        start().apply { repeat(20) { end(begin("$it.pdsbak"), "warning $it") } }
+        repeat(20) { start().begin("stopped-$it.pdsbak") }
+        val next = start()
+        next.sweep()
+        next.sweep()
+        assertEquals(40, start().notices().size)
+    }
+
+    @Test fun dismissingKeepsAWarningThatWasNotShown() {
+        val records = start()
+        records.end(records.begin("a.pdsbak"), "first")
+        val shown = records.notices()
+        records.end(records.begin("b.pdsbak"), "second")
+        records.dismissNotices(shown)
+        assertEquals(listOf("second"), start().notices())
+    }
+
+    @Test fun aWarningThatCannotBeSavedIsStillReportedLater() {
+        val records = start()
+        val id = records.begin("a.pdsbak")
+        val blocker = File(home, "${PendingBackups.RECORD}.tmp").apply { mkdirs() }
+        records.end(id, "lost on full storage")
+        blocker.delete()
+        val next = start()
+        next.sweep()
+        assertEquals(listOf(PendingBackups.interrupted("a.pdsbak")), next.notices())
+    }
+
+    @Test fun aDamagedRecordIsItselfReportedUntilDismissed() {
         File(home, PendingBackups.RECORD).writeText("not json")
         start().apply {
             sweep()
-            assertTrue(notices().isEmpty())
+            assertEquals(listOf(PendingBackups.UNREADABLE), notices())
+            end(begin("a.pdsbak"), "another")
         }
+        val next = start()
+        assertEquals(listOf(PendingBackups.UNREADABLE, "another"), next.notices())
+        next.dismissNotices(next.notices())
+        assertTrue(start().notices().isEmpty())
     }
 }

@@ -27,26 +27,33 @@ interface Documents {
     fun read(uri: String): InputStream
 }
 
-/** The destination could not be shown to be a new file, so nothing may be written to it. */
+/** Nothing was written, and where [createNew] throws it, no file was asked for either. */
 class UnsafeDestination(message: String) : IOException(message)
 
-/** A document the provider handed back that may be new, but failed a later check. */
+/** A file was asked for, but what came of it could not be checked. [name] may or may not exist. */
 class NotVerified(val name: String) : IOException("\"$name\" could not be verified")
 
 /**
  * Creates a file and checks that it is new: an ID and a name the folder did not have before, and no content.
  * Opening it checks the content once more, on the open file itself.
+ *
+ * Throws [UnsafeDestination] if no file was asked for, and [NotVerified] with the requested name afterwards.
  */
 fun Documents.createNew(folder: String, name: String): Created {
-    val before = list(folder)
+    val before = try {
+        list(folder)
+    } catch (e: Exception) {
+        throw UnsafeDestination("The folder could not be checked")
+    }
     fun taken(wanted: String) = before.any { it.name.equals(wanted, ignoreCase = true) }
     if (taken(name)) throw UnsafeDestination("A file with that name is already there")
-    val created = create(folder, name)
-    // An existing file: say nothing that could lead the user to remove it.
-    if (before.any { it.id == created.id } || taken(created.name)) {
-        throw UnsafeDestination("The storage returned an existing file")
+    val created = try {
+        create(folder, name)
+    } catch (e: Exception) {
+        throw NotVerified(name)
     }
-    if (created.size != 0L) throw NotVerified(created.name)
+    // Only the requested name is reported: never one that may belong to an existing file.
+    if (before.any { it.id == created.id } || taken(created.name) || created.size != 0L) throw NotVerified(name)
     return created
 }
 
@@ -81,8 +88,8 @@ class AndroidDocuments(private val resolver: ContentResolver) : Documents {
         val tree = Uri.parse(folder)
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val uri = DocumentsContract.createDocument(resolver, parent, MIME_TYPE, name)
-            ?: throw UnsafeDestination("The file could not be created")
-        if (uri.authority != tree.authority) throw UnsafeDestination("The storage returned an unexpected file")
+            ?: throw NotVerified(name)
+        if (uri.authority != tree.authority) throw NotVerified(name)
         query(uri, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_SIZE).use {
             if (!it.moveToFirst() || it.isNull(0)) throw NotVerified(name)
             val size = if (it.isNull(1)) null else it.getLong(1)

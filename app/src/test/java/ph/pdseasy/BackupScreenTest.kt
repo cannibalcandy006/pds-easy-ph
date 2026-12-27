@@ -36,6 +36,8 @@ class BackupScreenTest {
         compose.onNodeWithText("Type it again").performTextInput("j")
         button.assertIsNotEnabled()
         compose.onNodeWithText("Back up without these photos").performClick()
+        button.assertIsNotEnabled() // until the warning about a forgotten password is acknowledged
+        compose.onNodeWithText("I understand a forgotten password cannot be recovered").performClick()
         button.assertIsEnabled()
         button.performClick()
         compose.runOnIdle { assertEquals("abcdefghij" to setOf("x"), result) }

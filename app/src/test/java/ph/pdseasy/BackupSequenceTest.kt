@@ -92,8 +92,10 @@ class BackupSequenceTest {
 
         compose.onNodeWithText("Backup password").performTextInput("fictional test password")
         compose.onNodeWithText("Type it again").performTextInput("fictional test password")
+        compose.onNodeWithText("I understand a forgotten password cannot be recovered")
+            .performScrollTo().performClick()
         compose.onNodeWithText("Save backup").performScrollTo().performClick()
-        waitFor(hasText("Backup complete"))
+        waitFor(hasText("Backup file checked"))
 
         assertEquals(1, launches.size) // the picker is not opened a second time
         runBlocking {
