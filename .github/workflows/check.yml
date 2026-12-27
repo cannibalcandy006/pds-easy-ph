@@ -1,6 +1,8 @@
 name: Check build
 on:
   push:
+    # Trial branches must never produce a signed build of the real app.
+    branches-ignore: ['poc/**']
   pull_request:
   workflow_dispatch:
 permissions:

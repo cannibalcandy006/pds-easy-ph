@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No permissions at all. Separate app ID, so Android keeps it away from the real app's data. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:label="PDF Trial"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Own process, so each measured run starts with clean memory. -->
+        <provider
+            android:name=".Worker"
+            android:authorities="ph.pdseasy.pdfpoc.worker"
+            android:exported="false"
+            android:process=":worker" />
+    </application>
+</manifest>
