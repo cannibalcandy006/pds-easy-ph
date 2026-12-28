@@ -3,32 +3,37 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**Documentation synchronization after the PR #2 merge** (branch `docs/post-pr2-sync`, draft pull request, awaiting owner
-review). No app development is active.
+**Milestone 3 Phase 0 (inspection and proof-of-concept testing only)** is authorized by the owner on 28 December 2026.
+The current work is limited to official-source verification, workbook/template inspection, and testing the separate page-4 trial app.
+**No production implementation, database migration, dependency change, or release is authorized.**
 
-**Milestone 2B is complete.** PR #2 was approved by the owner and merged into `main`:
+**Milestone 2B and documentation synchronization are complete.** PR #2 and PR #5 are merged:
 
 | Item | Value |
 |---|---|
-| Merge commit | `2c2f61093b31dcfc06ea2b1c0f5f410614baf573` |
-| Final PR head | `00fc89eedcffa7305765f7a3bf3cf8da3d79f90c` |
-| Post-merge CI | Run #59 (id 52173386736) passed |
-| Test APK | Uploaded by run #59 as `pds-easy-ph-debug-apk`, kept until 26 January 2027; not reported installed on a device |
+| PR #2 merge commit | `2c2f61093b31dcfc06ea2b1c0f5f410614baf573` |
+| PR #5 merge commit / current main | `20c2fb4a77495ce289889c86257749694fba596a` |
+| PR #5 final head | `bbcf5071eba425ca1a08b93c5ecbe6508e3b7949` |
+| Post-PR #2 CI | Run #59 passed |
+| Post-PR #5 CI | Run #60 (id 52202223028) passed |
 
-PR #3 (this workspace, `931d82c`) and PR #4 (its synchronization, `973c13b`) are merged.
+PR #3 (shared AI workspace, `931d82c`), PR #4 (workspace synchronization, `973c13b`), and PR #5 (post-PR #2 documentation synchronization) are merged.
 
 **Still deferred** (none is completed):
 - Investigating the earlier restored-photo report (not reproduced with Builds #55 and #57)
-- Page 4 PDF trial testing on devices, and the requested restore feature for the trial app
+- Page 4 PDF trial testing on the Samsung Galaxy A23 and Huawei MatePad: Phase 0 approved; physical device tests are pending owner
+- Official Excel-for-Android checkbox and save/reopen test: pending owner
+- A4 100% print comparison and photo-size measurement: pending owner/printer availability
 - Remaining backup and restore checks
-- Milestone 3, official PDS generation and PDF export (also not authorized)
+- Milestone 3 production implementation: not authorized; Phase 0 results must be reviewed first
 
 ## Branches and pull requests
 | Ref | Commit | State |
 |---|---|---|
-| `main` | `2c2f610` | Includes PR #1, PR #2, PR #3 and PR #4 |
+| `main` | `20c2fb4` | Includes PR #1 through PR #5 |
 | `milestone-2b` | `00fc89e` | Merged through [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2) |
-| `docs/post-pr2-sync` | see its pull request | This synchronization; documentation only |
+| `docs/post-pr2-sync` | `bbcf507` | Merged through PR #5; documentation only |
+| `docs/post-pr5-milestone3-review` | see PR #6 | Documentation-only Phase 0 checklist and findings; draft PR |
 | `docs/post-pr3-sync` | `1b14c42` | Merged through PR #4 |
 | `docs/ai-workspace` | `c225e64` | Merged through [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3) |
 | `poc/page4-pdf` | `18452f5` | Page 4 trial; no pull request; not to be merged as is |
@@ -62,7 +67,7 @@ decision.
 | Milestone 2B test APK, Build #57 | Built and tested on both devices by the owner (below) |
 | PR #2 merge, commit `2c2f610` | CI run #59 passed: build, unit tests (131 `@Test` functions), lint, no-internet, schema and certificate checks; test APK uploaded |
 | Page 4 trial, commit `18452f5` | [Run 52119844183](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183) passed: build, lint, layout tests, 4 instrumented tests on Android 8.0 and 14 emulators |
-| Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei** |
+| Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei**; Phase 0 owner testing pending |
 
 ### Build #57 on both devices (reported by the owner, recorded 28 December 2026)
 | Check | Result |
@@ -128,8 +133,11 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. Review and approve the documentation synchronization pull request.
-2. Decide whether to add the missing oversized-photo regression test (a test-code change, not yet approved).
+1. Install the separate PDF trial APK from workflow run #8 on the Galaxy A23 and MatePad; run it with the matching template and fictional data only.
+2. Test the official workbook's Q34a/Q34b checkboxes in Excel for Android using a separate fictional copy; save, close, reopen and verify.
+3. If a printer is available, print the trial output on A4 at 100% and measure both photo variants.
+4. Review Phase 0 results before deciding whether any later implementation phase is authorized.
+5. Decide separately whether to add the missing oversized-photo regression test (not part of Phase 0 and not yet approved).
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
@@ -139,13 +147,15 @@ Confirming branch protection in GitHub Settings is for the owner when convenient
 1. What does MC No. 05 itself say (effectivity, transition, e-signature, Work Experience Sheet)?
 2. Is the owner's workbook identical to CSC's current download?
 3. Do the question 34 checkboxes link to the expected cells? **Blocks Excel export.**
-4. Where is the official Work Experience Sheet?
+4. The CSC 2025 ORAOHRA download page lists Annex H-2 (Work Experience Sheet). Inspect that official attachment and confirm its applicability to the Revised 2026 PDS before mapping it: https://www.csc.gov.ph/downloads/2025-oraohra
 5. How should an ongoing voluntary activity's "To" date be written, and unused table rows marked?
 6. How should date and place of issuance share one cell?
 7. What should happen when text does not fit? In the trial, a full detail line holds only about 60 characters at 6 pt.
 8. May software fill the date of accomplishment on each page?
-9. Which continuation sheet numbering applies? The Guide and the workbook disagree, as they do on the order of
-   sections VI and VII.
+9. Which continuation sheet numbering applies? The CSC-hosted 5-page Revised 2026 Guide and the workbook disagree,
+   as they do on the order of sections VI and VII. Do not silently reconcile this discrepancy.
+10. A four-page alternative Guide has been mentioned, but its status as an official CSC Revised 2026 publication is
+    unverified. The CSC download page currently links the five-page Guide: https://www.csc.gov.ph/downloads/category/540-csc-form-212-revised-2025-personal-data-sheet?download=3403%3Aguide-to-filling-up-the-personal-data-sheet
 
 ### Product and technical
 10. Method D or Method C, or neither? Which file is the submission file: Excel, PDF or both?
