@@ -14,7 +14,7 @@
 | Question 34 | Checkbox verification blocks Excel export | Repo and chat |
 | Work Experience Sheet | Out of scope until the official form is supplied | Repo: `docs/FIELD_MAPPING_REVIEW.md` |
 | Backup | Password-protected AES-256 encryption | Repo: same |
-| Backup | Destination chosen before password; app never deletes or replaces a document; restore only adds | Repo: `docs/BACKUP_AND_RESTORE.md` on `milestone-2b` |
+| Backup | Destination chosen before password; app never deletes or replaces a document; restore only adds | Repo: `docs/BACKUP_AND_RESTORE.md` |
 | Signing | Test key only in repository secrets; keep it and the certificate unchanged | Repo: `docs/DEVICE_TESTING_GUIDE.md`; chat |
 | Data | Fictional data only in the repository and tests | Repo: `README.md` |
 | Compatibility | Package name unchanged; Build #23 and later stay compatible; stop before any migration | Chat |
@@ -28,9 +28,11 @@
 | Milestone 3 | Full implementation is **not** authorized | Chat, 27 December |
 | Priority | Completing the AI workspace (PR #3) is the only active priority. **Completed: PR #3 merged; replaced by the row below** | Chat, 28 December |
 | Deferred | Restored-photo investigation (not a blocker), page 4 testing and remaining backup checks are deferred until the owner reopens them. This also pauses the "Test app" request above | Chat, 28 December |
-| Merge order | PR #3 goes into `main` first, subject to owner approval; PR #2 is not merged first; its conflicts are resolved afterwards on its own branch without force-push or history rewrite | Chat, 28 December |
+| Merge order | PR #3 goes into `main` first, subject to owner approval; PR #2 is not merged first; its conflicts are resolved afterwards on its own branch without force-push or history rewrite. **Completed: PR #3, then PR #2, merged** | Chat, 28 December |
 | Team | ChatGPT and Claude both consult the four required `.ai/` files before development or substantial project work | Chat, 28 December; `CLAUDE.md` section 8 |
 | Priority | After the PR #3 merge, only documentation synchronization is active. PR #2 stays deferred until the owner explicitly authorizes resuming it. **Replaced by the row below** | Chat, 28 December |
-| Priority | PR #2 is resumed: synchronize with `main`, test and build a test APK. Keep it draft; do not merge | Chat, 28 December |
+| Priority | PR #2 is resumed: synchronize with `main`, test and build a test APK. Keep it draft; do not merge. **Completed and replaced by the rows below** | Chat, 28 December |
+| Merge | PR #2 approved and merged into `main` (`2c2f610`); Milestone 2B is complete | Owner, chat, 28 December; GitHub |
+| Priority | Documentation-only synchronization after the merge, in a draft PR awaiting owner approval. No code, test, workflow or signing changes, and no release | Chat, 28 December |
 
 Add new decisions here with date and source. Mark replaced ones instead of deleting them.

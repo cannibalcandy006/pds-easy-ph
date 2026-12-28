@@ -17,9 +17,9 @@ It is not affiliated with the Civil Service Commission.
 - Photo attachment (copied as chosen; an unreadable photo is not reported to the user)
 - Draft review with warnings
 - Milestone 2A corrections (headings, declaration text, keyboards, date editing)
+- Encrypted backup and restore, Milestone 2B (merged, PR #2; owner reports a cross-device restore with photo on Build #57; an earlier photo problem is unexplained)
 
 ## Implemented but not merged
-- Encrypted backup and restore: branch `milestone-2b`, draft PR #2 (owner reports cross-device restore with photo worked on Build #57; an earlier photo problem is unexplained)
 - Page 4 PDF trial, a separate app: branch `poc/page4-pdf`. It is an experiment, not part of the product.
 
 ## Not implemented

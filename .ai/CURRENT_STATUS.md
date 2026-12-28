@@ -3,9 +3,17 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**PR #2 (Milestone 2B)**, resumed on 28 December. The latest app code is `ad10e53`: CI passed, ChatGPT reviewed it and
-accepted it with no blocking issue, and the owner tested its Build #57 on both devices. Next: the owner decides whether
-PR #2 may be merged. PR #2 stays draft; merging it is not authorized.
+**Documentation synchronization after the PR #2 merge** (branch `docs/post-pr2-sync`, draft pull request, awaiting owner
+review). No app development is active.
+
+**Milestone 2B is complete.** PR #2 was approved by the owner and merged into `main`:
+
+| Item | Value |
+|---|---|
+| Merge commit | `2c2f61093b31dcfc06ea2b1c0f5f410614baf573` |
+| Final PR head | `00fc89eedcffa7305765f7a3bf3cf8da3d79f90c` |
+| Post-merge CI | Run #59 (id 52173386736) passed |
+| Test APK | Uploaded by run #59 as `pds-easy-ph-debug-apk`, kept until 26 January 2027; not reported installed on a device |
 
 PR #3 (this workspace, `931d82c`) and PR #4 (its synchronization, `973c13b`) are merged.
 
@@ -18,8 +26,9 @@ PR #3 (this workspace, `931d82c`) and PR #4 (its synchronization, `973c13b`) are
 ## Branches and pull requests
 | Ref | Commit | State |
 |---|---|---|
-| `main` | `973c13b` | Includes PR #1, PR #3 and PR #4 |
-| `milestone-2b` | see PR #2 for the head | [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2), open draft; `main` merged into it |
+| `main` | `2c2f610` | Includes PR #1, PR #2, PR #3 and PR #4 |
+| `milestone-2b` | `00fc89e` | Merged through [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2) |
+| `docs/post-pr2-sync` | see its pull request | This synchronization; documentation only |
 | `docs/post-pr3-sync` | `1b14c42` | Merged through PR #4 |
 | `docs/ai-workspace` | `c225e64` | Merged through [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3) |
 | `poc/page4-pdf` | `18452f5` | Page 4 trial; no pull request; not to be merged as is |
@@ -44,13 +53,14 @@ decision.
 ## Verified results
 | Item | Result |
 |---|---|
-| Milestone 2A on a Galaxy A23 4G, Build #31 | Tested, as reported by the owner and recorded on `milestone-2b` |
+| Milestone 2A on a Galaxy A23 4G, Build #31 | Tested, as reported by the owner and recorded in the device testing guide |
 | Milestone 2B, commit `d1b6b7c` | CI run 52054308547 passed: 125 tests, lint, no-internet and schema checks |
 | Milestone 2B test APK, Build #53 | Built (run 52054304031). Phone results below |
 | PR #2 after merging `main`, commit `9486ffd` | CI runs 52167208837 (push) and 52167215338 (pull request) passed; 125 `@Test` functions in the source |
 | Milestone 2B test APK, Build #55 | Built and tested on both devices by the owner (below) |
 | Photo comparison fix, commit `ad10e53` | CI runs 52171260467 (push) and 52171266578 (pull request) passed; 131 `@Test` functions in the source; ChatGPT review accepted |
 | Milestone 2B test APK, Build #57 | Built and tested on both devices by the owner (below) |
+| PR #2 merge, commit `2c2f610` | CI run #59 passed: build, unit tests (131 `@Test` functions), lint, no-internet, schema and certificate checks; test APK uploaded |
 | Page 4 trial, commit `18452f5` | [Run 52119844183](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183) passed: build, lint, layout tests, 4 instrumented tests on Android 8.0 and 14 emulators |
 | Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei** |
 
@@ -63,8 +73,12 @@ decision.
 | Photo after closing and reopening on the MatePad | Still visible |
 | Original MatePad profile | Intact |
 
-The oversized-photo case was reviewed in code and automated tests only, not reproduced on a device. No independent
-security audit has been done.
+The oversized-photo case was not reproduced on a device.
+
+Photo comparison (`BackupStore.match()`) checks presence, then size, then a SHA-256 read in 64 KB chunks. A photo larger than 20 MB
+is treated as different without being read. **The oversized-photo size comparison has no direct regression test yet:**
+the 3 GB sparse-file test uses a backup with no photo, so it stops at the presence check.
+No independent security audit has been done.
 
 ### Build #55 backup and cross-device restore (reported by the owner, recorded 28 December 2026)
 | Check | Result |
@@ -114,8 +128,8 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. Decide whether PR #2 may be merged. The head commit after `ad10e53` is documentation only. A merge commit without
-   `[skip ci]` builds and uploads a test APK from `main`.
+1. Review and approve the documentation synchronization pull request.
+2. Decide whether to add the missing oversized-photo regression test (a test-code change, not yet approved).
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
@@ -145,16 +159,16 @@ Confirming branch protection in GitHub Settings is for the owner when convenient
 | # | Inconsistency |
 |---|---|
 | A | The request for this workspace called `main` protected. This is unverified (see Branch protection) |
-| B | `docs/DEVICE_TESTING_GUIDE.md` on `main` still says the Milestone 2A checks await a test APK |
+| B | Resolved: the device testing guide on `main` records the Milestone 2A checks as passed on Build #31 |
 | C | `docs/PDS_COMPLIANCE_GAP_ANALYSIS.md` describes commit `84d0426`; G1, G2, G3, G8 and G10 have since been addressed |
 | D | Other boxes in the approval checklist of `docs/FIELD_MAPPING_REVIEW.md` are still unticked although work moved on |
 | E | An earlier code audit was delivered in chat and is not stored in the repository |
 | F | `check.yml` differs on `poc/page4-pdf`, and the trial workflow has a push trigger whose jobs are all skipped |
-| G | Resolved on `milestone-2b`: its documents no longer say there is no test APK or phone trial |
-| H | Resolved on `milestone-2b`: the conflicts with `main` (see below) |
-| I | On `main` and `milestone-2b`, the app says the Date Accomplished is "used on every page with entries". No export exists, and this contradicts the signing-date decision. Fixing it needs a code change, not yet approved |
+| G | Resolved, merged with PR #2: its documents no longer say there is no test APK or phone trial |
+| H | Resolved: PR #2 conflicts fixed (see below) and merged |
+| I | On `main`, the app says the Date Accomplished is "used on every page with entries". No export exists, and this contradicts the signing-date decision. Fixing it needs a code change, not yet approved |
 
-## PR #2 synchronization (28 December)
+## PR #2 synchronization (28 December; history, before the merge)
 `main` was merged into `milestone-2b` with an ordinary merge commit; no rebase or force-push.
 
 | File | Resolution |

@@ -8,8 +8,7 @@ There is no Android SDK in Claude's workspace; builds and tests run in GitHub Ac
 
 | Where | Command | Tests |
 |---|---|---|
-| `main` | `gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` | 52 `@Test` functions |
-| `milestone-2b` | same | 131 |
+| `main` | `gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` | 131 `@Test` functions |
 | `poc/page4-pdf` | workflow "PDF trial (manual)", started by hand | 7 layout tests, 4 emulator tests |
 
 `check.yml` also verifies there is no internet permission, the signing certificate and the committed database schema.
@@ -17,7 +16,11 @@ There is no Android SDK in Claude's workspace; builds and tests run in GitHub Ac
 ## Phone
 - Install and update steps: [docs/DEVICE_TESTING_GUIDE.md](../docs/DEVICE_TESTING_GUIDE.md)
 - 31 core cases: [docs/PHASE_4_TEST_PLAN.md](../docs/PHASE_4_TEST_PLAN.md)
-- Backup checks: the device testing guide on `milestone-2b`. Build #57 results (latest), earlier builds and the untested list are in that guide; remaining checks are deferred. Backup tests use placeholder bytes, not real images, and the oversized-photo case is covered only by an automated test (a 3 GB sparse file)
+- Backup checks: the device testing guide. Build #57 results (latest), earlier builds and the untested list are in that guide; remaining checks are deferred. Backup tests use placeholder bytes, not real images.
+
+Photo comparison (`BackupStore.match()`) checks presence, then size, then a SHA-256 read in 64 KB chunks. A photo larger than 20 MB
+is treated as different without being read. **The oversized-photo size comparison has no direct regression test yet:**
+the 3 GB sparse-file test uses a backup with no photo, so it stops at the presence check.
 - **Never uninstall PDS Easy PH or clear its storage** to fix an install problem.
 
 ## Page 4 trial

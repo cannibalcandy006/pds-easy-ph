@@ -65,8 +65,28 @@ ChatGPT also accepted the documentation commit `5e038ef`. Its review of `ad10e53
 photo presence comparison; size checked before hashing; oversized photos treated as different without being read;
 SHA-256 with a bounded 64 KB buffer; six focused tests including the 3 GB sparse file. It is not a formal security audit.
 
+**Correction (28 December, after the merge):** the 3 GB test does not exercise the size comparison (see R5). The wording
+above records what was relayed at the time.
+
+### R5: Claude's post-merge inspection (28 December)
+| # | Finding | Status |
+|---|---|---|
+| 1 | No direct regression test for the oversized-photo size comparison: the 3 GB sparse-file test has no photo in the backup and stops at the presence check | **Open**; test-code change not yet approved |
+
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: documentation synchronized after the PR #2 merge (Claude)
+**Done**
+- PR #2 (head `00fc89eedcffa7305765f7a3bf3cf8da3d79f90c`) is merged into `main` as
+  `2c2f61093b31dcfc06ea2b1c0f5f410614baf573`. CI run #59 passed and uploaded a test APK artifact.
+  Milestone 2B is complete.
+- Build #55 and #57 device results (owner) stand: Samsung to Huawei backup and restore succeeded; profiles and photos
+  preserved. The Run #59 APK is not reported installed.
+- Recorded the oversized-photo test gap (R5). Documentation only.
+
+**Branch, pull request:** `docs/post-pr2-sync`, draft pull request, not merged.
+**Next:** the owner reviews it. Do not merge without approval.
 
 ### 28 December 2026: review and owner test results, recorded by Claude (Build #57)
 **Done**
@@ -77,7 +97,7 @@ Newest first. **Only the newest entry's "Next" is current.** Older ones are hist
 **Branch, pull request:** `milestone-2b`, draft PR #2. Tested code `ad10e53`.
 **Not verified:** oversized photo on a device; wrong password, repeat restore, edited copies, cancel/rotate, USB/cloud;
 cause of the earlier photo report; no independent security audit.
-**Next:** the owner decides about merging PR #2. Do not merge without approval.
+**Next (completed: PR #2 approved and merged):** the owner decides about merging PR #2. Do not merge without approval.
 
 ### 28 December 2026: owner test results, recorded by Claude (Build #55)
 **Done**

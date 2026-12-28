@@ -59,8 +59,12 @@ Real-device testing performed and reported by the owner (recorded 28 December 20
 | Restored photo displays, also after closing and reopening | Not reported | Passed |
 | Original profile intact after the restore | Not applicable | Passed |
 
-**Oversized photos** (the Build #57 change) were checked by code review and automated tests only, **not reproduced on a
-physical device**.
+**Oversized photos** (the Build #57 change) were reviewed in code, **not reproduced on a physical device**. Photos are
+compared by presence, then size, then a SHA-256 read in 64 KB chunks; one over 20 MB is treated as different without
+being read. The size comparison for an oversized photo has **no direct regression test yet**: the 3 GB sparse-file test
+has no photo in the backup and stops at the presence check.
+
+PR #2 has since been merged (`2c2f610`) and CI run #59 passed. Its APK is not reported installed or tested on a device.
 
 The untested items listed under Build #55 below are still untested.
 

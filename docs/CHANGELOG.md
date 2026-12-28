@@ -1,6 +1,6 @@
 # Changelog
 
-## Milestone 2B: encrypted backup and restore (under review, debug test builds only)
+## Milestone 2B: encrypted backup and restore (complete and merged, debug test builds only)
 - "Back up / Restore" on the home screen: one password-protected file with all profiles and photos.
 - Restore checks the whole file, shows a summary and only adds profiles.
 - You choose a folder, then the password; the app creates a new file there. It never deletes or replaces a
@@ -12,8 +12,11 @@
   Huawei MatePad SE 10.4; the originals stayed intact. That first report included no photos.
 - The owner later reported that a restored photo did not display. The cause is not confirmed.
 - Opening a backup no longer loads the existing photo on the phone into memory: it compares presence, then size, then
-  a SHA-256 read in 64 KB pieces; a photo over 20 MB counts as different without being read. Checked by automated
-  tests and code review, not on a device with an oversized photo.
+  a SHA-256 read in 64 KB pieces; a photo over 20 MB counts as different without being read. Reviewed in code,
+  not tried on a device with an oversized photo. The oversized-photo size comparison has no direct regression test yet:
+  the 3 GB sparse-file test has no photo in the backup and stops at the presence check.
+- Merged into `main` through PR #2 (merge commit `2c2f610`, final PR head `00fc89e`). CI run #59 passed and uploaded a
+  test APK. No release is published.
 - Test Build #57, as reported by the owner: installed over the previous build on both devices with profiles and photos
   preserved; a fictional profile and photo restored from the Galaxy A23 onto the MatePad, still visible after reopening,
   with the MatePad's original profile intact.

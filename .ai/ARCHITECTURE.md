@@ -18,10 +18,14 @@ One Gradle module (`:app`), package `ph.pdseasy`.
 `Photos` keeps each photo as a file in app-private storage; the profile stores only its name. A file that cannot be
 decoded shows no preview and no message.
 
-## Added on `milestone-2b` (not merged)
+## Backup (Milestone 2B, on `main`)
 Package `backup`: one password-protected `.pdsbak` file, AES-256-GCM, PBKDF2-HMAC-SHA256 with 600,000 iterations.
 Restore only adds profiles. The app never deletes a document. No database or dependency change.
-Details: `docs/BACKUP_AND_RESTORE.md` on that branch.
+Photo comparison (`BackupStore.match()`) checks presence, then size, then a SHA-256 read in 64 KB chunks. A photo larger than 20 MB
+is treated as different without being read. **The oversized-photo size comparison has no direct regression test yet:**
+the 3 GB sparse-file test uses a backup with no photo, so it stops at the presence check.
+
+Details: `docs/BACKUP_AND_RESTORE.md`.
 
 ## Added on `poc/page4-pdf` (experiment, never to be merged as is)
 Module `pdfpoc`, app ID `ph.pdseasy.pdfpoc`, no permissions. Fills page 4 of a template chosen on the phone with
