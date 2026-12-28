@@ -147,8 +147,8 @@ internal object HiddenTextCleanup {
         }
 
         check(textObjectStart == -1) { "Malformed PDF: unterminated BT text object" }
-        check(seen.isEmpty() || seen.size == confirmedAnchors.size) {
-            "Only ${seen.size} of ${confirmedAnchors.size} audited hidden-text objects were found"
+        check(seen.size == confirmedAnchors.size) {
+            "Expected all ${confirmedAnchors.size} audited hidden-text objects; found ${seen.size}"
         }
         if (rangesToRemove.isEmpty()) return 0
 
