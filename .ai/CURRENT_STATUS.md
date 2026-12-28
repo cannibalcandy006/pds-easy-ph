@@ -2,6 +2,10 @@
 
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
+## Item 34 check (28 December)
+Branch `test/q34-independence` (draft pull request): tests only, commit `cabfef0`, CI run #62 passed. Waiting for the
+owner to describe or screenshot the fault seen on the phone.
+
 ## Active priority
 **Documentation synchronization after the PR #2 merge** (branch `docs/post-pr2-sync`, draft pull request, awaiting owner
 review). No app development is active.

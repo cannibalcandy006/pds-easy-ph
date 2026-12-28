@@ -76,6 +76,12 @@ above records what was relayed at the time.
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
 
+### 28 December 2026: item 34 check (Claude)
+- Owner asked to fix item 34 (a and b selectable independently, separate details, kept after unchecking and reopening).
+- Code on `main` (`20c2fb4`) already stores and shows them separately; no app code was changed and no fault was reproduced.
+- Added `Question34Test` (4 tests) on `test/q34-independence`, commit `cabfef0`. CI run 52249135307 (#62) passed, test APK uploaded.
+- Open: the owner's description of what goes wrong on the phone. There is no PDF export in the app, so PDF output of item 34 cannot be checked.
+
 ### 28 December 2026: documentation synchronized after the PR #2 merge (Claude)
 **Done**
 - PR #2 (head `00fc89eedcffa7305765f7a3bf3cf8da3d79f90c`) is merged into `main` as
