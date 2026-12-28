@@ -20,7 +20,7 @@ decoded shows no preview and no message.
 
 ## Backup (Milestone 2B, on `main`)
 Package `backup`: one password-protected `.pdsbak` file, AES-256-GCM, PBKDF2-HMAC-SHA256 with 600,000 iterations.
-Restore only adds profiles. The app never deletes a document. No database or dependency change.
+Restore only adds profiles. The app never deletes a document. No database schema or dependency change.
 Photo comparison (`BackupStore.match()`) checks presence, then size, then a SHA-256 read in 64 KB chunks. A photo larger than 20 MB
 is treated as different without being read. **The oversized-photo size comparison has no direct regression test yet:**
 the 3 GB sparse-file test uses a backup with no photo, so it stops at the presence check.
