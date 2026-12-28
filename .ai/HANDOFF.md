@@ -73,8 +73,29 @@ above records what was relayed at the time.
 |---|---|---|
 | 1 | No direct regression test for the oversized-photo size comparison: the 3 GB sparse-file test has no photo in the backup and stops at the presence check | **Open**; test-code change not yet approved |
 
+### R6: ChatGPT review of Claude's Milestone 3 proposal (28 December 2026)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Main moved after PR #5 to `20c2fb4`; CI run #60 passed. CURRENT_STATUS had not been synchronized | Corrected in this documentation PR |
+| 2 | CSC's official site links a five-page Revised 2026 Guide. A separate four-page guide has not been authenticated as an official 2026 CSC source | **Open**; use the CSC-hosted guide as the verified source unless CSC confirms otherwise |
+| 3 | The official guide says Excel format, typed by computer, e-signature/digital certificate and date at the bottom of every page; signature workflow must not assume wet signatures are accepted | **Open**; owner/agency confirmation needed for manual-signing workflow |
+| 4 | The CSC-hosted guide and workbook disagree on continuation sheet codes and the order of Sections VI/VII | **Open**; preserve workbook structure for workbook output and avoid exposing conflicting sheet numbers in the UI |
+| 5 | CSC's 2025 ORAOHRA download page lists Annex H-2 Work Experience Sheet; proposal should inspect this official source rather than treating WES as unavailable | **Open**; confirm current applicability and map WES before claiming complete vacancy-application support |
+| 6 | PDF must remain a convenience/print output, not a claimed substitute for the official Excel file without CSC/agency confirmation | **Open**; no acceptance claim |
+| 7 | WES requires information not represented by the current PDS work-experience fields; a separate additive data design/migration will likely be needed | **Open**; no schema decision or implementation authorized |
+
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: ChatGPT review and status synchronization
+**Done**
+- Verified `main` at `20c2fb4a77495ce289889c86257749694fba596a`, PR #5 merged, and CI run #60 passed.
+- Reviewed Claude's Milestone 3 proposal against repository documentation and the CSC-hosted Revised 2026 Guide and MC No. 05, s. 2026.
+- Recorded unresolved official-guide/workbook continuation-sheet conflicts, signature requirements, PDF acceptance, and WES scope. No app code or schema changed.
+
+**Branch, pull request:** `docs/post-pr5-milestone3-review`, documentation-only draft PR.
+**Next:** owner reviews ChatGPT's findings and decides whether to authorize Phase 0 only. No Milestone 3 implementation without explicit approval.
+
 
 ### 28 December 2026: documentation synchronized after the PR #2 merge (Claude)
 **Done**
