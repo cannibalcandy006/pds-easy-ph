@@ -73,8 +73,89 @@ above records what was relayed at the time.
 |---|---|---|
 | 1 | No direct regression test for the oversized-photo size comparison: the 3 GB sparse-file test has no photo in the backup and stops at the presence check | **Open**; test-code change not yet approved |
 
+### R6: ChatGPT review of Claude's Milestone 3 proposal (28 December 2026)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Main moved after PR #5 to `20c2fb4`; CI run #60 passed. CURRENT_STATUS had not been synchronized | Corrected in this documentation PR |
+| 2 | CSC's official site links a five-page Revised 2026 Guide. A separate four-page guide has not been authenticated as an official 2026 CSC source | **Open**; use the CSC-hosted guide as the verified source unless CSC confirms otherwise |
+| 3 | The official guide says Excel format, typed by computer, e-signature/digital certificate and date at the bottom of every page; signature workflow must not assume wet signatures are accepted | **Open**; owner/agency confirmation needed for manual-signing workflow |
+| 4 | The CSC-hosted guide and workbook disagree on continuation sheet codes and the order of Sections VI/VII | **Open**; preserve workbook structure for workbook output and avoid exposing conflicting sheet numbers in the UI |
+| 5 | CSC's 2025 ORAOHRA download page lists Annex H-2 Work Experience Sheet; proposal should inspect this official source rather than treating WES as unavailable | **Open**; confirm current applicability and map WES before claiming complete vacancy-application support |
+| 6 | PDF must remain a convenience/print output, not a claimed substitute for the official Excel file without CSC/agency confirmation | **Open**; no acceptance claim |
+| 7 | WES requires information not represented by the current PDS work-experience fields; a separate additive data design/migration will likely be needed | **Open**; no schema decision or implementation authorized |
+
+### R8: Phase 0 physical-device PDF trial review (28 December 2026)
+| # | Finding | Status |
+|---|---|---|
+| 1 | The Samsung SM-A235F / Android 14 ZIP is available and was independently re-inspected: 12 PDFs plus report.txt; Method D and C200 pass the report's stated checks; C300 fails its pixel-difference threshold | Recorded in `docs/PHASE_0_DEVICE_TRIAL_RESULTS.md` |
+| 2 | Owner reports a second 12-PDF trial ZIP for Huawei AGS5-W09 / Android 12; cross-device summary says 24/24 marks visible and memory within the stated limit on both devices | Recorded as owner-reported; Huawei ZIP not currently available for raw-metric reinspection |
+| 3 | Method D text extraction contains hidden template strings (`#####` and `Don't Know`); visual correctness does not resolve this text-layer issue | **Open**; generated-copy text-layer handling needs a separate design and verification |
+| 4 | C300's 200 dpi comparison exceeds the 0.5% threshold, but the 300 dpi render versus 200 dpi reference may introduce resampling differences | **Open**; do not classify as a proven rendering defect or as a passing method |
+| 5 | No physical A4 print or photo measurement is available; owner has no printer access | **Open / unavailable**; no print-compliance claim |
+| 6 | Excel-for-Android checkbox interaction remains unverified | **Open**; no pass claim |
+
+### R7: Phase 0 inspection and source/template verification (28 December 2026)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Uploaded Revised 2026 workbook SHA-256 matches Claude's recorded workbook hash: `2cafc6d54ad4a2fc950f81ddb3fa422f4c58ef6d9dcb4ef95b61e465935868ea`; it has 11 sheets | Verified by ChatGPT |
+| 2 | Workbook continuation sheet names/order differ from the Guide's references: workbook C5=L&D, C6=Work, C7=Family, C8=Education, C9=Eligibility, C10=Voluntary, C11=Other; Guide references C5=Family, C6=Education, C7=Eligibility, C8=Work, C9=Voluntary, C10=L&D | **Open**; preserve actual workbook tab names; ask CSC to clarify |
+| 3 | Q34a checkboxes are linked to H3/J3 and Q34b to H8/J8 in the workbook's OOXML form-control properties; all 24 Q34-Q40 Yes/No controls have linked cells | Structural mapping verified; Excel-for-Android click/save/reopen behavior **Open** |
+| 4 | Workbook C8 continuation sheet has no explicit print area; print settings on continuation tabs need real Excel-for-Android verification | **Open** |
+| 5 | Uploaded `CS Form No(4).PDF` hash `fd7bf633292d769b60d953e031adbaa7c7318dd73836f6785eeb3d52abda784f` exactly matches the template fingerprint hard-coded in the separate PDF trial. It is 11-page A4 | Verified as the trial's accepted template |
+| 6 | `CSC_PDS_Revised_2026_Blank_Template.pdf` is a different 11-page A4 PDF with hash `975db0713bb0f705ec4714e5d8be75859516f1cd2b41f3974ce03ca5b5460888`; the trial app will refuse it. Its provenance is not established | **Open**; do not use it in this trial |
+| 7 | Separate trial app `ph.pdseasy.pdfpoc` has no declared permissions, uses fictional sample data, accepts only the fingerprint-matched template, and writes output to its own cache; it does not access main-app data | Verified by source inspection |
+| 8 | Workflow run #8 built the trial APK and report; build/lint/unit tests and four instrumented tests passed on Android 8.0 and 14 emulators | CI verified; physical-device behavior **Open** |
+| 9 | Official CSC Revised 2026 Guide says WES is required with PDS for vacant-position applications; CSC 2025 ORAOHRA Annex H-2 contains the official WES | Official-source verification completed; map WES in a later approved scope |
+| 10 | No test has yet been performed on the owner's physical Galaxy A23 or MatePad; no print measurement exists | **Open**; owner testing pending |
+
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: ChatGPT documentation synchronization after Phase 0 device trials
+**Done**
+- Re-inspected the available Samsung SM-A235F / Android 14 `pdf-trial-results.zip`: 12 PDFs plus `report.txt`. The report records Method D and C200 within the stated speed/memory/size and image-difference limits; C300 exceeds the stated pixel-difference threshold. Method D also exposes hidden template text in text extraction.
+- Recorded the owner's report that a separate 12-PDF ZIP was received for Huawei AGS5-W09 / Android 12. The Huawei ZIP itself is not currently present in the accessible Library, so no unprovided per-method timings, sizes or pixel percentages are asserted here.
+- Recorded the owner's cross-device summary: 24/24 checkbox marks visible on both devices; memory remained within the stated limit; Method D is the best current candidate; C200 is the fallback; C300's comparison result may be affected by the 300 dpi render versus 200 dpi reference and is not treated as a proven rendering defect.
+- Recorded physical A4 printing/photo measurement as unavailable, and Excel-for-Android checkbox interaction as unverified.
+- Documentation only; no app code, test code, dependencies, workflows, signing, APKs or releases changed.
+
+**Branch, pull request:** `docs/phase0-results-sync`, draft PR #9.
+**Checks run and results:** re-read main, PRs #6–#8, the PR #6 Phase 0 checklist, the PR #8 review, and the available Samsung ZIP. Verified the ZIP has 12 one-page PDFs and `report.txt`. No build or app test run.
+**Not verified:** Huawei raw report metrics from the ZIP; physical A4 output/photo dimensions; Excel-for-Android checkbox click/save/reopen; independent desktop Excel export comparison.
+**Next:** ChatGPT completes its review of PR #9; owner reviews the draft. Do not merge without owner approval. Do not start production implementation.
+
+
+### 28 December 2026: Phase 0 approved; workbook and PDF trial inspected
+**Done**
+- Owner authorized Phase 0 only. No production code, database, dependencies, releases or signing changes.
+- Verified the uploaded Revised 2026 workbook hash and all 11 worksheet names.
+- Parsed the workbook's form-control metadata: Q34a links to H3/J3 and Q34b links to H8/J8; the remaining Q35-Q40 controls also have linked cells. Actual Excel-for-Android interaction remains untested.
+- Found the Guide/workbook continuation-sheet numbering mismatch and a missing explicit print area on workbook C8.
+- Verified `CS Form No(4).PDF` matches the PDF trial's pinned template SHA-256. A second uploaded blank PDF has a different hash and is not accepted by the trial.
+- Inspected the separate trial app source: package `ph.pdseasy.pdfpoc`, no permissions, fictional sample data, page 4 only. It does not read main-app profiles or backups.
+- Verified workflow run #8 succeeded: build, lint, unit tests, and four instrumented tests on Android 8.0 and 14 emulators. These use a synthetic background; not a real CSC-template device test.
+
+**Artifacts**
+- [Workflow run #8](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183)
+- Artifact `pdf-trial-apk` (about 10.2 MB) and `pdf-trial-report`; both expire 26 January 2027.
+- The trial requires the exact template whose SHA-256 is `fd7bf633292d769b60d953e031adbaa7c7318dd73836f6785eeb3d52abda784f`.
+
+**Next**
+1. Owner installs the separate trial APK on the Galaxy A23 and MatePad, chooses the matching PDF, runs the trial using fictional data, and saves the ZIP report.
+2. Owner tests Q34 checkboxes in Excel for Android on a separate fictional workbook copy, then saves/reopens.
+3. If practical, print both PDF methods/photo variants on A4 at 100% and measure the photo.
+4. ChatGPT reviews results. No production implementation until a separate owner approval.
+
+
+### 28 December 2026: ChatGPT review and status synchronization
+**Done**
+- Verified `main` at `20c2fb4a77495ce289889c86257749694fba596a`, PR #5 merged, and CI run #60 passed.
+- Reviewed Claude's Milestone 3 proposal against repository documentation and the CSC-hosted Revised 2026 Guide and MC No. 05, s. 2026.
+- Recorded unresolved official-guide/workbook continuation-sheet conflicts, signature requirements, PDF acceptance, and WES scope. No app code or schema changed.
+
+**Branch, pull request:** `docs/post-pr5-milestone3-review`, documentation-only draft PR.
+**Next:** owner reviews ChatGPT's findings and decides whether to authorize Phase 0 only. No Milestone 3 implementation without explicit approval.
+
 
 ### 28 December 2026: documentation synchronized after the PR #2 merge (Claude)
 **Done**

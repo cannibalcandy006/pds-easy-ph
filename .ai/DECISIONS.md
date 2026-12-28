@@ -34,5 +34,12 @@
 | Priority | PR #2 is resumed: synchronize with `main`, test and build a test APK. Keep it draft; do not merge. **Completed and replaced by the rows below** | Chat, 28 December |
 | Merge | PR #2 approved and merged into `main` (`2c2f610`); Milestone 2B is complete | Owner, chat, 28 December; GitHub |
 | Priority | Documentation-only synchronization after the merge, in a draft PR awaiting owner approval. No code, test, workflow or signing changes, and no release | Chat, 28 December |
+| PDF | Method D is the provisional preferred page-4 PDF method; C200 is the fallback. This is not production authorization | Owner report and ChatGPT review, 28 December 2026 |
+| PDF | Method D hidden text (`#####`, `Don't Know`, and other template strings) is an open text-layer risk even when the page looks correct. Do not modify the original CSC template; any cleanup must target a generated copy and be re-tested | Samsung report, 28 December 2026 |
+| PDF | C300's pixel-difference failure is recorded against the trial's 200 dpi comparison threshold, but the possible 300 dpi/200 dpi resampling mismatch means the cause is unresolved; neither pass nor definitive rendering defect is claimed | Samsung report and owner/ChatGPT review, 28 December 2026 |
+| Testing | Samsung SM-A235F / Android 14 and Huawei AGS5-W09 / Android 12 trial outcomes are recorded. The Huawei ZIP is not currently accessible for independent raw-metric reinspection; no missing metrics may be inferred | Owner, 28 December 2026 |
+| Testing | Physical A4 printing/photo-size measurement is unavailable and remains unverified; do not ask the owner to obtain printer access | Owner, 28 December 2026 |
+| Testing | Excel-for-Android checkbox interaction/save/reopen remains unverified; the structural linked-cell mapping does not prove Android interaction | Owner report and Phase 0 review, 28 December 2026 |
+
 
 Add new decisions here with date and source. Mark replaced ones instead of deleting them.
