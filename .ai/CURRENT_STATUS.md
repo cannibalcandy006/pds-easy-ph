@@ -34,6 +34,7 @@ PR #3 (shared AI workspace, `931d82c`), PR #4 (workspace synchronization, `973c1
 | `milestone-2b` | `00fc89e` | Merged through [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2) |
 | `docs/post-pr2-sync` | `bbcf507` | Merged through PR #5; documentation only |
 | `docs/post-pr5-milestone3-review` | see PR #6 | Earlier documentation-only Phase 0 checklist; draft PR, left untouched |
+| `docs/phase0-device-trial-review` | see PR #8 | Earlier Samsung-only Phase 0 review; draft PR, left untouched; superseded by the broader evidence record in PR #9 |
 | `docs/phase0-results-sync` | see PR #9 | Consolidated device results and status synchronization; draft PR |
 | `docs/post-pr3-sync` | `1b14c42` | Merged through PR #4 |
 | `docs/ai-workspace` | `c225e64` | Merged through [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3) |
