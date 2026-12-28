@@ -3,8 +3,9 @@
 Branch, pull request and CI facts below were read from GitHub on 28 December 2026.
 
 ## Active priority
-**Milestone 3 proposal review** is the current priority. Claude delivered an inspection-only proposal on 28 December 2026.
-ChatGPT is independently reviewing it. **No Milestone 3 implementation is authorized or active.**
+**Milestone 3 Phase 0 (inspection and proof-of-concept testing only)** is authorized by the owner on 28 December 2026.
+The current work is limited to official-source verification, workbook/template inspection, and testing the separate page-4 trial app.
+**No production implementation, database migration, dependency change, or release is authorized.**
 
 **Milestone 2B and documentation synchronization are complete.** PR #2 and PR #5 are merged:
 
@@ -20,9 +21,11 @@ PR #3 (shared AI workspace, `931d82c`), PR #4 (workspace synchronization, `973c1
 
 **Still deferred** (none is completed):
 - Investigating the earlier restored-photo report (not reproduced with Builds #55 and #57)
-- Page 4 PDF trial testing on devices, and the requested restore feature for the trial app
+- Page 4 PDF trial testing on the Samsung Galaxy A23 and Huawei MatePad: Phase 0 approved; physical device tests are pending owner
+- Official Excel-for-Android checkbox and save/reopen test: pending owner
+- A4 100% print comparison and photo-size measurement: pending owner/printer availability
 - Remaining backup and restore checks
-- Milestone 3, official PDS generation and PDF export: proposal delivered; under owner/ChatGPT review; implementation not authorized
+- Milestone 3 production implementation: not authorized; Phase 0 results must be reviewed first
 
 ## Branches and pull requests
 | Ref | Commit | State |
@@ -30,7 +33,7 @@ PR #3 (shared AI workspace, `931d82c`), PR #4 (workspace synchronization, `973c1
 | `main` | `20c2fb4` | Includes PR #1 through PR #5 |
 | `milestone-2b` | `00fc89e` | Merged through [PR #2](https://github.com/cannibalcandy006/pds-easy-ph/pull/2) |
 | `docs/post-pr2-sync` | `bbcf507` | Merged through PR #5; documentation only |
-| `docs/post-pr5-milestone3-review` | see PR | Current documentation correction; review findings only |
+| `docs/post-pr5-milestone3-review` | see PR #6 | Documentation-only Phase 0 checklist and findings; draft PR |
 | `docs/post-pr3-sync` | `1b14c42` | Merged through PR #4 |
 | `docs/ai-workspace` | `c225e64` | Merged through [PR #3](https://github.com/cannibalcandy006/pds-easy-ph/pull/3) |
 | `poc/page4-pdf` | `18452f5` | Page 4 trial; no pull request; not to be merged as is |
@@ -64,7 +67,7 @@ decision.
 | Milestone 2B test APK, Build #57 | Built and tested on both devices by the owner (below) |
 | PR #2 merge, commit `2c2f610` | CI run #59 passed: build, unit tests (131 `@Test` functions), lint, no-internet, schema and certificate checks; test APK uploaded |
 | Page 4 trial, commit `18452f5` | [Run 52119844183](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183) passed: build, lint, layout tests, 4 instrumented tests on Android 8.0 and 14 emulators |
-| Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei** |
+| Page 4 PDF trial on a device | **Not yet installed or tested on either the Samsung or the Huawei**; Phase 0 owner testing pending |
 
 ### Build #57 on both devices (reported by the owner, recorded 28 December 2026)
 | Check | Result |
@@ -130,8 +133,11 @@ Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (differe
 rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
 
 ## Waiting for the owner
-1. Review the Milestone 3 proposal and decide whether to authorize Phase 0 inspection/testing only.
-2. Decide whether to add the missing oversized-photo regression test (a test-code change, not yet approved).
+1. Install the separate PDF trial APK from workflow run #8 on the Galaxy A23 and MatePad; run it with the matching template and fictional data only.
+2. Test the official workbook's Q34a/Q34b checkboxes in Excel for Android using a separate fictional copy; save, close, reopen and verify.
+3. If a printer is available, print the trial output on A4 at 100% and measure both photo variants.
+4. Review Phase 0 results before deciding whether any later implementation phase is authorized.
+5. Decide separately whether to add the missing oversized-photo regression test (not part of Phase 0 and not yet approved).
 
 Confirming branch protection in GitHub Settings is for the owner when convenient; it is not an active task.
 
