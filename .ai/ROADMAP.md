@@ -12,12 +12,13 @@
 | Milestone 1 | Official reference, field mapping, gap analysis |
 | Milestone 2A | Form accuracy and input corrections; merged (PR #1) |
 | Workspace synchronization | Merged (PR #4, `973c13b`) |
+| Milestone 2B, encrypted backup and restore | Complete; merged (PR #2, `2c2f610`); CI run #59 passed; debug test builds only |
 | Shared AI workspace | Documentation, not an app milestone; merged (PR #3, `931d82c`) |
 
 ## Active
 | Work | State |
 |---|---|
-| Milestone 2B, encrypted backup | Resumed 28 December; draft PR #2; code accepted by ChatGPT at `ad10e53`; Build #57 device tests passed (owner); awaiting the owner's merge decision |
+| Documentation synchronization after PR #2 | Draft pull request, awaiting owner review |
 
 ## Deferred by the owner (28 December; none completed)
 | Work | State when deferred |
