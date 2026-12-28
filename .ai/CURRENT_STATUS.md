@@ -127,11 +127,12 @@ reopened, start by comparing the same profile on both devices, and do not use Re
 Still not reported as tested (both builds): wrong password, restoring the same file twice, edited-profile "(restored)"
 copies, cancelling or rotating, and USB or cloud storage.
 
-The emulators used a made-up background page, not the CSC template. Desktop previews of the trial layout are not
-output of the app.
-
-Trial APK size: 10,296,694 bytes with PdfBox-Android, 1,212,256 without (difference about 9.1 MB). Output size,
-rendering quality, text extraction, speed, memory and printing on real hardware are unknown.
+The emulator tests used a synthetic background, not the CSC template. The separate page-4 trial was subsequently
+run on the owner's Samsung Galaxy A23 and Huawei MatePad. See
+[Phase 0 device trial results](../docs/PHASE_0_DEVICE_TRIAL_RESULTS.md) for Samsung measurements and the qualified
+cross-device summary. Physical A4 printing/photo measurement and Excel-for-Android checkbox interaction remain
+unverified. The trial APK size was 10,296,694 bytes with PdfBox-Android and 1,212,256 bytes without it
+(difference about 9.1 MB).
 
 ## Waiting for the owner
 1. Review the consolidated Phase 0 device-trial findings and the documentation-only synchronization PR.
@@ -148,7 +149,7 @@ Confirming branch protection in GitHub Settings is for the owner when convenient
 ### Official requirements
 1. What does MC No. 05 itself say (effectivity, transition, e-signature, Work Experience Sheet)?
 2. Is the owner's workbook identical to CSC's current download?
-3. Do the question 34 checkboxes link to the expected cells? **Blocks Excel export.**
+3. Structural Q34 linked-cell mapping is verified (Q34a H3/J3; Q34b H8/J8). Does Excel for Android support tapping and save/reopen persistence? **Unverified; Excel export remains blocked pending a compatibility decision.**
 4. The CSC 2025 ORAOHRA download page lists Annex H-2 (Work Experience Sheet). Inspect that official attachment and confirm its applicability to the Revised 2026 PDS before mapping it: https://www.csc.gov.ph/downloads/2025-oraohra
 5. How should an ongoing voluntary activity's "To" date be written, and unused table rows marked?
 6. How should date and place of issuance share one cell?

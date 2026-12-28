@@ -103,10 +103,6 @@ The APK is about 10.2 MB. It is a separate debug/test app, not a production PDS 
 
 ## 5. Owner device test — results recorded (28 December 2026)
 
-Devices:
-- Samsung Galaxy A23 4G, Android 14.
-- Huawei MatePad SE 10.4, HarmonyOS based on Android 12.
-
 The owner reports completing the separate page-4 trial on both devices using fictional data:
 - Samsung Galaxy A23 4G, model SM-A235F, Android 14 (API 34).
 - Huawei MatePad 10.4 SE, model AGS5-W09, Android 12 (API 31).
