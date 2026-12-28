@@ -4,14 +4,14 @@ name: PDF trial (manual)
 on:
   workflow_dispatch:
   # GitHub lists a manual workflow that is not on main only after it has run once on the branch.
-  # This push trigger registers it; every job below is skipped unless it was started by hand.
+  # Pushes to this isolated cleanup branch run the build and emulator checks; the original trial branch stays manual.
   push:
-    branches: ['poc/page4-pdf']
+    branches: ['poc/page4-pdf', 'poc/method-d-hidden-text-cleanup']
 permissions:
   contents: read
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'poc/method-d-hidden-text-cleanup'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +66,7 @@ jobs:
             pdfpoc/build/reports
           retention-days: 30
   emulator:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'poc/method-d-hidden-text-cleanup'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

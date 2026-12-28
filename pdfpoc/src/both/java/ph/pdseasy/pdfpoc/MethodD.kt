@@ -15,11 +15,22 @@ object MethodD {
 
     fun write(context: Context, template: File, pageIndex: Int, plan: Plan, out: File) {
         PDFBoxResourceLoader.init(context.applicationContext)
+        val approvedTemplate = sha256(template.inputStream()) == TEMPLATE_SHA256
         PDDocument.load(template).use { source ->
             PDDocument().use { document ->
                 val original = source.getPage(pageIndex)
                 val page = document.importPage(original)
                 page.resources = original.resources
+
+                // This cleanup is limited to the exact, hash-approved page-4 template.
+                // Synthetic smoke-test templates and unknown revisions are left untouched.
+                if (approvedTemplate && pageIndex == Page4.INDEX) {
+                    val removed = HiddenTextCleanup.removeConfirmedObjects(document, page)
+                    check(removed == 25) {
+                        "Expected 25 confirmed invisible text objects to be removed; removed $removed"
+                    }
+                }
+
                 val font = context.assets.open(FONT_ASSET).use { PDType0Font.load(document, it, true) }
                 val h = page.cropBox.upperRightY
                 val left = page.cropBox.lowerLeftX
