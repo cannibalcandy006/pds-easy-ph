@@ -84,8 +84,44 @@ above records what was relayed at the time.
 | 6 | PDF must remain a convenience/print output, not a claimed substitute for the official Excel file without CSC/agency confirmation | **Open**; no acceptance claim |
 | 7 | WES requires information not represented by the current PDS work-experience fields; a separate additive data design/migration will likely be needed | **Open**; no schema decision or implementation authorized |
 
+### R7: Phase 0 inspection and source/template verification (28 December 2026)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Uploaded Revised 2026 workbook SHA-256 matches Claude's recorded workbook hash: `2cafc6d54ad4a2fc950f81ddb3fa422f4c58ef6d9dcb4ef95b61e465935868ea`; it has 11 sheets | Verified by ChatGPT |
+| 2 | Workbook continuation sheet names/order differ from the Guide's references: workbook C5=L&D, C6=Work, C7=Family, C8=Education, C9=Eligibility, C10=Voluntary, C11=Other; Guide references C5=Family, C6=Education, C7=Eligibility, C8=Work, C9=Voluntary, C10=L&D | **Open**; preserve actual workbook tab names; ask CSC to clarify |
+| 3 | Q34a checkboxes are linked to H3/J3 and Q34b to H8/J8 in the workbook's OOXML form-control properties; all 24 Q34-Q40 Yes/No controls have linked cells | Structural mapping verified; Excel-for-Android click/save/reopen behavior **Open** |
+| 4 | Workbook C8 continuation sheet has no explicit print area; print settings on continuation tabs need real Excel-for-Android verification | **Open** |
+| 5 | Uploaded `CS Form No(4).PDF` hash `fd7bf633292d769b60d953e031adbaa7c7318dd73836f6785eeb3d52abda784f` exactly matches the template fingerprint hard-coded in the separate PDF trial. It is 11-page A4 | Verified as the trial's accepted template |
+| 6 | `CSC_PDS_Revised_2026_Blank_Template.pdf` is a different 11-page A4 PDF with hash `975db0713bb0f705ec4714e5d8be75859516f1cd2b41f3974ce03ca5b5460888`; the trial app will refuse it. Its provenance is not established | **Open**; do not use it in this trial |
+| 7 | Separate trial app `ph.pdseasy.pdfpoc` has no declared permissions, uses fictional sample data, accepts only the fingerprint-matched template, and writes output to its own cache; it does not access main-app data | Verified by source inspection |
+| 8 | Workflow run #8 built the trial APK and report; build/lint/unit tests and four instrumented tests passed on Android 8.0 and 14 emulators | CI verified; physical-device behavior **Open** |
+| 9 | Official CSC Revised 2026 Guide says WES is required with PDS for vacant-position applications; CSC 2025 ORAOHRA Annex H-2 contains the official WES | Official-source verification completed; map WES in a later approved scope |
+| 10 | No test has yet been performed on the owner's physical Galaxy A23 or MatePad; no print measurement exists | **Open**; owner testing pending |
+
 ## Entries
 Newest first. **Only the newest entry's "Next" is current.** Older ones are history.
+
+### 28 December 2026: Phase 0 approved; workbook and PDF trial inspected
+**Done**
+- Owner authorized Phase 0 only. No production code, database, dependencies, releases or signing changes.
+- Verified the uploaded Revised 2026 workbook hash and all 11 worksheet names.
+- Parsed the workbook's form-control metadata: Q34a links to H3/J3 and Q34b links to H8/J8; the remaining Q35-Q40 controls also have linked cells. Actual Excel-for-Android interaction remains untested.
+- Found the Guide/workbook continuation-sheet numbering mismatch and a missing explicit print area on workbook C8.
+- Verified `CS Form No(4).PDF` matches the PDF trial's pinned template SHA-256. A second uploaded blank PDF has a different hash and is not accepted by the trial.
+- Inspected the separate trial app source: package `ph.pdseasy.pdfpoc`, no permissions, fictional sample data, page 4 only. It does not read main-app profiles or backups.
+- Verified workflow run #8 succeeded: build, lint, unit tests, and four instrumented tests on Android 8.0 and 14 emulators. These use a synthetic background; not a real CSC-template device test.
+
+**Artifacts**
+- [Workflow run #8](https://github.com/cannibalcandy006/pds-easy-ph/actions/runs/52119844183)
+- Artifact `pdf-trial-apk` (about 10.2 MB) and `pdf-trial-report`; both expire 26 January 2027.
+- The trial requires the exact template whose SHA-256 is `fd7bf633292d769b60d953e031adbaa7c7318dd73836f6785eeb3d52abda784f`.
+
+**Next**
+1. Owner installs the separate trial APK on the Galaxy A23 and MatePad, chooses the matching PDF, runs the trial using fictional data, and saves the ZIP report.
+2. Owner tests Q34 checkboxes in Excel for Android on a separate fictional workbook copy, then saves/reopens.
+3. If practical, print both PDF methods/photo variants on A4 at 100% and measure the photo.
+4. ChatGPT reviews results. No production implementation until a separate owner approval.
+
 
 ### 28 December 2026: ChatGPT review and status synchronization
 **Done**
