@@ -140,7 +140,7 @@ class Trial(
                 val inked = plan.ticks.count { changedOutside(crop(original, it), crop(image, it), 200, emptyList()) > 1.0 }
                 image.recycle()
                 line("${method.label} $name: ${if (outside <= limit && inked == plan.ticks.size) "PASS" else "FAIL"}. outside ${"%.4f".format(outside)}%, ticks visible $inked/${plan.ticks.size}, ${out.length() / 1024} KB")
-                if (dataset == Dataset.TYPICAL && photo == Photo.FIT) textReport(out, ::line)
+                if (dataset == Dataset.TYPICAL && photo == Photo.FIT) textReport(out, method, expected == TEMPLATE_SHA256, ::line)
             } catch (t: Throwable) {
                 line("${method.label} $name: FAIL. ${t.message}")
             }
@@ -169,13 +169,26 @@ class Trial(
         return Bitmap.createBitmap(bitmap, (b.x0 * s).toInt(), (b.y0 * s).toInt(), (b.width * s).toInt(), (b.height * s).toInt())
     }
 
-    private fun textReport(pdf: File, line: (String) -> Unit) {
+    private fun textReport(
+        pdf: File,
+        method: Method,
+        auditApprovedTemplate: Boolean,
+        line: (String) -> Unit,
+    ) {
         val text = MethodD.extractText(context, pdf) ?: return
         val flat = text.replace(Regex("\\s+"), "")
         fun has(s: String) = flat.contains(s.replace(Regex("\\s+"), ""))
         val plan = Sample.plan(Fitter(context), Dataset.TYPICAL, Photo.FIT)
         line("  text: ${flat.length} characters selectable; sample entries found ${plan.lines.count { has(it.text) }}/${plan.lines.size}")
         line("  form wording found: REFERENCES=${has("REFERENCES")}, consanguinity=${has("consanguinity")}; ñ found=${has("Niña")}")
-        line("  hidden template text found: #####=${has("####")}, \"Don't Know\"=${has("DonD") || has("Don't")}")
+        val hidden = listOf("#####", "####", "###", "##", "FALSE").filter(::has)
+        val dontKnow = has("Don't Know")
+        line("  hidden placeholders found: ${hidden.ifEmpty { listOf("none") }}; visible Don't Know label found=$dontKnow")
+        if (method == Method.D && auditApprovedTemplate) {
+            check(hidden.isEmpty()) { "Hidden template placeholders remain searchable: $hidden" }
+            check(dontKnow) { "Visible CSC label 'Don't Know' was not preserved" }
+            check(has("REFERENCES") && has("consanguinity")) { "Visible CSC wording was lost" }
+            check(plan.lines.all { has(it.text) }) { "One or more fictional applicant entries are not searchable" }
+        }
     }
 }
